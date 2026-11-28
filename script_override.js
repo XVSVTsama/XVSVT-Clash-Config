@@ -45,16 +45,14 @@ const Compatible_With_Bettbox = {
  *    https://github.com/XVSVTsama/XVSVT-Clash-Config
  *    作者：
  *    https://github.com/XVSVTsama
- *    版本：上一提交 aa56441b5e1807f6c7258fafcfbcdec63db27e29，本提交时间 2026-11-29 00:20:00 +0800
+ *    版本：上一提交 fe6876f8eeffff0c8d2131cefed88801e5f21fbe，本提交时间 2026-11-29 03:56:00 +0800
  *    用法：本脚本可直接作为 Bettbox / FlClash 系客户端的远程覆写脚本加载
  *         （文件首行为 Bettbox 兼容声明，请勿删除）。
- *
- *    本分支：not-any-listener（派生自 main，仅移除与 TUN 相关的内容，其余内容与 main 相同）
  *
  *  TUN 处理：
  *    模板不定义 tun，最终配置不带 tun 字段；脚本以模板为主体生成配置，订阅自带的 tun 也不会
  *    被保留。IPv6优先 只切核心侧（ipv6、dns.ipv6、fake-ip-range6）。
- *    本分支不建立任何入站：TUN、TPROXY、eBPF 都要由客户端或其它组件提供，否则生成的
+ *    此配置不建立任何入站：TUN、TPROXY、eBPF 都要由客户端或其他组件提供，否则生成的
  *    配置没有入站。
  *
  *  用途：
