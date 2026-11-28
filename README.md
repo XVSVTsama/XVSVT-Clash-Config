@@ -51,6 +51,11 @@
 https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/main/script_override.js
 ```
 
+```text
+https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/main/script_override.js
+https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@main/script_override.js
+```
+
 <a href="https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/main/script_override.js"><img src="https://img.shields.io/badge/CDN-gh--proxy-blue?style=flat-square" alt="gh-proxy"></a>
 <a href="https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@main/script_override.js"><img src="https://img.shields.io/badge/CDN-jsdmirror-blue?style=flat-square" alt="jsdmirror"></a>
 
@@ -60,6 +65,11 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/main/s
 https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/main/script_override_lite.js
 ```
 
+```text
+https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/main/script_override_lite.js
+https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@main/script_override_lite.js
+```
+
 <a href="https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/main/script_override_lite.js"><img src="https://img.shields.io/badge/CDN-gh--proxy-blue?style=flat-square" alt="gh-proxy"></a>
 <a href="https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@main/script_override_lite.js"><img src="https://img.shields.io/badge/CDN-jsdmirror-blue?style=flat-square" alt="jsdmirror"></a>
 
@@ -67,37 +77,57 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/main/s
 
 #### `script_override.js`
 
-listener(TUN) · `script_override.js`
+listener(TUN)
 
 ```text
 https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28TUN%29/script_override.js
 ```
 
+```text
+https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28TUN%29/script_override.js
+https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@listener%28TUN%29/script_override.js
+```
+
 <a href="https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28TUN%29/script_override.js"><img src="https://img.shields.io/badge/CDN-gh--proxy-blue?style=flat-square" alt="gh-proxy"></a>
 <a href="https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@listener%28TUN%29/script_override.js"><img src="https://img.shields.io/badge/CDN-jsdmirror-blue?style=flat-square" alt="jsdmirror"></a>
 
-listener(Tproxy) · `script_override.js`
+listener(Tproxy)
 
 ```text
 https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28Tproxy%29/script_override.js
 ```
 
+```text
+https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28Tproxy%29/script_override.js
+https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@listener%28Tproxy%29/script_override.js
+```
+
 <a href="https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28Tproxy%29/script_override.js"><img src="https://img.shields.io/badge/CDN-gh--proxy-blue?style=flat-square" alt="gh-proxy"></a>
 <a href="https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@listener%28Tproxy%29/script_override.js"><img src="https://img.shields.io/badge/CDN-jsdmirror-blue?style=flat-square" alt="jsdmirror"></a>
 
-listener(eBPF) · `script_override.js`
+listener(eBPF)
 
 ```text
 https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28eBPF%29/script_override.js
 ```
 
+```text
+https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28eBPF%29/script_override.js
+https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@listener%28eBPF%29/script_override.js
+```
+
 <a href="https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28eBPF%29/script_override.js"><img src="https://img.shields.io/badge/CDN-gh--proxy-blue?style=flat-square" alt="gh-proxy"></a>
 <a href="https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@listener%28eBPF%29/script_override.js"><img src="https://img.shields.io/badge/CDN-jsdmirror-blue?style=flat-square" alt="jsdmirror"></a>
 
-not-any-listener · `script_override.js`
+not-any-listener
 
 ```text
 https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener/script_override.js
+```
+
+```text
+https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener/script_override.js
+https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@not-any-listener/script_override.js
 ```
 
 <a href="https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener/script_override.js"><img src="https://img.shields.io/badge/CDN-gh--proxy-blue?style=flat-square" alt="gh-proxy"></a>
@@ -105,37 +135,57 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-an
 
 #### `script_override_lite.js`
 
-listener(TUN) · `script_override_lite.js`
+listener(TUN)
 
 ```text
 https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28TUN%29/script_override_lite.js
 ```
 
+```text
+https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28TUN%29/script_override_lite.js
+https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@listener%28TUN%29/script_override_lite.js
+```
+
 <a href="https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28TUN%29/script_override_lite.js"><img src="https://img.shields.io/badge/CDN-gh--proxy-blue?style=flat-square" alt="gh-proxy"></a>
 <a href="https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@listener%28TUN%29/script_override_lite.js"><img src="https://img.shields.io/badge/CDN-jsdmirror-blue?style=flat-square" alt="jsdmirror"></a>
 
-listener(Tproxy) · `script_override_lite.js`
+listener(Tproxy)
 
 ```text
 https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28Tproxy%29/script_override_lite.js
 ```
 
+```text
+https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28Tproxy%29/script_override_lite.js
+https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@listener%28Tproxy%29/script_override_lite.js
+```
+
 <a href="https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28Tproxy%29/script_override_lite.js"><img src="https://img.shields.io/badge/CDN-gh--proxy-blue?style=flat-square" alt="gh-proxy"></a>
 <a href="https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@listener%28Tproxy%29/script_override_lite.js"><img src="https://img.shields.io/badge/CDN-jsdmirror-blue?style=flat-square" alt="jsdmirror"></a>
 
-listener(eBPF) · `script_override_lite.js`
+listener(eBPF)
 
 ```text
 https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28eBPF%29/script_override_lite.js
 ```
 
+```text
+https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28eBPF%29/script_override_lite.js
+https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@listener%28eBPF%29/script_override_lite.js
+```
+
 <a href="https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28eBPF%29/script_override_lite.js"><img src="https://img.shields.io/badge/CDN-gh--proxy-blue?style=flat-square" alt="gh-proxy"></a>
 <a href="https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@listener%28eBPF%29/script_override_lite.js"><img src="https://img.shields.io/badge/CDN-jsdmirror-blue?style=flat-square" alt="jsdmirror"></a>
 
-not-any-listener · `script_override_lite.js`
+not-any-listener
 
 ```text
 https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener/script_override_lite.js
+```
+
+```text
+https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener/script_override_lite.js
+https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@not-any-listener/script_override_lite.js
 ```
 
 <a href="https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener/script_override_lite.js"><img src="https://img.shields.io/badge/CDN-gh--proxy-blue?style=flat-square" alt="gh-proxy"></a>
@@ -151,19 +201,27 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-an
 
 <table width="100%">
 <thead>
-<tr><th width="36%">分支</th><th width="64%">作用</th></tr>
+<tr><th width="30%">分支</th><th width="32%">入站</th><th width="38%">建议内核</th></tr>
 </thead>
 <tbody>
-<tr><td><strong>main</strong></td><td>经典顶层 <code>tun</code> 配置</td></tr>
-<tr><td><strong>listener(TUN)</strong></td><td>TUN 入站（<code>listeners</code>）</td></tr>
-<tr><td><strong>listener(Tproxy)</strong></td><td>TPROXY 入站</td></tr>
-<tr><td><strong>listener(eBPF)</strong></td><td>eBPF 入站</td></tr>
-<tr><td><strong>not-any-listener</strong></td><td>不配置入站</td></tr>
-<tr><td><strong>shell-script-only-for-boxproxy</strong></td><td>BoxProxy Shell 脚本（无 JS 覆写）</td></tr>
+<tr><td><strong>main</strong></td><td>顶层 <code>tun</code></td><td>MetaCubeX/mihomo</td></tr>
+<tr><td><strong>listener(TUN)</strong></td><td><code>listeners.tun-in</code></td><td>MetaCubeX/mihomo</td></tr>
+<tr><td><strong>listener(Tproxy)</strong></td><td><code>listeners.tproxy-in</code></td><td>MetaCubeX/mihomo</td></tr>
+<tr><td><strong>listener(eBPF)</strong></td><td><code>listeners.ebpf-in</code></td><td>liuran001/mihomo（eBPF 构建）</td></tr>
+<tr><td><strong>not-any-listener</strong></td><td>无内置入站</td><td>由外部入站实现选择</td></tr>
 </tbody>
 </table>
 
-除 BoxProxy 外，其余分支均提供对应入站模式的 `script_override_lite.js`；BoxProxy 不提供 JS 覆写脚本。
+### BoxProxy
+
+<table width="100%">
+<thead>
+<tr><th width="25%">分支</th><th width="28%">脚本用途</th><th width="26%">建议内核</th><th width="21%">网络模式</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>shell-script-only-for-boxproxy</strong></td><td>启动前按规则选择并切换内核</td><td>MetaCubeX/mihomo；自编译 eBPF 核心</td><td>eBPF、TUN、TPROXY、Redirect、Mixed、Enhance</td></tr>
+</tbody>
+</table>
 
 <a id="yaml-config"></a>
 
