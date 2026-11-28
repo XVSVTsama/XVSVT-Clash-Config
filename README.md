@@ -149,8 +149,6 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-an
 
 <br>
 
-`main` 是完整 TUN 配置，其余分支只保留各自差异，详情见各分支 README。
-
 <table width="100%">
 <thead>
 <tr><th width="36%">分支</th><th width="64%">作用</th></tr>
@@ -175,7 +173,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-an
 
 <br>
 
-`mihomo.yaml` 是本仓库的基准配置模板：一份不含任何节点的完整配置骨架，不可直接使用它。
+`mihomo.yaml` 是本仓库的基准配置模板，不含任何节点，不可直接使用。
 
 <a id="proxy-groups"></a>
 
