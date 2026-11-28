@@ -16,6 +16,10 @@
 - `tun` 已停用，`TUN MTU改为9000`、`开启端点独立NAT` 两个开关仍会写 `tun` 字段，但配置里的 `tun` 不启用，开启不产生作用。
 - `exclude-uid`、`interface-name` 属于客户端侧数据（应用名单、实际出口网卡），由客户端或生命周期脚本维护，脚本不推导。
 
+## 许可证与第三方图标
+
+本项目采用 [GNU GPL v3](LICENSE)，许可文本见本分支 `LICENSE`。图标 URL 指向仓库 `main` 分支 `assets/icons/`；来源与已知许可/使用限制见 [main 分支图标说明](https://github.com/XVSVTsama/XVSVT-Clash-Config/blob/main/assets/icons/README.md)。该说明仍标出部分单项许可待确认；项目许可证不替代第三方素材自身的许可或商标限制。
+
 ## 用法
 
 ```text
