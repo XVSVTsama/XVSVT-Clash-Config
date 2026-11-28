@@ -43,16 +43,46 @@
 
 ## 🔗 远程覆写脚本地址
 
-默认地址：
+原始地址：
 
-```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/main/script_override.js
-```
+1. main · 完整版：<https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/main/script_override.js>
+2. main · Lite：<https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/main/script_override_lite.js>
+3. listener(TUN) · 完整版：<https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28TUN%29/script_override.js>
+4. listener(TUN) · Lite：<https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28TUN%29/script_override_lite.js>
+5. listener(Tproxy) · 完整版：<https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28Tproxy%29/script_override.js>
+6. listener(Tproxy) · Lite：<https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28Tproxy%29/script_override_lite.js>
+7. listener(eBPF) · 完整版：<https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28eBPF%29/script_override.js>
+8. listener(eBPF) · Lite：<https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28eBPF%29/script_override_lite.js>
+9. not-any-listener · 完整版：<https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener/script_override.js>
+10. not-any-listener · Lite：<https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener/script_override_lite.js>
 
-CDN 链接：
+CDN 地址：
 
-- <a href="https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/main/script_override.js"><img src="https://img.shields.io/badge/CDN-gh--proxy-blue?style=flat-square" alt="gh-proxy"></a>：全球 Anycast，更新即时，无缓存
-- <a href="https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@main/script_override.js"><img src="https://img.shields.io/badge/CDN-jsdmirror-blue?style=flat-square" alt="jsdmirror"></a>：腾讯云 EdgeOne，自动同步源站
+gh-proxy：
+
+1. main · 完整版：<https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/main/script_override.js>
+2. main · Lite：<https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/main/script_override_lite.js>
+3. listener(TUN) · 完整版：<https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28TUN%29/script_override.js>
+4. listener(TUN) · Lite：<https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28TUN%29/script_override_lite.js>
+5. listener(Tproxy) · 完整版：<https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28Tproxy%29/script_override.js>
+6. listener(Tproxy) · Lite：<https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28Tproxy%29/script_override_lite.js>
+7. listener(eBPF) · 完整版：<https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28eBPF%29/script_override.js>
+8. listener(eBPF) · Lite：<https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28eBPF%29/script_override_lite.js>
+9. not-any-listener · 完整版：<https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener/script_override.js>
+10. not-any-listener · Lite：<https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener/script_override_lite.js>
+
+jsdmirror：
+
+1. main · 完整版：<https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@main/script_override.js>
+2. main · Lite：<https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@main/script_override_lite.js>
+3. listener(TUN) · 完整版：<https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@listener%28TUN%29/script_override.js>
+4. listener(TUN) · Lite：<https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@listener%28TUN%29/script_override_lite.js>
+5. listener(Tproxy) · 完整版：<https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@listener%28Tproxy%29/script_override.js>
+6. listener(Tproxy) · Lite：<https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@listener%28Tproxy%29/script_override_lite.js>
+7. listener(eBPF) · 完整版：<https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@listener%28eBPF%29/script_override.js>
+8. listener(eBPF) · Lite：<https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@listener%28eBPF%29/script_override_lite.js>
+9. not-any-listener · 完整版：<https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@not-any-listener/script_override.js>
+10. not-any-listener · Lite：<https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@not-any-listener/script_override_lite.js>
 
 <a id="branches"></a>
 
@@ -66,15 +96,15 @@ CDN 链接：
 
 <table width="100%">
 <thead>
-<tr><th width="16%">分支<img src="assets/table-spacer.png" width="256" height="1" alt=""></th><th width="54%">作用<img src="assets/table-spacer.png" width="864" height="1" alt=""></th><th width="30%">覆写脚本相对地址<img src="assets/table-spacer.png" width="480" height="1" alt=""></th></tr>
+<tr><th width="36%">分支</th><th width="64%">作用</th></tr>
 </thead>
 <tbody>
-<tr><td><strong>main</strong></td><td>经典顶层 <code>tun</code> 配置</td><td><code>refs/heads/main/script_override.js</code></td></tr>
-<tr><td><strong>listener(TUN)</strong></td><td>TUN 入站（<code>listeners</code>）</td><td><code>refs/heads/listener(TUN)/script_override.js</code></td></tr>
-<tr><td><strong>listener(Tproxy)</strong></td><td>TPROXY 入站</td><td><code>refs/heads/listener(Tproxy)/script_override.js</code></td></tr>
-<tr><td><strong>listener(eBPF)</strong></td><td>eBPF 入站</td><td><code>refs/heads/listener(eBPF)/script_override.js</code></td></tr>
-<tr><td><strong>not-any-listener</strong></td><td>不配置入站</td><td><code>refs/heads/not-any-listener/script_override.js</code></td></tr>
-<tr><td><strong>shell-script-only-for-boxproxy</strong></td><td>BoxProxy Shell 脚本（无 JS 覆写）</td><td>—</td></tr>
+<tr><td><strong>main</strong></td><td>经典顶层 <code>tun</code> 配置</td></tr>
+<tr><td><strong>listener(TUN)</strong></td><td>TUN 入站（<code>listeners</code>）</td></tr>
+<tr><td><strong>listener(Tproxy)</strong></td><td>TPROXY 入站</td></tr>
+<tr><td><strong>listener(eBPF)</strong></td><td>eBPF 入站</td></tr>
+<tr><td><strong>not-any-listener</strong></td><td>不配置入站</td></tr>
+<tr><td><strong>shell-script-only-for-boxproxy</strong></td><td>BoxProxy Shell 脚本（无 JS 覆写）</td></tr>
 </tbody>
 </table>
 
