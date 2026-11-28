@@ -45,13 +45,11 @@ const Compatible_With_Bettbox = {
  *    https://github.com/XVSVTsama/XVSVT-Clash-Config
  *    作者：
  *    https://github.com/XVSVTsama
- *    版本：上一提交 ccf9147ed1714a1556457545ff041a329052c02e，本提交时间 2026-11-28 23:01:00 +0800
+ *    版本：上一提交 427908315a1d122e2297243155542a442bf41be1，本提交时间 2026-11-29 03:55:59 +0800
  *    用法：本脚本可直接作为 Bettbox / FlClash 系客户端的远程覆写脚本加载
  *         （文件首行为 Bettbox 兼容声明，请勿删除）。
  *
- *    本分支：listener(eBPF)（派生自 main，只保留 eBPF 透明入站的差异，其余内容与 main 相同）
- *
- *  eBPF 入站（本分支特有）：
+ *  eBPF 入站：
  *    tun 收敛为 { enable: false }，其余 TUN 字段全部删除；入站由 listeners 的 ebpf 项提供
  *    （local 走 cgroup，shared 走 packet_rewrite）。字段 schema 以 liuran001/mihomo 的
  *    docs/ebpf-inbound.md 为准，内核同样用该仓库的 -ebpf 构建；实现上游是 TanakaLun/mihomo
@@ -3193,7 +3191,7 @@ function applyAisoulerDirectRules(result) {
   });
   result['rule-providers'] = providers;
 
-  // eBPF：内核放行表跟着这次替换走。本分支的国内 IP 直连原本由 listeners 的
+  // eBPF：内核放行表需随这次规则集替换。国内 IP 直连由 listeners 的
   // bypass-rule-set 在内核完成，规则段没有对应条目；这里不接管的话，换了一套
   // 国内 IP 表之后内核仍按 echs_direct_ip 放行，等于开关只生效了一半。
   if (Array.isArray(result.listeners)) {
