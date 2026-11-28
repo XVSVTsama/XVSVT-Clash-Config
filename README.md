@@ -29,6 +29,10 @@
 - `exclude-uid` 和 `interface-name` 属于客户端侧数据，不写入固定模板；如需使用，由客户端按实际应用名单和出口网卡注入。
 - 脚本按 `listeners` 中的 `type: tun` 查找目标 listener。若移除该项或更改其类型，相关 TUN 开关将找不到目标字段。
 
+## 许可证与第三方图标
+
+本项目采用 [GNU GPL v3](LICENSE)，许可文本见本分支 `LICENSE`。本分支中的图标 URL 指向仓库 `main` 分支 `assets/icons/`；来源与已知许可/使用限制见 [main 分支图标说明](https://github.com/XVSVTsama/XVSVT-Clash-Config/blob/main/assets/icons/README.md)。该说明仍标出部分单项许可待确认；项目许可证不替代第三方素材自身的许可或商标限制。
+
 ## 用法
 
 将以下地址作为订阅的覆写脚本加载，再在客户端按需启用对应的 JS 开关：
