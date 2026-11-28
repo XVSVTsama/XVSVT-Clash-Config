@@ -74,11 +74,11 @@ CDN 链接：
 <tr><td><strong>listener(Tproxy)</strong></td><td>TPROXY 透明入站：<code>tun</code> 停用，顶层加 <code>tproxy-port</code></td><td><code>refs/heads/listener(Tproxy)/script_override.js</code></td></tr>
 <tr><td><strong>listener(eBPF)</strong></td><td>eBPF 透明入站：<code>tun</code> 停用，预留段与国内 IP 在内核放行</td><td><code>refs/heads/listener(eBPF)/script_override.js</code></td></tr>
 <tr><td><strong>not-any-listener</strong></td><td>不定义任何入站，由客户端或其它组件提供</td><td><code>refs/heads/not-any-listener/script_override.js</code></td></tr>
-<tr><td><strong>04-boxproxy</strong></td><td>BoxProxy 启动前生命周期脚本 <code>iface-auto.sh</code>，不含覆写脚本</td><td>—</td></tr>
+<tr><td><strong>shell-script-only-for-boxproxy</strong></td><td>BoxProxy Shell 脚本与配套配置；不提供 JS 覆写脚本</td><td>—</td></tr>
 </tbody>
 </table>
 
-`main`、`listener(TUN)`、`listener(Tproxy)`、`listener(eBPF)` 与 `not-any-listener` 均提供 `script_override_lite.js` 精简版，并保留对应分支的入站模式。使用 Lite 版时，选择相应分支并将远程脚本文件名设为 `script_override_lite.js`；`04-boxproxy` 不提供 JS 覆写脚本。
+`main`、`listener(TUN)`、`listener(Tproxy)`、`listener(eBPF)` 与 `not-any-listener` 均提供 `script_override_lite.js` 精简版，并保留对应分支的入站模式。使用 Lite 版时，选择相应分支并将远程脚本文件名设为 `script_override_lite.js`；`shell-script-only-for-boxproxy` 不提供 JS 覆写脚本。
 
 <a id="yaml-config"></a>
 
