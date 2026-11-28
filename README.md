@@ -14,6 +14,10 @@
 - 脚本以模板为主体生成配置，模板没有 `tun`，订阅自带的 `tun` 也不会被保留。
 - 本分支不建立任何入站：TUN、TPROXY、eBPF 都要由客户端或其它组件提供，否则生成的配置没有入站。
 
+## 许可证与第三方图标
+
+本项目采用 [GNU GPL v3](LICENSE)，许可文本见本分支 `LICENSE`。图标 URL 指向仓库 `main` 分支 `assets/icons/`；来源与已知许可/使用限制见 [main 分支图标说明](https://github.com/XVSVTsama/XVSVT-Clash-Config/blob/main/assets/icons/README.md)。该说明仍标出部分单项许可待确认；项目许可证不替代第三方素材自身的许可或商标限制。
+
 ## 用法
 
 ```text
