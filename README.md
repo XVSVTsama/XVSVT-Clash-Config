@@ -62,23 +62,23 @@ CDN 链接：
 
 <br>
 
-`main` 是 TUN 版，也是本仓库唯一的完整分支（YAML、脚本、文档、图标、CI 都在这里）；其余分支都是它的派生分支，只保留各自的差异文件，说明以 `main` 为准。
+`main` 是完整 TUN 配置，其余分支只保留各自差异，详情见各分支 README。
 
 <table width="100%">
 <thead>
 <tr><th width="16%">分支<img src="assets/table-spacer.png" width="256" height="1" alt=""></th><th width="54%">作用<img src="assets/table-spacer.png" width="864" height="1" alt=""></th><th width="30%">覆写脚本相对地址<img src="assets/table-spacer.png" width="480" height="1" alt=""></th></tr>
 </thead>
 <tbody>
-<tr><td><strong>main</strong></td><td>TUN 版，完整仓库</td><td><code>refs/heads/main/script_override.js</code></td></tr>
-<tr><td><strong>listener(TUN)</strong></td><td>将顶层 <code>tun</code> 配置迁移至 <code>listeners</code> 的 <code>type: tun</code> 入站</td><td><code>refs/heads/listener(TUN)/script_override.js</code></td></tr>
-<tr><td><strong>listener(Tproxy)</strong></td><td>TPROXY 透明入站：<code>tun</code> 停用，顶层加 <code>tproxy-port</code></td><td><code>refs/heads/listener(Tproxy)/script_override.js</code></td></tr>
-<tr><td><strong>listener(eBPF)</strong></td><td>eBPF 透明入站：<code>tun</code> 停用，预留段与国内 IP 在内核放行</td><td><code>refs/heads/listener(eBPF)/script_override.js</code></td></tr>
-<tr><td><strong>not-any-listener</strong></td><td>不定义任何入站，由客户端或其它组件提供</td><td><code>refs/heads/not-any-listener/script_override.js</code></td></tr>
-<tr><td><strong>shell-script-only-for-boxproxy</strong></td><td>BoxProxy Shell 脚本与配套配置；不提供 JS 覆写脚本</td><td>—</td></tr>
+<tr><td><strong>main</strong></td><td>经典顶层 <code>tun</code> 配置</td><td><code>refs/heads/main/script_override.js</code></td></tr>
+<tr><td><strong>listener(TUN)</strong></td><td>TUN 入站（<code>listeners</code>）</td><td><code>refs/heads/listener(TUN)/script_override.js</code></td></tr>
+<tr><td><strong>listener(Tproxy)</strong></td><td>TPROXY 入站</td><td><code>refs/heads/listener(Tproxy)/script_override.js</code></td></tr>
+<tr><td><strong>listener(eBPF)</strong></td><td>eBPF 入站</td><td><code>refs/heads/listener(eBPF)/script_override.js</code></td></tr>
+<tr><td><strong>not-any-listener</strong></td><td>不配置入站</td><td><code>refs/heads/not-any-listener/script_override.js</code></td></tr>
+<tr><td><strong>shell-script-only-for-boxproxy</strong></td><td>BoxProxy Shell 脚本（无 JS 覆写）</td><td>—</td></tr>
 </tbody>
 </table>
 
-`main`、`listener(TUN)`、`listener(Tproxy)`、`listener(eBPF)` 与 `not-any-listener` 均提供 `script_override_lite.js` 精简版，并保留对应分支的入站模式。使用 Lite 版时，选择相应分支并将远程脚本文件名设为 `script_override_lite.js`；`shell-script-only-for-boxproxy` 不提供 JS 覆写脚本。
+除 BoxProxy 外，其余分支均提供对应入站模式的 `script_override_lite.js`；BoxProxy 不提供 JS 覆写脚本。
 
 <a id="yaml-config"></a>
 
