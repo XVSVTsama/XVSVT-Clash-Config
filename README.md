@@ -51,27 +51,11 @@
 https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/main/script_override.js
 ```
 
-```text
-https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/main/script_override.js
-https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@main/script_override.js
-```
-
-<a href="https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/main/script_override.js"><img src="https://img.shields.io/badge/CDN-gh--proxy-blue?style=flat-square" alt="gh-proxy"></a>
-<a href="https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@main/script_override.js"><img src="https://img.shields.io/badge/CDN-jsdmirror-blue?style=flat-square" alt="jsdmirror"></a>
-
 `script_override_lite.js`
 
 ```text
 https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/main/script_override_lite.js
 ```
-
-```text
-https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/main/script_override_lite.js
-https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@main/script_override_lite.js
-```
-
-<a href="https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/main/script_override_lite.js"><img src="https://img.shields.io/badge/CDN-gh--proxy-blue?style=flat-square" alt="gh-proxy"></a>
-<a href="https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@main/script_override_lite.js"><img src="https://img.shields.io/badge/CDN-jsdmirror-blue?style=flat-square" alt="jsdmirror"></a>
 
 ### 其他分支
 
@@ -83,27 +67,11 @@ listener(TUN)
 https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28TUN%29/script_override.js
 ```
 
-```text
-https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28TUN%29/script_override.js
-https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@listener%28TUN%29/script_override.js
-```
-
-<a href="https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28TUN%29/script_override.js"><img src="https://img.shields.io/badge/CDN-gh--proxy-blue?style=flat-square" alt="gh-proxy"></a>
-<a href="https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@listener%28TUN%29/script_override.js"><img src="https://img.shields.io/badge/CDN-jsdmirror-blue?style=flat-square" alt="jsdmirror"></a>
-
 listener(Tproxy)
 
 ```text
 https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28Tproxy%29/script_override.js
 ```
-
-```text
-https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28Tproxy%29/script_override.js
-https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@listener%28Tproxy%29/script_override.js
-```
-
-<a href="https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28Tproxy%29/script_override.js"><img src="https://img.shields.io/badge/CDN-gh--proxy-blue?style=flat-square" alt="gh-proxy"></a>
-<a href="https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@listener%28Tproxy%29/script_override.js"><img src="https://img.shields.io/badge/CDN-jsdmirror-blue?style=flat-square" alt="jsdmirror"></a>
 
 listener(eBPF)
 
@@ -111,27 +79,11 @@ listener(eBPF)
 https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28eBPF%29/script_override.js
 ```
 
-```text
-https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28eBPF%29/script_override.js
-https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@listener%28eBPF%29/script_override.js
-```
-
-<a href="https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28eBPF%29/script_override.js"><img src="https://img.shields.io/badge/CDN-gh--proxy-blue?style=flat-square" alt="gh-proxy"></a>
-<a href="https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@listener%28eBPF%29/script_override.js"><img src="https://img.shields.io/badge/CDN-jsdmirror-blue?style=flat-square" alt="jsdmirror"></a>
-
 not-any-listener
 
 ```text
 https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener/script_override.js
 ```
-
-```text
-https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener/script_override.js
-https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@not-any-listener/script_override.js
-```
-
-<a href="https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener/script_override.js"><img src="https://img.shields.io/badge/CDN-gh--proxy-blue?style=flat-square" alt="gh-proxy"></a>
-<a href="https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@not-any-listener/script_override.js"><img src="https://img.shields.io/badge/CDN-jsdmirror-blue?style=flat-square" alt="jsdmirror"></a>
 
 #### `script_override_lite.js`
 
@@ -141,27 +93,11 @@ listener(TUN)
 https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28TUN%29/script_override_lite.js
 ```
 
-```text
-https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28TUN%29/script_override_lite.js
-https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@listener%28TUN%29/script_override_lite.js
-```
-
-<a href="https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28TUN%29/script_override_lite.js"><img src="https://img.shields.io/badge/CDN-gh--proxy-blue?style=flat-square" alt="gh-proxy"></a>
-<a href="https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@listener%28TUN%29/script_override_lite.js"><img src="https://img.shields.io/badge/CDN-jsdmirror-blue?style=flat-square" alt="jsdmirror"></a>
-
 listener(Tproxy)
 
 ```text
 https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28Tproxy%29/script_override_lite.js
 ```
-
-```text
-https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28Tproxy%29/script_override_lite.js
-https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@listener%28Tproxy%29/script_override_lite.js
-```
-
-<a href="https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28Tproxy%29/script_override_lite.js"><img src="https://img.shields.io/badge/CDN-gh--proxy-blue?style=flat-square" alt="gh-proxy"></a>
-<a href="https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@listener%28Tproxy%29/script_override_lite.js"><img src="https://img.shields.io/badge/CDN-jsdmirror-blue?style=flat-square" alt="jsdmirror"></a>
 
 listener(eBPF)
 
@@ -169,27 +105,11 @@ listener(eBPF)
 https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28eBPF%29/script_override_lite.js
 ```
 
-```text
-https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28eBPF%29/script_override_lite.js
-https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@listener%28eBPF%29/script_override_lite.js
-```
-
-<a href="https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28eBPF%29/script_override_lite.js"><img src="https://img.shields.io/badge/CDN-gh--proxy-blue?style=flat-square" alt="gh-proxy"></a>
-<a href="https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@listener%28eBPF%29/script_override_lite.js"><img src="https://img.shields.io/badge/CDN-jsdmirror-blue?style=flat-square" alt="jsdmirror"></a>
-
 not-any-listener
 
 ```text
 https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener/script_override_lite.js
 ```
-
-```text
-https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener/script_override_lite.js
-https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@not-any-listener/script_override_lite.js
-```
-
-<a href="https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener/script_override_lite.js"><img src="https://img.shields.io/badge/CDN-gh--proxy-blue?style=flat-square" alt="gh-proxy"></a>
-<a href="https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@not-any-listener/script_override_lite.js"><img src="https://img.shields.io/badge/CDN-jsdmirror-blue?style=flat-square" alt="jsdmirror"></a>
 
 <a id="branches"></a>
 
@@ -211,8 +131,6 @@ https://cdn.jsdmirror.com/gh/XVSVTsama/XVSVT-Clash-Config@not-any-listener/scrip
 <tr><td><strong>not-any-listener</strong></td><td>无内置入站</td><td>由外部入站实现选择</td></tr>
 </tbody>
 </table>
-
-### BoxProxy
 
 <table width="100%">
 <thead>
