@@ -26,7 +26,7 @@
 
 <p align="center">
   <a href="#remote-override">远程覆写地址</a> ·
-  <a href="#branches">分支一览</a> ·
+  <a href="#branches">配置分支</a> ·
   <a href="#yaml-config">YAML 说明</a> ·
   <a href="#script-override">JavaScript 说明</a> ·
   <a href="#dns-model">dns-host背景说明</a> ·
@@ -115,7 +115,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-an
 
 <br>
 
-<h2 align="center">🌿 分支一览</h2>
+<h2 align="center">🌿 配置分支</h2>
 
 <br>
 
@@ -127,17 +127,8 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-an
 <tr><td><strong>main</strong></td><td>顶层 <code>tun</code></td><td>MetaCubeX/mihomo</td></tr>
 <tr><td><strong>listener(TUN)</strong></td><td><code>listeners.tun-in</code></td><td>MetaCubeX/mihomo</td></tr>
 <tr><td><strong>listener(Tproxy)</strong></td><td><code>listeners.tproxy-in</code></td><td>MetaCubeX/mihomo</td></tr>
-<tr><td><strong>listener(eBPF)</strong></td><td><code>listeners.ebpf-in</code></td><td>liuran001/mihomo（eBPF 构建）</td></tr>
+<tr><td><strong>listener(eBPF)</strong></td><td><code>listeners.ebpf-in</code></td><td>liuran001/mihomo</td></tr>
 <tr><td><strong>not-any-listener</strong></td><td>无内置入站</td><td>由外部入站实现选择</td></tr>
-</tbody>
-</table>
-
-<table width="100%">
-<thead>
-<tr><th width="25%">分支</th><th width="28%">脚本用途</th><th width="26%">建议内核</th><th width="21%">网络模式</th></tr>
-</thead>
-<tbody>
-<tr><td><strong>shell-script-only-for-boxproxy</strong></td><td>启动前按规则选择并切换内核</td><td>MetaCubeX/mihomo；自编译 eBPF 核心</td><td>eBPF、TUN、TPROXY、Redirect、Mixed、Enhance</td></tr>
 </tbody>
 </table>
 
