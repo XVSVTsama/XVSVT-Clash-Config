@@ -45,4 +45,4 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listen
 
 `mihomo.yaml` 与 `script_override.js` 中的内嵌模板需要保持一致。修改 TUN listener 的类型或字段时，同时检查脚本中按 `type: tun` 查找 listener 的逻辑及三个相关开关的字段处理，并确认生成配置仍包含预期的 `listeners` 项。
 
-Lite 脚本也内嵌 listener 模板；相关字段改动需要同步到完整脚本和 Lite 脚本。
+Lite 脚本也内嵌 listener 模板；相关字段改动需要同步到 `script_override.js` 与 `script_override_lite.js`。
