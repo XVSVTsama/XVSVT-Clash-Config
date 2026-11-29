@@ -1,4 +1,4 @@
-# listener(Tproxy) 覆写脚本
+# MetaCubeX/mihomo/listener(Tproxy) 覆写脚本
 
 本配置通过 `listeners` 中名为 `tproxy-in` 的 `tproxy` listener 提供透明代理入站，监听 `0.0.0.0:9898` 并启用 UDP。`tun` 仅保留 `enable: false`；`IPv6优先` 控制核心侧 IPv6 配置。
 
@@ -24,7 +24,7 @@
 ## 用法
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener(Tproxy)/script_override.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Flistener%28Tproxy%29/script_override.js
 ```
 
 把该地址作为订阅的覆写脚本加载，网络模式选 tproxy。文件首行的 `Compatible_With_Bettbox` 声明不要删除。
