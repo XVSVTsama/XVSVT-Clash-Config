@@ -90,7 +90,8 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/Vialib
 - [reddishJade/private_proxy](https://github.com/reddishJade/private_proxy)
 - [Accademia/Additional_Rule_For_Clash](https://github.com/Accademia/Additional_Rule_For_Clash)
 - [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules)
-- [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)（上游最后更新 2026-10-28，此后未再更新，按停更对待；未见正式停止维护公告，引用其规则时注意时效）
+- [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)（作者已在 [#1747](https://github.com/blackmatrix7/ios_rule_script/issues/1747) 宣布迁移，原仓库将于 2026 年底彻底停止自动更新；最后自动提交停在 2026-10-28）
+- [magical404/MagicRule](https://github.com/magical404/MagicRule)（`ios_rule_script` 的接续仓库，随缘更新）
 - [static-file-global.353355.xyz](https://static-file-global.353355.xyz/rules/cn-additional-list.mrs)（`cn-additional` 国内补充规则集）
 
 ### 图标作者与原项目
