@@ -1,4 +1,4 @@
-# listener(eBPF) 覆写脚本
+# liuran001/mihomo/listener(eBPF) 覆写脚本
 
 本配置通过 `listeners` 中名为 `ebpf-in` 的 eBPF listener 提供入站，包含 `local` 与 `shared` 两个角色。`local` 使用 cgroup，`shared` 默认使用 `packet_rewrite`；预留段及国内 IP 放行由内核处理，命中的流量不进入用户态。
 
@@ -47,7 +47,7 @@
 ## 用法
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener(eBPF)/script_override.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/liuran001%2Fmihomo%2Flistener%28eBPF%29/script_override.js
 ```
 
 把该地址作为订阅的覆写脚本加载，网络模式选 eBPF，内核使用 [字段来源](#字段来源) 中的 `-ebpf` 构建。文件首行的 `Compatible_With_Bettbox` 声明不要删除。
