@@ -1,4 +1,4 @@
-# listener(TUN)
+# MetaCubeX/mihomo/listener(TUN)
 
 本配置将 TUN 从顶层 `tun` 配置迁移为 `listeners` 数组中的 `tun-in` listener，类型为 `tun`。覆写脚本内嵌相同的 listener 模板，并按 `type: tun` 定位它，处理 TUN 相关 JS 开关。
 
@@ -38,7 +38,7 @@
 将以下地址作为订阅的覆写脚本加载，再在客户端按需启用对应的 JS 开关：
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener(TUN)/script_override.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Flistener%28TUN%29/script_override.js
 ```
 
 ## 维护
