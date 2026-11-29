@@ -983,7 +983,7 @@ const TEMPLATE = {
     "netflix": {
       "type": "http",
       "interval": 86400,
-      "behavior": "classical",
+      "behavior": "domain",
       "format": "text",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/DustinWin/domain-list-custom/domains/netflix.list",
       "path": "./ruleset/netflix.list"
