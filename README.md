@@ -494,7 +494,8 @@ venn-beta
 - [reddishJade/private_proxy](https://github.com/reddishJade/private_proxy)
 - [Accademia/Additional_Rule_For_Clash](https://github.com/Accademia/Additional_Rule_For_Clash)
 - [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules)
-- [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)（上游最后更新 2026-10-28，此后未再更新，按停更对待；未见正式停止维护公告，引用其规则时注意时效）
+- [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)（作者已在 [#1747](https://github.com/blackmatrix7/ios_rule_script/issues/1747) 宣布迁移，原仓库将于 2026 年底彻底停止自动更新；最后自动提交停在 2026-10-28）
+- [magical404/MagicRule](https://github.com/magical404/MagicRule)（`ios_rule_script` 的接续仓库，随缘更新）
 - [static-file-global.353355.xyz](https://static-file-global.353355.xyz/rules/cn-additional-list.mrs)（`cn-additional` 国内补充规则集）
 
 
@@ -543,6 +544,7 @@ venn-beta
 - 本仓库没有计划安排链式代理，需要链式代理的用户请自行安排。
 - 管理 API 默认绑定所有网络接口，公开模板也使用固定密钥；部署前请限制管理端口访问，并更换为独有强随机密钥。
 - Stash 的覆写机制是 `.stoverride` YAML 合并而非 mihomo JS，且 iOS Network Extension 有 15 MB / 50 MB 内存上限；`Likely/stash/tun` 分支目前是空占位，请勿把 mihomo 脚本直接用于 Stash。
+- blackmatrix7/ios_rule_script 的作者已在 [#1747](https://github.com/blackmatrix7/ios_rule_script/issues/1747) 宣布迁移至 [magical404/MagicRule](https://github.com/magical404/MagicRule)（随缘更新），原仓库将于 2026 年底彻底停止自动更新；本仓库当前配置未直接引用该规则源，致谢保留仅作来源记录。
 
 <a id="disclaimer"></a>
 
