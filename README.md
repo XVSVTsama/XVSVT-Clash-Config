@@ -50,13 +50,13 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/Vialib
 
 ## 致谢
 
-本项目建立在开源内核、客户端、规则集与图标资源之上。以下列出本项目使用或参考的相关项目；引用或参考不代表这些项目与本仓库存在合作或背书关系。具体资源请以各上游项目的说明和许可为准。括号内只标注与本仓库的关联或当前状态，不写项目介绍。
+本项目建立在开源内核、客户端、规则集与图标资源之上。以下列出本项目使用或参考的相关项目；引用或参考不代表这些项目与本仓库存在合作或背书关系。具体资源请以各上游项目的说明和许可为准。括号内只标注项目自身的状态（停更、迁移等），不写用途、运行环境或项目介绍。
 
 ### 内核与客户端
 
 - [Mihomo](https://github.com/MetaCubeX/mihomo)
-- [vernesong/mihomo](https://github.com/vernesong/mihomo)（`listener(eBPF)` 内核的上游分叉）
-- [liuran001/mihomo](https://github.com/liuran001/mihomo)（`listener(eBPF)` 分支所用内核）
+- [vernesong/mihomo](https://github.com/vernesong/mihomo)
+- [liuran001/mihomo](https://github.com/liuran001/mihomo)
 - [Bettbox](https://github.com/appshubcc/Bettbox)
 - [FlClash](https://github.com/chen08209/FlClash)
 - [ClashFest](https://github.com/Nemu-x/ClashFest)
@@ -67,7 +67,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/Vialib
 
 ### 安卓 root 模块
 
-- [BoxProxy / Box for Root](https://github.com/boxproxy/box)（`shell-script-only-for-boxproxy` 分支的运行环境）
+- [BoxProxy / Box for Root](https://github.com/boxproxy/box)
 - [CHIZI-0618/box4magisk](https://github.com/CHIZI-0618/box4magisk)
 - [CHIZI-0618/AndroidTProxyShell](https://github.com/CHIZI-0618/AndroidTProxyShell)
 - [taamarin/box_for_magisk](https://github.com/taamarin/box_for_magisk)
@@ -76,7 +76,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/Vialib
 
 ### 控制面板
 
-- [MetaCubeX/metacubexd](https://github.com/MetaCubeX/metacubexd)（配置中 `external-ui-url` 默认使用的面板）
+- [MetaCubeX/metacubexd](https://github.com/MetaCubeX/metacubexd)
 - [Zephyruso/zashboard](https://github.com/Zephyruso/zashboard)
 - [haishanh/yacd](https://github.com/haishanh/yacd)
 - [MetaCubeX/Yacd-meta](https://github.com/MetaCubeX/Yacd-meta)
@@ -92,7 +92,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/Vialib
 - [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules)
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)（作者已在 [#1747](https://github.com/blackmatrix7/ios_rule_script/issues/1747) 宣布迁移，原仓库将于 2026 年底彻底停止自动更新；最后自动提交停在 2026-10-28）
 - [magical404/MagicRule](https://github.com/magical404/MagicRule)（`ios_rule_script` 的接续仓库，随缘更新）
-- [static-file-global.353355.xyz](https://static-file-global.353355.xyz/rules/cn-additional-list.mrs)（配置中的 `cn-additional` 规则集）
+- [static-file-global.353355.xyz](https://static-file-global.353355.xyz/rules/cn-additional-list.mrs)
 
 ### 图标作者与原项目
 
