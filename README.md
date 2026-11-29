@@ -136,7 +136,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-an
 </tbody>
 </table>
 
-`Vialibrex/concord/tun` 与 `Likely/stash/tun` 目前是骨架分支：配置与脚本暂与 `main` 一致，尚未按对应内核适配，因此暂不提供订阅地址。
+`Vialibrex/concord/tun` 与 `Likely/stash/tun` 目前是占位分支：只含说明与许可证，配置模板与覆写脚本尚未提供，因此暂不提供订阅地址。
 
 <a id="yaml-config"></a>
 
