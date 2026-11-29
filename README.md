@@ -2,11 +2,20 @@
 
 本分支面向 [Concord](https://github.com/Vialibrex/concord) 内核（FlClash 自 v0.9.4-rs.1 起的 `-rs` 系列使用），沿用 `main` 的经典顶层 `tun` 形态。
 
-**当前只准备分支结构**：`mihomo.yaml`、`script_override.js`、`script_override_lite.js` 已建为空文件占位，内容尚未填写，避免给出未经 Concord 校验、看起来却像能用的配置。
+> **占位分支，暂不可用**：`mihomo.yaml`、`script_override.js`、`script_override_lite.js` 目前都是 0 字节空文件，内容尚未适配。填入内容并通过校验前，不要把这里的地址放进客户端订阅。
 
 ## 当前状态
 
-占位分支：三个配置文件为空，除本说明与 `LICENSE` 外没有可用内容。内容会在逐项适配、校验通过后填入，并在提交说明里写清验证方式。
+占位分支：三个配置文件为空，除本说明与 `LICENSE` 外没有可用内容。内容会在逐项适配、校验通过后填入，并在提交说明里写清验证方式与对应版本。
+
+## 警告
+
+- 配置文件为空，加载后不会产生任何有效配置。
+- Concord 不支持规则集的 `path-in-bundle`，直接沿用 `main` 的规则集会失效或告警。
+- `listeners`、`tunnels`、`ss-config` 等由宿主启动与停止；TUN 由 FlClash 托管，照抄 `main` 的顶层 `tun` 不代表内核会接管 TUN。
+- `external-controller` 在被 App 内嵌时由 App 设置，配置里的值会被忽略并告警。
+- 本分支的差异结论只来自 Concord 官方文档，没有实机验证。
+- 管理 API 默认绑定所有网络接口，部署前请限制访问范围并更换强随机密钥。
 
 ## Concord 与 mihomo 的已知差异
 
@@ -23,7 +32,11 @@
 
 ## 用法
 
-暂不提供订阅地址：配置文件为空。
+暂不提供订阅地址：配置文件为空。填入内容后可按下式加载：
+
+```text
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/Vialibrex%2Fconcord%2Ftun/script_override.js
+```
 
 ## 维护
 
@@ -35,6 +48,56 @@
 4. 用 Concord 的配置校验（若提供）跑一遍，把所有 warning 记录下来；
 5. 适配完成后把内容填进 `mihomo.yaml` 与两份覆写脚本，并在本文件写明对应 Concord 版本。
 
-## 许可证与第三方图标
+## 致谢
 
-本项目采用 [GNU GPL v3](LICENSE)。图标等第三方素材的来源与许可限制见 [main 分支图标说明](https://github.com/XVSVTsama/XVSVT-Clash-Config/blob/main/assets/icons/README.md)。
+本项目建立在开源内核、客户端、规则集与图标资源之上。以下列出本项目使用或参考的相关项目；引用或参考不代表这些项目与本仓库存在合作或背书关系。具体资源请以各上游项目的说明和许可为准。
+
+### 内核与客户端
+
+- [Concord](https://github.com/Vialibrex/concord)
+- [FlClash](https://github.com/chen08209/FlClash)
+- [Mihomo](https://github.com/MetaCubeX/mihomo)
+- [Bettbox](https://github.com/appshubcc/Bettbox)
+
+### 规则集作者与原项目
+
+- [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat)
+- [DustinWin/ruleset_geodata](https://github.com/DustinWin/ruleset_geodata)
+- [echs-top/proxy](https://github.com/echs-top/proxy)
+- [appshubcc/bett-rules](https://github.com/appshubcc/bett-rules)
+- [reddishJade/private_proxy](https://github.com/reddishJade/private_proxy)
+- [Accademia/Additional_Rule_For_Clash](https://github.com/Accademia/Additional_Rule_For_Clash)
+- [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules)
+- [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)
+
+### 图标作者与原项目
+
+- [Koolson/Qure](https://github.com/Koolson/Qure)
+- [aaANDkk/Qure_Style_SVG](https://github.com/aaANDkk/Qure_Style_SVG)
+- [DustinWin/ruleset_geodata](https://github.com/DustinWin/ruleset_geodata)
+- [AIsouler/MyClash](https://github.com/AIsouler/MyClash)
+- [Clash Verge](https://www.clashverge.dev/)
+- [Simple Icons](https://github.com/simple-icons/simple-icons)
+
+本分支是瘦分支，不含 `assets/` 目录；图标文件的来源、许可与使用约定统一见 [main 分支图标说明](https://github.com/XVSVTsama/XVSVT-Clash-Config/blob/main/assets/icons/README.md)。
+
+### 脚本与配置参考
+
+- [AIsouler/MyClash](https://github.com/AIsouler/MyClash)
+- [echs-top/proxy](https://github.com/echs-top/proxy)
+- [HenryChiao/MIHOMO_YAMLS](https://github.com/HenryChiao/MIHOMO_YAMLS)
+
+以上参考均用于学习与对照，具体实现以本仓库代码为准。
+
+## 开源协议
+
+本项目采用 [GNU GPL v3](LICENSE)，许可全文见本分支 [LICENSE](LICENSE)。
+
+- 图标等第三方素材不适用 GPL，其来源与许可限制见 [main 分支图标说明](https://github.com/XVSVTsama/XVSVT-Clash-Config/blob/main/assets/icons/README.md)。
+- 上游内核、客户端与规则集各自遵循其许可；分发或修改本仓库内容时，请自行核对并遵守这些许可。
+- 本仓库只包含配置模板与覆写脚本，不分发、不托管任何代理服务或节点。
+
+## 免责声明
+
+1. 本分支为占位结构，配置与脚本尚未适配，不保证可用。
+2. 使用者应自行评估使用、修改或传播本仓库内容所涉及的风险，并遵守所在地区适用的法律法规。因使用本仓库内容产生的后果，由使用者自行承担。
