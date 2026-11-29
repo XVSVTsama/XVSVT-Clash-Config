@@ -461,6 +461,8 @@ venn-beta
 - [Mihomo](https://github.com/MetaCubeX/mihomo)
 - [Bettbox](https://github.com/appshubcc/Bettbox)
 - [FlClash](https://github.com/chen08209/FlClash)
+- [Concord](https://github.com/Vialibrex/concord)
+- [Stash](https://stash.ws)
 
 ### 规则集作者与原项目
 
@@ -519,6 +521,7 @@ venn-beta
 - `实验剔除指定类型` 的协议表默认取值全为 false，等效于不生效，需用户手动调整相关取值才起作用；若已实际使用该功能，后续更新脚本前请先自行记录当前取值，获取新版脚本后再改回。
 - 本仓库没有计划安排链式代理，需要链式代理的用户请自行安排。
 - 管理 API 默认绑定所有网络接口，公开模板也使用固定密钥；部署前请限制管理端口访问，并更换为独有强随机密钥。
+- Stash 的覆写机制是 `.stoverride` YAML 合并而非 mihomo JS，且 iOS Network Extension 有 15 MB / 50 MB 内存上限；`Likely/stash/tun` 分支目前是空占位，请勿把 mihomo 脚本直接用于 Stash。
 
 <a id="disclaimer"></a>
 
