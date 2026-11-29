@@ -136,7 +136,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-an
 </tbody>
 </table>
 
-`Vialibrex/concord/tun` 与 `Likely/stash/tun` 目前是占位分支：只含说明与许可证，配置模板与覆写脚本尚未提供，因此暂不提供订阅地址。
+`Vialibrex/concord/tun` 与 `Likely/stash/tun` 目前是占位分支：`mihomo.yaml` 与两份覆写脚本已建为空文件，内容尚未适配，因此暂不提供订阅地址；填入内容后即可像其他分支一样按分支地址加载。
 
 <a id="yaml-config"></a>
 
@@ -515,7 +515,7 @@ venn-beta
 
 <!-- 新增警告在本节末尾照第一条的格式追加，一条一句话：对象 + 起始版本 + 变更 + 影响 + 本仓库态度 + 请用户自行安排。第一条即模板示例，不留空位。 -->
 
-- FlClash 自 **v0.9.4-rs.1** 起的 `-rs` 系列已改用 [Concord](https://github.com/Vialibrex/concord) 内核，该内核不支持 `path-in-bundle`；本仓库已建立骨架分支 `Vialibrex/concord/tun`，但尚未完成适配，暂不可直接使用。
+- FlClash 自 **v0.9.4-rs.1** 起的 `-rs` 系列已改用 [Concord](https://github.com/Vialibrex/concord) 内核，该内核不支持 `path-in-bundle`；本仓库已建立占位分支 `Vialibrex/concord/tun`，配置文件为空，尚未完成适配，暂不可直接使用。
 - `实验剔除指定类型` 的协议表默认取值全为 false，等效于不生效，需用户手动调整相关取值才起作用；若已实际使用该功能，后续更新脚本前请先自行记录当前取值，获取新版脚本后再改回。
 - 本仓库没有计划安排链式代理，需要链式代理的用户请自行安排。
 - 管理 API 默认绑定所有网络接口，公开模板也使用固定密钥；部署前请限制管理端口访问，并更换为独有强随机密钥。
