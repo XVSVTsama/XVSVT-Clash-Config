@@ -2,11 +2,11 @@
 
 本分支面向 [Concord](https://github.com/Vialibrex/concord) 内核（FlClash 自 v0.9.4-rs.1 起的 `-rs` 系列使用），沿用 `main` 的经典顶层 `tun` 形态。
 
-**当前只准备分支结构**：本分支暂不提供 `mihomo.yaml` 与两份覆写脚本，避免给出未经 Concord 校验、看起来却像能用的配置。
+**当前只准备分支结构**：`mihomo.yaml`、`script_override.js`、`script_override_lite.js` 已建为空文件占位，内容尚未填写，避免给出未经 Concord 校验、看起来却像能用的配置。
 
 ## 当前状态
 
-占位分支，只有本说明与 `LICENSE`。配置模板与覆写脚本会在逐项适配、校验通过后再提交，并在提交说明里写清验证方式。
+占位分支：三个配置文件为空，除本说明与 `LICENSE` 外没有可用内容。内容会在逐项适配、校验通过后填入，并在提交说明里写清验证方式。
 
 ## Concord 与 mihomo 的已知差异
 
@@ -23,7 +23,7 @@
 
 ## 用法
 
-暂不提供订阅地址与配置模板。
+暂不提供订阅地址：配置文件为空。
 
 ## 维护
 
@@ -33,7 +33,7 @@
 2. TUN 由 FlClash 托管，确认 `tun` 段哪些字段需要保留、哪些属于「接受但无效果」；
 3. `external-controller` 相关字段在被 App 内嵌时是否与 App 冲突；
 4. 用 Concord 的配置校验（若提供）跑一遍，把所有 warning 记录下来；
-5. 适配完成后补回 `mihomo.yaml` 与覆写脚本，并在本文件写明对应 Concord 版本。
+5. 适配完成后把内容填进 `mihomo.yaml` 与两份覆写脚本，并在本文件写明对应 Concord 版本。
 
 ## 许可证与第三方图标
 
