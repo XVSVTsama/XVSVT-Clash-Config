@@ -454,7 +454,7 @@ venn-beta
 
 <br>
 
-本项目建立在开源内核、客户端、规则集与图标资源之上。以下列出本项目使用或参考的相关项目；引用或参考不代表这些项目与本仓库存在合作或背书关系。具体资源请以各上游项目的说明和许可为准。
+本项目建立在开源内核、客户端、规则集与图标资源之上。以下列出本项目使用或参考的相关项目；引用或参考不代表这些项目与本仓库存在合作或背书关系。具体资源请以各上游项目的说明和许可为准。括号内只标注与本仓库的关联或当前状态，不写项目介绍。
 
 ### 内核与客户端
 
@@ -463,15 +463,15 @@ venn-beta
 - [liuran001/mihomo](https://github.com/liuran001/mihomo)（`listener(eBPF)` 分支所用内核）
 - [Bettbox](https://github.com/appshubcc/Bettbox)
 - [FlClash](https://github.com/chen08209/FlClash)
-- [ClashFest](https://github.com/Nemu-x/ClashFest)（Android / Android TV 客户端）
-- [SlothClash](https://github.com/Nemu-x/SlothClash)（Windows · macOS · Linux 桌面客户端）
-- [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev)（桌面 GUI 客户端）
+- [ClashFest](https://github.com/Nemu-x/ClashFest)
+- [SlothClash](https://github.com/Nemu-x/SlothClash)
+- [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev)
 - [Concord](https://github.com/Vialibrex/concord)
 - [Stash](https://stash.ws)
 
 ### 安卓 root 模块
 
-- [BoxProxy / Box for Root](https://github.com/boxproxy/box)（安卓 root 透明代理模块，`shell-script-only-for-boxproxy` 分支的运行环境）
+- [BoxProxy / Box for Root](https://github.com/boxproxy/box)（`shell-script-only-for-boxproxy` 分支的运行环境）
 - [CHIZI-0618/box4magisk](https://github.com/CHIZI-0618/box4magisk)
 - [CHIZI-0618/AndroidTProxyShell](https://github.com/CHIZI-0618/AndroidTProxyShell)
 - [taamarin/box_for_magisk](https://github.com/taamarin/box_for_magisk)
@@ -481,9 +481,9 @@ venn-beta
 ### 控制面板
 
 - [MetaCubeX/metacubexd](https://github.com/MetaCubeX/metacubexd)（配置中 `external-ui-url` 默认使用的面板）
-- [Zephyruso/zashboard](https://github.com/Zephyruso/zashboard)（现代化 Web 面板）
-- [haishanh/yacd](https://github.com/haishanh/yacd)（Yet Another Clash Dashboard）
-- [MetaCubeX/Yacd-meta](https://github.com/MetaCubeX/Yacd-meta)（Yacd 的 Meta 分支）
+- [Zephyruso/zashboard](https://github.com/Zephyruso/zashboard)
+- [haishanh/yacd](https://github.com/haishanh/yacd)
+- [MetaCubeX/Yacd-meta](https://github.com/MetaCubeX/Yacd-meta)
 
 ### 规则集作者与原项目
 
