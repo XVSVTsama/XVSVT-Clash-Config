@@ -59,6 +59,9 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/Vialib
 - [liuran001/mihomo](https://github.com/liuran001/mihomo)（`listener(eBPF)` 分支所用内核）
 - [Bettbox](https://github.com/appshubcc/Bettbox)
 - [FlClash](https://github.com/chen08209/FlClash)
+- [ClashFest](https://github.com/Nemu-x/ClashFest)（Android / Android TV 客户端）
+- [SlothClash](https://github.com/Nemu-x/SlothClash)（Windows · macOS · Linux 桌面客户端）
+- [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev)（桌面 GUI 客户端）
 - [Concord](https://github.com/Vialibrex/concord)
 - [Stash](https://stash.ws)
 
@@ -74,6 +77,9 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/Vialib
 ### 控制面板
 
 - [MetaCubeX/metacubexd](https://github.com/MetaCubeX/metacubexd)（配置中 `external-ui-url` 默认使用的面板）
+- [Zephyruso/zashboard](https://github.com/Zephyruso/zashboard)（现代化 Web 面板）
+- [haishanh/yacd](https://github.com/haishanh/yacd)（Yet Another Clash Dashboard）
+- [MetaCubeX/Yacd-meta](https://github.com/MetaCubeX/Yacd-meta)（Yacd 的 Meta 分支）
 
 ### 规则集作者与原项目
 
