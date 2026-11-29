@@ -130,11 +130,10 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-an
 <tr><td><strong>liuran001/mihomo/listener(eBPF)</strong></td><td><code>listeners.ebpf-in</code></td><td>liuran001/mihomo</td></tr>
 <tr><td><strong>not-any-listener</strong></td><td>无内置入站</td><td>由外部入站实现选择</td></tr>
 <tr><td><strong>Vialibrex/concord/tun</strong></td><td>顶层 <code>tun</code></td><td>Vialibrex/concord</td></tr>
-<tr><td><strong>Likely/stash/tun</strong></td><td>顶层 <code>tun</code></td><td>Stash（Likely）</td></tr>
 </tbody>
 </table>
 
-`Vialibrex/concord/tun` 与 `Likely/stash/tun` 目前是占位分支：配置文件为空，尚未适配，暂不提供订阅地址。
+`Vialibrex/concord/tun` 目前是占位分支：配置文件为空，尚未适配，暂不提供订阅地址。
 
 <a id="yaml-config"></a>
 
@@ -465,7 +464,6 @@ venn-beta
 - [SlothClash](https://github.com/Nemu-x/SlothClash)
 - [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev)
 - [Concord](https://github.com/Vialibrex/concord)
-- [Stash](https://stash.ws)
 
 ### 安卓 root 模块
 
@@ -541,7 +539,6 @@ venn-beta
 - `实验剔除指定类型` 的协议表默认取值全为 false，等效于不生效，需用户手动调整相关取值才起作用；若已实际使用该功能，后续更新脚本前请先自行记录当前取值，获取新版脚本后再改回。
 - 本仓库没有计划安排链式代理，需要链式代理的用户请自行安排。
 - 管理 API 默认绑定所有网络接口，公开模板也使用固定密钥；部署前请限制管理端口访问，并更换为独有强随机密钥。
-- Stash 的覆写机制是 `.stoverride` YAML 合并而非 mihomo JS，且 iOS Network Extension 有 15 MB / 50 MB 内存上限；`Likely/stash/tun` 分支目前是空占位，请勿把 mihomo 脚本直接用于 Stash。
 - blackmatrix7/ios_rule_script 的作者已在 [#1747](https://github.com/blackmatrix7/ios_rule_script/issues/1747) 宣布迁移至 [magical404/MagicRule](https://github.com/magical404/MagicRule)（随缘更新），原仓库将于 2026 年底彻底停止自动更新；本仓库当前配置未直接引用该规则源，致谢保留仅作来源记录。
 
 <a id="disclaimer"></a>
