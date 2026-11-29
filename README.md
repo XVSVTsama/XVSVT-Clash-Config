@@ -54,10 +54,26 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/Vialib
 
 ### 内核与客户端
 
-- [Concord](https://github.com/Vialibrex/concord)
-- [FlClash](https://github.com/chen08209/FlClash)
 - [Mihomo](https://github.com/MetaCubeX/mihomo)
+- [vernesong/mihomo](https://github.com/vernesong/mihomo)（eBPF 支持的上游分叉）
+- [liuran001/mihomo](https://github.com/liuran001/mihomo)（`listener(eBPF)` 分支所用内核）
 - [Bettbox](https://github.com/appshubcc/Bettbox)
+- [FlClash](https://github.com/chen08209/FlClash)
+- [Concord](https://github.com/Vialibrex/concord)
+- [Stash](https://stash.ws)
+
+### 安卓 root 模块
+
+- [BoxProxy / Box for Root](https://github.com/boxproxy/box)（安卓 root 透明代理模块，`shell-script-only-for-boxproxy` 分支的运行环境）
+- [CHIZI-0618/box4magisk](https://github.com/CHIZI-0618/box4magisk)
+- [CHIZI-0618/AndroidTProxyShell](https://github.com/CHIZI-0618/AndroidTProxyShell)
+- [taamarin/box_for_magisk](https://github.com/taamarin/box_for_magisk)
+
+后三者是 Box for Root 自述的启发与参考来源。
+
+### 控制面板
+
+- [MetaCubeX/metacubexd](https://github.com/MetaCubeX/metacubexd)（配置中 `external-ui-url` 默认使用的面板）
 
 ### 规则集作者与原项目
 
