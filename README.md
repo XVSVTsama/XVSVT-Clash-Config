@@ -55,7 +55,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/Vialib
 ### 内核与客户端
 
 - [Mihomo](https://github.com/MetaCubeX/mihomo)
-- [vernesong/mihomo](https://github.com/vernesong/mihomo)（eBPF 支持的上游分叉）
+- [vernesong/mihomo](https://github.com/vernesong/mihomo)（`listener(eBPF)` 内核的上游分叉）
 - [liuran001/mihomo](https://github.com/liuran001/mihomo)（`listener(eBPF)` 分支所用内核）
 - [Bettbox](https://github.com/appshubcc/Bettbox)
 - [FlClash](https://github.com/chen08209/FlClash)
@@ -92,7 +92,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/Vialib
 - [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules)
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)（作者已在 [#1747](https://github.com/blackmatrix7/ios_rule_script/issues/1747) 宣布迁移，原仓库将于 2026 年底彻底停止自动更新；最后自动提交停在 2026-10-28）
 - [magical404/MagicRule](https://github.com/magical404/MagicRule)（`ios_rule_script` 的接续仓库，随缘更新）
-- [static-file-global.353355.xyz](https://static-file-global.353355.xyz/rules/cn-additional-list.mrs)（`cn-additional` 国内补充规则集）
+- [static-file-global.353355.xyz](https://static-file-global.353355.xyz/rules/cn-additional-list.mrs)（配置中的 `cn-additional` 规则集）
 
 ### 图标作者与原项目
 
