@@ -59,24 +59,26 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/main/s
 
 ### 其他分支
 
+> 2026-11-29 起，原先不带内核前缀的 listener 分支已更名为带内核前缀的地址，旧分支已在远程删除，旧订阅地址失效。
+
 #### `script_override.js`
 
-listener(TUN)
+MetaCubeX/mihomo/listener(TUN)
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28TUN%29/script_override.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Flistener%28TUN%29/script_override.js
 ```
 
-listener(Tproxy)
+MetaCubeX/mihomo/listener(Tproxy)
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28Tproxy%29/script_override.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Flistener%28Tproxy%29/script_override.js
 ```
 
-listener(eBPF)
+liuran001/mihomo/listener(eBPF)
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28eBPF%29/script_override.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/liuran001%2Fmihomo%2Flistener%28eBPF%29/script_override.js
 ```
 
 not-any-listener
@@ -87,22 +89,22 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-an
 
 #### `script_override_lite.js`
 
-listener(TUN)
+MetaCubeX/mihomo/listener(TUN)
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28TUN%29/script_override_lite.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Flistener%28TUN%29/script_override_lite.js
 ```
 
-listener(Tproxy)
+MetaCubeX/mihomo/listener(Tproxy)
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28Tproxy%29/script_override_lite.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Flistener%28Tproxy%29/script_override_lite.js
 ```
 
-listener(eBPF)
+liuran001/mihomo/listener(eBPF)
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/listener%28eBPF%29/script_override_lite.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/liuran001%2Fmihomo%2Flistener%28eBPF%29/script_override_lite.js
 ```
 
 not-any-listener
@@ -125,12 +127,16 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-an
 </thead>
 <tbody>
 <tr><td><strong>main</strong></td><td>顶层 <code>tun</code></td><td>MetaCubeX/mihomo</td></tr>
-<tr><td><strong>listener(TUN)</strong></td><td><code>listeners.tun-in</code></td><td>MetaCubeX/mihomo</td></tr>
-<tr><td><strong>listener(Tproxy)</strong></td><td><code>listeners.tproxy-in</code></td><td>MetaCubeX/mihomo</td></tr>
-<tr><td><strong>listener(eBPF)</strong></td><td><code>listeners.ebpf-in</code></td><td>liuran001/mihomo</td></tr>
+<tr><td><strong>MetaCubeX/mihomo/listener(TUN)</strong></td><td><code>listeners.tun-in</code></td><td>MetaCubeX/mihomo</td></tr>
+<tr><td><strong>MetaCubeX/mihomo/listener(Tproxy)</strong></td><td><code>listeners.tproxy-in</code></td><td>MetaCubeX/mihomo</td></tr>
+<tr><td><strong>liuran001/mihomo/listener(eBPF)</strong></td><td><code>listeners.ebpf-in</code></td><td>liuran001/mihomo</td></tr>
 <tr><td><strong>not-any-listener</strong></td><td>无内置入站</td><td>由外部入站实现选择</td></tr>
+<tr><td><strong>Vialibrex/concord/tun</strong></td><td>顶层 <code>tun</code></td><td>Vialibrex/concord</td></tr>
+<tr><td><strong>Likely/stash/tun</strong></td><td>顶层 <code>tun</code></td><td>Stash（Likely）</td></tr>
 </tbody>
 </table>
+
+`Vialibrex/concord/tun` 与 `Likely/stash/tun` 目前是骨架分支：配置与脚本暂与 `main` 一致，尚未按对应内核适配，因此暂不提供订阅地址。
 
 <a id="yaml-config"></a>
 
@@ -509,7 +515,7 @@ venn-beta
 
 <!-- 新增警告在本节末尾照第一条的格式追加，一条一句话：对象 + 起始版本 + 变更 + 影响 + 本仓库态度 + 请用户自行安排。第一条即模板示例，不留空位。 -->
 
-- FlClash 自 **v0.9.4-rs.1** 起的 `-rs` 系列已改用 [Concord](https://github.com/chen08209/concord) 内核，该内核不支持 `path-in-bundle`，本仓库暂无针对 Concord 内核的适配计划，请用户自行安排。
+- FlClash 自 **v0.9.4-rs.1** 起的 `-rs` 系列已改用 [Concord](https://github.com/Vialibrex/concord) 内核，该内核不支持 `path-in-bundle`；本仓库已建立骨架分支 `Vialibrex/concord/tun`，但尚未完成适配，暂不可直接使用。
 - `实验剔除指定类型` 的协议表默认取值全为 false，等效于不生效，需用户手动调整相关取值才起作用；若已实际使用该功能，后续更新脚本前请先自行记录当前取值，获取新版脚本后再改回。
 - 本仓库没有计划安排链式代理，需要链式代理的用户请自行安排。
 - 管理 API 默认绑定所有网络接口，公开模板也使用固定密钥；部署前请限制管理端口访问，并更换为独有强随机密钥。
