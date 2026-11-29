@@ -1,10 +1,12 @@
 # Vialibrex/concord/tun 覆写脚本
 
-本分支面向 [Concord](https://github.com/Vialibrex/concord) 内核（FlClash 自 v0.9.4-rs.1 起的 `-rs` 系列使用），沿用 `main` 的经典顶层 `tun` 形态。`mihomo.yaml` 与两份覆写脚本当前与 `main` 完全一致，**尚未针对 Concord 做任何适配**：本分支目前只解决「同一套规则按内核分叉」的结构问题。
+本分支面向 [Concord](https://github.com/Vialibrex/concord) 内核（FlClash 自 v0.9.4-rs.1 起的 `-rs` 系列使用），沿用 `main` 的经典顶层 `tun` 形态。
+
+**当前只准备分支结构**：本分支暂不提供 `mihomo.yaml` 与两份覆写脚本，避免给出未经 Concord 校验、看起来却像能用的配置。
 
 ## 当前状态
 
-骨架分支。没有在 Concord 上跑过配置校验，也没有实机验证；不要把本分支的脚本地址当作可用交付。
+占位分支，只有本说明与 `LICENSE`。配置模板与覆写脚本会在逐项适配、校验通过后再提交，并在提交说明里写清验证方式。
 
 ## Concord 与 mihomo 的已知差异
 
@@ -21,7 +23,7 @@
 
 ## 用法
 
-暂不提供订阅地址：脚本尚未按 Concord 校验，直接加载会让使用者误以为已经支持。
+暂不提供订阅地址与配置模板。
 
 ## 维护
 
@@ -30,7 +32,8 @@
 1. 规则集 provider 去掉 `path-in-bundle`，确认 `classical` 与 `.mrs` 格式在 Concord 下的行为；
 2. TUN 由 FlClash 托管，确认 `tun` 段哪些字段需要保留、哪些属于「接受但无效果」；
 3. `external-controller` 相关字段在被 App 内嵌时是否与 App 冲突；
-4. 用 Concord 的配置校验（若提供）跑一遍，把所有 warning 记录下来。
+4. 用 Concord 的配置校验（若提供）跑一遍，把所有 warning 记录下来；
+5. 适配完成后补回 `mihomo.yaml` 与覆写脚本，并在本文件写明对应 Concord 版本。
 
 ## 许可证与第三方图标
 
