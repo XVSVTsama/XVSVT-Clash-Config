@@ -82,6 +82,8 @@ const ruleOptionsEnable = {
 
   'IPv6优先': false,
 
+  '禁用端口入站': false,
+
   '关闭FCM直连': false,
 
   'TGDC实验分流': false,
@@ -1430,6 +1432,9 @@ const serviceConfigs = TEMPLATE['proxy-groups']
     },
     {
       name: 'IPv6优先'
+    },
+    {
+      name: '禁用端口入站'
     },
     {
       name: 'TGDC实验分流'
@@ -3395,6 +3400,14 @@ function main(config, profileName) {
       : null;
 
   const result = deepClone(TEMPLATE);
+
+  if (ruleOptionsEnable['禁用端口入站'] === true) {
+    delete result.port;
+    delete result['socks-port'];
+    delete result['mixed-port'];
+    delete result.authentication;
+    delete result['skip-auth-prefixes'];
+  }
 
   if (ruleOptionsEnable['IPv6优先'] !== true) {
     result.ipv6 = false;
