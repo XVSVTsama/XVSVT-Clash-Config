@@ -11,6 +11,10 @@
 | TUN | `enable: false`，不配置其他 TUN 字段 |
 | `IPv6优先` | 控制核心侧 `ipv6`、`dns.ipv6` 与 `fake-ip-range6` |
 
+## 端口入站 JS 开关
+
+`禁用端口入站` 默认关闭，此时保留模板中的 HTTP、SOCKS、Mixed 端口与认证配置。开启后删除顶层 `port`、`socks-port`、`mixed-port`、`authentication`、`skip-auth-prefixes`；Mihomo 会把缺失端口按 `0` 处理并跳过对应监听器。`tproxy-in` listener 不受影响。
+
 ## 已知约束
 
 - 把流量送到 `tproxy-in` 的 TPROXY / REDIRECT 规则由客户端或系统侧建立；规则缺失时 listener 收不到流量。
