@@ -1,39 +1,6 @@
-// Bettbox 兼容声明：Bettbox 客户端的预期行为是在脚本开头识别该声明（并非全量读取），
-// 脚本需遵循此约定：声明必须置顶，删除或下移会导致"自定义规则开关"入口不显示。
-const Compatible_With_Bettbox = {
-  ruleOptionsEnable: true,
-  // 声明属于策略组的开关名称，需与 ruleOptionsEnable 的键完全一致
-  policyGroupOptions: [
-    '👉 手动选择',
-    '♻️ 自动选择',
-    '🔄 负载均衡',
-    '🔎 Google',
-    '♾️ Meta',
-    '🤖 AI大模型',
-    '📲 Telegram',
-    '✖️ Twitter',
-    '💬 Discord',
-    '👽 Reddit',
-    '💬 LINE',
-    '🎵 TikTok',
-    '🎥 Netflix',
-    '🎧 Spotify',
-    '🎬 Emby',
-    '🍎 海外苹果',
-    '💠 海外微软',
-    '🎮 Steam平台（非下载/CDN）',
-    '🎮 Games-Global',
-    '💳 金融支付',
-    '💝 Patreon',
-    '📚 EHentai',
-    '☁️ PikPak',
-  
-  ]
-};
-
 /**
  * ============================================================================
- *  Bettbox（FlClash 系内核 / mihomo 下游客户端）JS 覆写脚本
+ *  mihomo 下游客户端 JS 覆写脚本
  * ============================================================================
  *
  *  来源：
@@ -45,8 +12,7 @@ const Compatible_With_Bettbox = {
  *    https://github.com/XVSVTsama/XVSVT-Clash-Config
  *    作者：
  *    https://github.com/XVSVTsama
- *    用法：本脚本可直接作为 Bettbox / FlClash 系客户端的远程覆写脚本加载
- *         （文件首行为 Bettbox 兼容声明，请勿删除）。
+ *    用法：本脚本可直接作为支持 JS 覆写的客户端远程脚本加载。
  *
  *  用途：
  *    把当前订阅（原始配置）与本仓库维护的"标准模板"（mihomo.yaml）合并成最终生效配置。
@@ -116,17 +82,16 @@ const Compatible_With_Bettbox = {
  *       - 模板全局 proxy-server-nameserver 始终保留，作为最终兜底；
  *       相同 key 冲突时按 NAMESERVER_POLICY_PREFER_ORIGINAL 决定优先级。
  *
- *  使用方法（Bettbox / FlClash 系客户端通用）：
- *    配置 → 对应订阅右上角"..." → 编辑覆写脚本（或"打开脚本"）→ 新建脚本，
- *    把本文件全部内容粘贴进去保存，然后在该订阅上启用这个脚本即可。
+ *  使用方法：
+ *    在客户端订阅的 JS 覆写入口中加载本脚本；开关统一编辑 SWITCHES。
  * ============================================================================
  */
 
 // ============================================================================
-// Bettbox 开关定义（ruleOptionsEnable 的键即客户端开关面板；开关图标表见模板之后的 serviceConfigs）
+// JS 内部开关表：所有可快速编辑的开关集中在此对象，不向客户端声明开关面板。
 // ============================================================================
 
-const ruleOptionsEnable = {
+const SWITCHES = {
 
   /**
  * 自定义配置选项
@@ -204,7 +169,7 @@ const ruleOptionsEnable = {
   // 开启时改由 override.ip-version（统一 ipv6-prefer）生效。
   'IPv6优先': false,
   // --- 组与实验 ---
-  // 默认关闭：隐藏组 FCM 仅含 DIRECT；打开后优先使用 👉 手动选择，若该组已关闭则回退到 🌍 PROXY，再回退到 DIRECT（不移除 FCM 组）。开关图标取自 FCM 代理组的 icon 字段。
+  // 默认关闭：隐藏组 FCM 仅含 DIRECT；打开后优先使用 👉 手动选择，若该组已关闭则回退到 🌍 PROXY，再回退到 DIRECT（不移除 FCM 组）。
   '关闭FCM直连': false,
   // 开启 Telegram DC/地区实验分流；关闭时不改变原 Telegram 规则、策略组和规则集。
   'TGDC实验分流': false,
@@ -1729,143 +1694,6 @@ function findPriorityGroupInsertionIndex(proxyGroups) {
   return 1;
 }
 
-// 纯功能开关的面板图标：这些开关不生成策略组，图标只出现在开关面板（由 serviceConfigs 引用）。
-const FEATURE_SWITCH_ICONS = {
-  '强制证书验证': 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-Qure-Style-SVG-SSL.svg',
-  '关闭 Reality 增强': 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-Qure-Style-SVG-Spark.svg',
-  '试开启节点UDP': 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/self-udp.svg',
-  'IPv6优先': 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/self-ipv6-prefer.svg',
-  '剔除≥2x': 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/self-filter-high.svg',
-  '剔除≤0.5x': 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/self-filter-low.svg',
-  '剔除免费': 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/self-filter-free.svg',
-  '实验剔除指定类型': 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/self-filter-type.svg',
-  '代理节点 DNS 使用 TCP': 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/self-TCP.png',
-  '代理节点 DNS 使用国内': 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-AIsouler-MyClash-China.svg',
-  '关闭WebRTC阻断': 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/self-webrtc-block.svg',
-  'QUIC阻断': 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-Qure-Style-SVG-Quic.svg',
-  'UDP节点平铺': 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/self-udp.svg',
-  '开启Sniffer': 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-Qure-Style-SVG-Tracking.svg',
-  '禁用端口入站': 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/self-webrtc-block.svg',
-  '代理组interval改为5': 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-DustinWin-ruleset_geodata-auto.png',
-  'TUN MTU改为9000': 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/self-mtu.svg',
-  '开启端点独立NAT': 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/self-einat.svg',
-  '使用AIsouler直连规则': 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-AIsouler-MyClash-China.svg',
-};
-
-// Bettbox 的可视化开关图标：客户端会读取全局 serviceConfigs（name 对应 ruleOptionsEnable 的 key，
-// icon 为该开关行显示的图标）。上面只覆盖代理组；功能开关的图标来源：
-// 关闭FCM直连 从 FCM 代理组的 icon 字段派生；
-// 其余功能开关在此直接指定固定图标；所有图标均由本仓库 assets/icons 通过 jsDelivr 提供。
-const serviceConfigs = TEMPLATE['proxy-groups']
-  .filter(
-    (group) =>
-      group &&
-      typeof group.name === 'string' &&
-      Object.prototype.hasOwnProperty.call(ruleOptionsEnable, group.name)
-  )
-  .map((group) => ({
-    name: group.name,
-    icon: group.icon
-  }))
-  .concat([
-    {
-      name: '关闭FCM直连',
-      icon: (TEMPLATE['proxy-groups'].find((group) => group && group.name === 'FCM') || {}).icon
-    },
-    {
-      name: '强制证书验证',
-      icon: FEATURE_SWITCH_ICONS['强制证书验证']
-    },
-    {
-      name: '关闭 Reality 增强',
-      icon: FEATURE_SWITCH_ICONS['关闭 Reality 增强']
-    },
-    {
-      name: '试开启节点UDP',
-      icon: FEATURE_SWITCH_ICONS['试开启节点UDP']
-    },
-    {
-      name: 'IPv6优先',
-      icon: FEATURE_SWITCH_ICONS['IPv6优先']
-    },
-    {
-      name: 'TGDC实验分流',
-      icon: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-Qure-Style-SVG-Telegram.svg'
-    },
-    {
-      name: '使用SKK广告拦截',
-      icon: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/self-adblock.svg'
-    },
-    {
-      name: '使用AIsouler直连规则',
-      icon: FEATURE_SWITCH_ICONS['使用AIsouler直连规则']
-    },
-    {
-      name: '国家/地区分组',
-      icon: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-Qure-Style-SVG-Global.svg'
-    },
-    {
-      name: '剔除≥2x',
-      icon: FEATURE_SWITCH_ICONS['剔除≥2x']
-    },
-    {
-      name: '剔除≤0.5x',
-      icon: FEATURE_SWITCH_ICONS['剔除≤0.5x']
-    },
-    {
-      name: '剔除免费',
-      icon: FEATURE_SWITCH_ICONS['剔除免费']
-    },
-    {
-      name: '实验剔除指定类型',
-      icon: FEATURE_SWITCH_ICONS['实验剔除指定类型']
-    },
-    {
-      name: '入口解析',
-      icon: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-Qure-Style-SVG-Domestic.svg'
-    },
-    {
-      name: '代理节点 DNS 使用 TCP',
-      icon: FEATURE_SWITCH_ICONS['代理节点 DNS 使用 TCP']
-    },
-    {
-      name: '代理节点 DNS 使用国内',
-      icon: FEATURE_SWITCH_ICONS['代理节点 DNS 使用国内']
-    },
-    {
-      name: '关闭WebRTC阻断',
-      icon: FEATURE_SWITCH_ICONS['关闭WebRTC阻断']
-    },
-    {
-      name: 'QUIC阻断',
-      icon: FEATURE_SWITCH_ICONS['QUIC阻断']
-    },
-    {
-      name: 'UDP节点平铺',
-      icon: FEATURE_SWITCH_ICONS['UDP节点平铺']
-    },
-    {
-      name: '开启Sniffer',
-      icon: FEATURE_SWITCH_ICONS['开启Sniffer']
-    },
-    {
-      name: '禁用端口入站',
-      icon: FEATURE_SWITCH_ICONS['禁用端口入站']
-    },
-    {
-      name: '代理组interval改为5',
-      icon: FEATURE_SWITCH_ICONS['代理组interval改为5']
-    },
-    {
-      name: 'TUN MTU改为9000',
-      icon: FEATURE_SWITCH_ICONS['TUN MTU改为9000']
-    },
-    {
-      name: '开启端点独立NAT',
-      icon: FEATURE_SWITCH_ICONS['开启端点独立NAT']
-    }
-  ]);
-
 // ============================================================================
 // DNS 与 hosts 处理（私有 DNS 提取 + hosts 真假域名映射）
 // ============================================================================
@@ -2949,7 +2777,7 @@ function matchCountryRegionDefinitionsForJs(rawProxyName) {
 // ============================================================================
 
 // ============================================================================
-// Telegram DC/地区实验分流（仅在 ruleOptionsEnable['TGDC实验分流'] 为 true 时注入）
+// Telegram DC/地区实验分流（仅在 SWITCHES['TGDC实验分流'] 为 true 时注入）
 // DC1/DC3：Miami；DC2/DC4：Amsterdam；DC5：Singapore。
 // 静态 CIDR 无法可靠拆分同城 DC，因此策略组使用 DC 对命名。
 // ============================================================================
@@ -3062,7 +2890,7 @@ const TGDC_RULES = [
 // TGDC 实验分流：只在开关为 true 时修改 result。
 // ============================================================================
 function applyTelegramDcExperiment(result, originalProxies) {
-  if (ruleOptionsEnable['TGDC实验分流'] !== true) {
+  if (SWITCHES['TGDC实验分流'] !== true) {
     return;
   }
 
@@ -3103,10 +2931,10 @@ function applyTelegramDcExperiment(result, originalProxies) {
   const fallbackIndex = proxyGroups.findIndex(
     (group) => group && group.name === '📲 Telegram(兜底)'
   );
-  const telegramFallbackEnabled = ruleOptionsEnable['📲 Telegram'] !== false;
-  const autoSelectEnabled = ruleOptionsEnable['♻️ 自动选择'] !== false;
-  const manualSwitchEnabled = ruleOptionsEnable['👉 手动选择'] !== false;
-  const loadBalanceEnabled = ruleOptionsEnable['🔄 负载均衡'] !== false;
+  const telegramFallbackEnabled = SWITCHES['📲 Telegram'] !== false;
+  const autoSelectEnabled = SWITCHES['♻️ 自动选择'] !== false;
+  const manualSwitchEnabled = SWITCHES['👉 手动选择'] !== false;
+  const loadBalanceEnabled = SWITCHES['🔄 负载均衡'] !== false;
   let insertIndex = proxyGroups.length;
   if (telegramFallbackEnabled && fallbackIndex >= 0) {
     insertIndex = fallbackIndex;
@@ -3151,7 +2979,7 @@ function applyNodeFieldOverrides(proxies) {
   const nodeList = Array.isArray(proxies) ? proxies : [];
 
   // Reality 增强开关处理：默认开启（保留写入）；「关闭 Reality 增强」打开后跳过该字段。
-  const disableRealityEnhance = ruleOptionsEnable['关闭 Reality 增强'] === true;
+  const disableRealityEnhance = SWITCHES['关闭 Reality 增强'] === true;
 
   if (!disableRealityEnhance) {
     for (const proxy of nodeList) {
@@ -3179,7 +3007,7 @@ function applyNodeFieldOverrides(proxies) {
   }
 
   // 节点 UDP 开关处理：默认关闭时不修改；开启时为订阅顶层节点设置 udp: true。
-  const enableNodeUdp = ruleOptionsEnable['试开启节点UDP'] === true;
+  const enableNodeUdp = SWITCHES['试开启节点UDP'] === true;
 
   if (enableNodeUdp) {
     for (const proxy of nodeList) {
@@ -3193,7 +3021,7 @@ function applyNodeFieldOverrides(proxies) {
 
   // 节点 TLS 证书验证开关处理：默认不干预订阅节点原有 skip-cert-verify；
   //     开启「强制证书验证」时统一置为 false（强制校验证书），对全部节点一视同仁
-  const forceCertVerify = ruleOptionsEnable['强制证书验证'] === true;
+  const forceCertVerify = SWITCHES['强制证书验证'] === true;
 
   for (const proxy of nodeList) {
     if (!proxy || typeof proxy !== "object") {
@@ -3207,7 +3035,7 @@ function applyNodeFieldOverrides(proxies) {
 
   // IPv6 优先开关：仅在开启时修改订阅节点的通用 ip-version 字段。
   // ipv6 已经是仅 IPv6，保持不变；ipv6-prefer 切换为 ipv6；其他值（包括缺失）设为 ipv6-prefer。
-  const preferIPv6 = ruleOptionsEnable['IPv6优先'] === true;
+  const preferIPv6 = SWITCHES['IPv6优先'] === true;
 
   if (preferIPv6) {
     for (const proxy of nodeList) {
@@ -3234,9 +3062,9 @@ function applyProviderOverrides(result) {
   const providers = result['proxy-providers'];
   if (!providers || typeof providers !== 'object' || Array.isArray(providers)) return;
 
-  const forceCertVerify = ruleOptionsEnable['强制证书验证'] === true;
-  const enableNodeUdp = ruleOptionsEnable['试开启节点UDP'] === true;
-  const preferIPv6 = ruleOptionsEnable['IPv6优先'] === true;
+  const forceCertVerify = SWITCHES['强制证书验证'] === true;
+  const enableNodeUdp = SWITCHES['试开启节点UDP'] === true;
+  const preferIPv6 = SWITCHES['IPv6优先'] === true;
   if (!forceCertVerify && !enableNodeUdp && !preferIPv6) return;
 
   Object.keys(providers).forEach((name) => {
@@ -3261,14 +3089,14 @@ function applyProviderOverrides(result) {
 }
 
 // ============================================================================
-// SKK 广告拦截（仅在 ruleOptionsEnable['使用SKK广告拦截'] 为 true 时注入）
+// SKK 广告拦截（仅在 SWITCHES['使用SKK广告拦截'] 为 true 时注入）
 // 规则集来自 SukkaW/Surge 的 reject 系列，只取核心四件：基础域名集、non_ip
 // 关键词/通配规则、reject-drop 遥测静默丢弃、ip 劫持/botnet 集。
 // 不含 reject_extra（源经上游降级，误杀与性能代价更高）、reject_phishing
 // （反钓鱼，非广告）与 reject-no-drop（PCDN，非广告且 mihomo 无对应策略）。
 // ============================================================================
 
-// 开关图标：serviceConfigs 中同值内联（模板区求值时本常量尚未定义）。
+// 策略组图标：注入 SKK 广告拦截组时使用。
 const SKK_ADBLOCK_ICON =
   'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/self-adblock.svg';
 
@@ -3327,7 +3155,7 @@ const SKK_RULES = [
 // SKK 广告拦截：只在开关为 true 时修改 result。
 // ============================================================================
 function applySkkAdBlock(result) {
-  if (ruleOptionsEnable['使用SKK广告拦截'] !== true) {
+  if (SWITCHES['使用SKK广告拦截'] !== true) {
     return;
   }
 
@@ -3342,7 +3170,7 @@ function applySkkAdBlock(result) {
   // 入口组已先按相同定位点插入；只按入口开关偏移，不检查 PROXY 或入口组是否存在。
   const proxyGroups = result['proxy-groups'] || [];
   const insertIndex = findPriorityGroupInsertionIndex(proxyGroups);
-  const reserveEntryGroupPosition = ruleOptionsEnable['入口解析'] === true ? 1 : 0;
+  const reserveEntryGroupPosition = SWITCHES['入口解析'] === true ? 1 : 0;
   proxyGroups.splice(insertIndex + reserveEntryGroupPosition, 0, deepClone(SKK_PROXY_GROUP));
   result['proxy-groups'] = proxyGroups;
 
@@ -3359,7 +3187,7 @@ function applySkkAdBlock(result) {
 }
 
 // ============================================================================
-// AIsouler 直连规则（仅在 ruleOptionsEnable['使用AIsouler直连规则'] 为 true 时生效）
+// AIsouler 直连规则（仅在 SWITCHES['使用AIsouler直连规则'] 为 true 时生效）
 // 参照 AIsouler/MyClash 的国内直连写法，规则集均取自 appshubcc/bett-rules。
 // 只按模板中的原字符串定位与替换；模板改动后需同步修改这里的常量。
 // ============================================================================
@@ -3453,7 +3281,7 @@ function replaceAisoulerDomainFilters(list) {
 }
 
 function applyAisoulerDirectRules(result) {
-  if (ruleOptionsEnable['使用AIsouler直连规则'] !== true) {
+  if (SWITCHES['使用AIsouler直连规则'] !== true) {
     return;
   }
 
@@ -3548,8 +3376,8 @@ function collectDialerProxyProtectedNames(proxies) {
 
 function applyProxyMultiplierFilters(result, protectedNames) {
   const removedProxyNames = new Set();
-  const filterHigh = ruleOptionsEnable['剔除≥2x'] === true;
-  const filterLow = ruleOptionsEnable['剔除≤0.5x'] === true;
+  const filterHigh = SWITCHES['剔除≥2x'] === true;
+  const filterLow = SWITCHES['剔除≤0.5x'] === true;
   if (!filterHigh && !filterLow) return removedProxyNames;
   if (!Array.isArray(result.proxies)) return removedProxyNames;
 
@@ -3596,7 +3424,7 @@ const FREE_NODE_FILTER_REGEX = /免费|体验|试用|公益|白嫖|0元|\bfree\b
 // 返回被剔除的节点名集合，供地区分组判定候选。provider 节点不受影响。
 function applyFreeNodeFilter(result, protectedNames) {
   const removedProxyNames = new Set();
-  if (ruleOptionsEnable['剔除免费'] !== true) return removedProxyNames;
+  if (SWITCHES['剔除免费'] !== true) return removedProxyNames;
   if (!Array.isArray(result.proxies)) return removedProxyNames;
 
   result.proxies = result.proxies.filter((proxy) => {
@@ -3631,7 +3459,7 @@ function applyFreeNodeFilter(result, protectedNames) {
 }
 
 // 节点类型剔除名单（亚开关，独立维护，与倍率阈值、免费过滤词互不影响）。
-// 操作说明（本表按 type 从属嵌套、逐 type 修改；Bettbox 主开关「实验剔除指定类型」打开后才生效）：
+// 操作说明（本表按 type 从属嵌套、逐 type 修改；SWITCHES['实验剔除指定类型'] 打开后才生效）：
 // 二级 mode 是每个 type 的办法开关：false 不剔；true 剔整类；'selection' 用下属具体表；'combination' 用下属结构抉择表。
 // mode 为 true/false 时不看三级及以下设置；为 'selection'/'combination' 时只有对应表生效，另一张不看。
 // 三级具体表 selection：条目是互斥的具体类型，键为维度取值以 + 连接（如 'xhttp+reality'），节点须全中才算命中。
@@ -4053,7 +3881,7 @@ function matchesProxyTypeFilter(proxy) {
 
 function applyProxyTypeFilter(result, protectedNames) {
   const removedProxyNames = new Set();
-  if (ruleOptionsEnable['实验剔除指定类型'] !== true) return removedProxyNames;
+  if (SWITCHES['实验剔除指定类型'] !== true) return removedProxyNames;
   if (!Array.isArray(result.proxies)) return removedProxyNames;
 
   result.proxies = result.proxies.filter((proxy) => {
@@ -4131,7 +3959,7 @@ function buildCountryRegionProxyGroups(originalProxies) {
       urlTestSettings[key] = templateAutoGroup[key];
     }
   });
-  if (ruleOptionsEnable['代理组interval改为5'] === true) {
+  if (SWITCHES['代理组interval改为5'] === true) {
     urlTestSettings.interval = 5;
   }
   // fallback / load-balance 没有 tolerance，只继承文档列出的健康检查通用字段。
@@ -4296,7 +4124,7 @@ function appendCountryRegionParentsToTargets(proxyGroups, parentGroups, rules) {
 }
 
 function applyCountryRegionGrouping(result, originalProxies) {
-  if (ruleOptionsEnable['国家/地区分组'] !== true) return;
+  if (SWITCHES['国家/地区分组'] !== true) return;
   const { parentGroups, childGroups } = buildCountryRegionProxyGroups(originalProxies);
   if (parentGroups.length === 0) return;
   const proxyGroups = Array.isArray(result['proxy-groups']) ? result['proxy-groups'] : [];
@@ -4318,7 +4146,7 @@ function applyCountryRegionGrouping(result, originalProxies) {
 }
 
 // ============================================================================
-// 国内入口解析（仅在 ruleOptionsEnable['入口解析'] 为 true 时注入）
+// 国内入口解析（仅在 SWITCHES['入口解析'] 为 true 时注入）
 // ============================================================================
 
 // 保留命名空间：用于排除入口节点，并防止同名订阅节点抢占维护区定义。
@@ -4364,7 +4192,7 @@ const ENTRY_RESOLUTION_OPTIONS = [
 ];
 
 function selectedEntryResolutionOptions() {
-  if (ruleOptionsEnable['入口解析'] !== true) {
+  if (SWITCHES['入口解析'] !== true) {
     return [];
   }
   return ENTRY_RESOLUTION_OPTIONS.flatMap((option) => {
@@ -4472,7 +4300,7 @@ function applyEntryResolution(result) {
 
 // 仅处理最终节点 DNS：在 DNS/hosts 合并和入口解析后执行，不重新选择来源或改写节点。
 function applyProxyDnsTcp(result) {
-  if (ruleOptionsEnable['代理节点 DNS 使用 TCP'] !== true || !result.dns ||
+  if (SWITCHES['代理节点 DNS 使用 TCP'] !== true || !result.dns ||
       typeof result.dns !== 'object') {
     return;
   }
@@ -4598,7 +4426,7 @@ function removeUnusedRuleProviders(result) {
 }
 
 // ============================================================================
-// 入口函数：Bettbox / FlClash 系客户端会调用 main(config) 并使用其返回值
+// 入口函数：支持 JS 覆写的客户端会调用 main(config) 并使用其返回值
 // ============================================================================
 
 function main(config, profileName) {
@@ -4610,7 +4438,7 @@ function main(config, profileName) {
   // 数组，即订阅顶层 proxies；provider 节点此时尚未由内核加载，详见文件头的节点处理说明。
   const entryNamePattern = new RegExp(ENTRY_RESOLUTION_EXCLUDE_FILTER);
   const originalProxies = (Array.isArray(config.proxies) ? config.proxies : []).filter(
-    (proxy) => ruleOptionsEnable['入口解析'] !== true ||
+    (proxy) => SWITCHES['入口解析'] !== true ||
       !(proxy && typeof proxy.name === 'string' &&
         entryNamePattern.test(normalizeNameForJsMatching(proxy.name)))
   );
@@ -4626,7 +4454,7 @@ function main(config, profileName) {
   // ---- 2. 以模板为主体，深拷贝一份出来当作最终结果 ----
   const result = deepClone(TEMPLATE);
 
-  if (ruleOptionsEnable['禁用端口入站'] === true) {
+  if (SWITCHES['禁用端口入站'] === true) {
     delete result.port;
     delete result['socks-port'];
     delete result['mixed-port'];
@@ -4638,7 +4466,7 @@ function main(config, profileName) {
     ? result.listeners.find((listener) => listener && listener.type === 'tun')
     : null;
 
-  if (ruleOptionsEnable['代理节点 DNS 使用国内'] === true && result.dns) {
+  if (SWITCHES['代理节点 DNS 使用国内'] === true && result.dns) {
     result.dns['proxy-server-nameserver'] = [
       '114.114.114.114',
       'tls://223.5.5.5',
@@ -4646,7 +4474,7 @@ function main(config, profileName) {
     ];
   }
 
-  if (ruleOptionsEnable['代理组interval改为5'] === true) {
+  if (SWITCHES['代理组interval改为5'] === true) {
     (result['proxy-groups'] || []).forEach((group) => {
       if (group && Object.prototype.hasOwnProperty.call(group, 'interval')) {
         group.interval = 5;
@@ -4656,7 +4484,7 @@ function main(config, profileName) {
 
   // ---- 2.1 IPv6 开关（默认关闭）----
   // 模板已写好 v6 白名单（2000::/3 + fdfe:dcba:9876::/64），开关只负责加/撤。
-  if (ruleOptionsEnable['IPv6优先'] === true) {
+  if (SWITCHES['IPv6优先'] === true) {
     result.ipv6 = true;
     if (result.dns) {
       result.dns.ipv6 = true;
@@ -4675,11 +4503,11 @@ function main(config, profileName) {
     }
   }
 
-  if (ruleOptionsEnable['TUN MTU改为9000'] === true && tunListener) {
+  if (SWITCHES['TUN MTU改为9000'] === true && tunListener) {
     tunListener.mtu = 9000;
   }
 
-  if (ruleOptionsEnable['开启端点独立NAT'] === true && tunListener) {
+  if (SWITCHES['开启端点独立NAT'] === true && tunListener) {
     tunListener['endpoint-independent-nat'] = true;
   }
 
@@ -4707,10 +4535,10 @@ function main(config, profileName) {
     });
   }
 
-  // ---- 4. 动态过滤策略组：读取 ruleOptionsEnable 的单独开关 ----
+  // ---- 4. 动态过滤策略组：读取 SWITCHES 的单独开关 ----
   // 识别所有被禁用的策略组名字
   const disabledGroupNames = new Set();
-  if (ruleOptionsEnable['🔄 负载均衡'] === false) {
+  if (SWITCHES['🔄 负载均衡'] === false) {
     LOAD_BALANCE_STRATEGY_GROUP_NAMES.forEach((groupName) => disabledGroupNames.add(groupName));
   }
   const activeGroupNames = new Set();
@@ -4720,7 +4548,7 @@ function main(config, profileName) {
       // TGDC 开启后，📲 Telegram(兜底) 仍沿用原 📲 Telegram 开关。
       const optionName = group.name === '📲 Telegram(兜底)' ? '📲 Telegram' : group.name;
       // 默认如果规则选项里没写这个名字，就保持启用状态
-      if (ruleOptionsEnable[optionName] === false) {
+      if (SWITCHES[optionName] === false) {
         disabledGroupNames.add(group.name);
       } else {
         activeGroupNames.add(group.name);
@@ -4755,7 +4583,7 @@ function main(config, profileName) {
     ['关闭FCM直连', 'FCM']
   ];
   directSwitchGroups.forEach(([optionName, groupName]) => {
-    const directDisabled = ruleOptionsEnable[optionName] === true;
+    const directDisabled = SWITCHES[optionName] === true;
     result['proxy-groups'].forEach((group) => {
       if (!group || group.name !== groupName) return;
       if (directDisabled) {
@@ -4797,7 +4625,7 @@ function main(config, profileName) {
     typeof rule === 'string' &&
     rule.includes('NETWORK,UDP') &&
     rule.includes(WEBRTC_DST_PORT);
-  if (ruleOptionsEnable['关闭WebRTC阻断'] === true && Array.isArray(result.rules)) {
+  if (SWITCHES['关闭WebRTC阻断'] === true && Array.isArray(result.rules)) {
     if (result.rules.some(isWebRtcBlockingRule)) {
       result.rules = result.rules.filter((rule) => !isWebRtcBlockingRule(rule));
     }
@@ -4806,8 +4634,8 @@ function main(config, profileName) {
   // ---- 6.6 QUIC 阻断开关：默认关闭时不做任何处理 ----
   // WebRTC 阻断仍在时，把 443 并入其 DST-PORT；WebRTC 阻断已关闭时，
   // 以模板 WebRTC 规则为底（保留同一组 NOT 条件），端口换成 443 后置顶。
-  if (ruleOptionsEnable['QUIC阻断'] === true && Array.isArray(result.rules)) {
-    if (ruleOptionsEnable['关闭WebRTC阻断'] === true) {
+  if (SWITCHES['QUIC阻断'] === true && Array.isArray(result.rules)) {
+    if (SWITCHES['关闭WebRTC阻断'] === true) {
       const templateWebRtcRule = (TEMPLATE.rules || []).find(isWebRtcBlockingRule);
       if (templateWebRtcRule) {
         const quicRule = templateWebRtcRule.replace(WEBRTC_DST_PORT, 'DST-PORT,443');
@@ -4822,7 +4650,7 @@ function main(config, profileName) {
     }
   }
 
-  if (ruleOptionsEnable['QUIC阻断'] === true) {
+  if (SWITCHES['QUIC阻断'] === true) {
     removeQuicNameserverPolicies(result.dns);
     if (result.dns) {
       result.dns['prefer-h3'] = false;
@@ -4830,7 +4658,7 @@ function main(config, profileName) {
   }
 
   // ---- 6.7 Sniffer 开关：默认关闭时从输出中删除整个 sniffer 字段；打开后保留模板 sniffer ----
-  if (ruleOptionsEnable['开启Sniffer'] !== true) {
+  if (SWITCHES['开启Sniffer'] !== true) {
     delete result.sniffer;
   }
 
@@ -4876,7 +4704,7 @@ function main(config, profileName) {
   // 打开后在 MATCH,🌍 PROXY 之后平铺订阅顶层节点中明确写了 udp: true 的节点：
   // UDP 请求在 🌍 PROXY 当前节点不支持 UDP 时继续向下命中这些节点，
   // 仍无可用节点时由其后的 NETWORK,UDP,REJECT 拒绝。
-  if (ruleOptionsEnable['UDP节点平铺'] === true && Array.isArray(result.rules) && Array.isArray(result.proxies)) {
+  if (SWITCHES['UDP节点平铺'] === true && Array.isArray(result.rules) && Array.isArray(result.proxies)) {
     const matchIndex = result.rules.indexOf('MATCH,🌍 PROXY');
     if (matchIndex !== -1) {
       const udpNodeRules = result.proxies

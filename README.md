@@ -27,6 +27,8 @@
 
 `禁用端口入站` 默认关闭，此时保留模板中的 HTTP、SOCKS、Mixed 端口与认证配置。开启后从最终配置删除顶层 `port`、`socks-port`、`mixed-port`、`authentication`、`skip-auth-prefixes`；Mihomo 会把缺失端口按 `0` 处理并跳过对应监听器。TUN listener、`redir-port` 与 `tproxy-port` 不受影响。
 
+本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs` 或开关图标；所有开关统一在脚本顶部的 `SWITCHES` 表中编辑。策略组自身的 `icon` 字段仍保留，仅用于策略组显示。
+
 ## 已知约束
 
 - 脚本始终从内嵌模板生成 TUN listener；上述开关只修改字段，不负责新增、删除或启停 listener。
@@ -39,7 +41,7 @@
 
 ## 用法
 
-将以下地址作为订阅的覆写脚本加载，再在客户端按需启用对应的 JS 开关：
+将以下地址作为订阅的覆写脚本加载，再在脚本内编辑 `SWITCHES` 表：
 
 ```text
 https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Flistener%28TUN%29/script_override.js
