@@ -206,21 +206,11 @@ const QUIC_REMOVED_NAMESERVER_POLICY_KEYS = new Set([
 const TEMPLATE = {
   "mode": "rule",
   "find-process-mode": "strict",
-  "mixed-port": 7254,
-  "port": 7249,
-  "socks-port": 7346,
   "allow-lan": true,
   "bind-address": "*",
   "lan-allowed-ips": [
     "0.0.0.0/0",
     "::/0"
-  ],
-  "authentication": [
-    "xvsvt:132e6671f6c386a7"
-  ],
-  "skip-auth-prefixes": [
-    "127.0.0.1/8",
-    "::1/128"
   ],
   "etag-support": true,
   "global-ua": "clash.meta",
