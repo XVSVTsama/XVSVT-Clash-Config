@@ -227,7 +227,6 @@ const TEMPLATE = {
     "::1/128"
   ],
   "etag-support": true,
-  "global-ua": "clash.meta",
   "ipv6": true,
   "log-level": "info",
   // 安全警告：管理 API 绑定所有网络接口，且 CORS 允许任意来源；请仅在可信网络使用，并通过防火墙限制访问。
