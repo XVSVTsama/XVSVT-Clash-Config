@@ -244,6 +244,7 @@
         <li class="step"><span class="step-number" aria-hidden="true">3</span><div class="step-copy"><h3>确认最终目标仍是域名</h3><p>改写后的 <code>server</code> 仍需继续进行 DNS 解析。</p></div></li>
         <li class="step"><span class="step-number" aria-hidden="true">4</span><div class="step-copy"><h3>使用模板全局解析器</h3><p>订阅没有私有 DoH，因此节点域名由模板全局 <code>proxy-server-nameserver</code> 解析。</p></div></li>
       </ol>
+      <aside class="note"><p><strong>特殊等价形态：本地回环入口写在 policy 中。</strong>如果 <code>proxy-server-nameserver-policy</code> 只是把 hosts 左侧的假域名指向与 <code>dns.listen</code> 同端口的本地回环地址，那么它等价于把订阅的全局 <code>proxy-server-nameserver</code> 写成该回环地址后再执行 hosts 映射。它不是需要迁移到最终域名的私有 DNS 策略；完成 hosts 改写后应按本情形的普通流程，由模板全局 <code>proxy-server-nameserver</code> 解析，并删除这组入口 policy。</p></aside>
     </section>
 
     <section class="scenario" id="case-doh" aria-labelledby="title-doh">

@@ -58,6 +58,7 @@ proxies:
 <tr><td>没有被更高优先级规则抵消</td><td>没有其他同名 hosts、policy 或客户端规则覆盖它</td><td>最终结果可能不是右侧值</td></tr>
 </tbody></table>
 <p>因此，“左侧假目标 → 右侧真入口”描述的是 YAML 设计意图；“什么时候真正生效”取决于 hosts 开关、左侧域名是否实际被使用、右侧值是否有效、客户端是否让 hosts 参与解析，以及是否存在覆盖规则。</p>
+<p><strong>特殊等价形态：</strong>如果 <code>proxy-server-nameserver-policy</code> 只是把 hosts 左侧的假域名指向与 <code>dns.listen</code> 同端口的本地回环地址，那么这组 policy 等价于先把全局 <code>proxy-server-nameserver</code> 写成该回环地址，再按仅有 hosts 真假映射的流程处理。hosts 改写完成后，最终域名应回到普通全局 DNS 解析；这组入口 policy 不应迁移到最终域名，也不应保留在输出中。</p>
 <h4 id="mihomo-native-hosts">Mihomo 原生节点解析行为（补充）</h4>
 <table><thead><tr><th>映射情况</th><th>节点解析行为</th></tr></thead><tbody>
 <tr><td>节点域名 → IP，或旧域名 → 新域名 → IP。</td><td>hosts 映射最终指向 IP，节点直接使用该 IP。</td></tr>
