@@ -59,7 +59,7 @@ proxies:
 </tbody></table>
 <p>因此，“左侧假目标 → 右侧真入口”描述的是 YAML 设计意图；“什么时候真正生效”取决于 hosts 开关、左侧域名是否实际被使用、右侧值是否有效、客户端是否让 hosts 参与解析，以及是否存在覆盖规则。</p>
 <p><strong>特殊等价形态：</strong>如果 <code>proxy-server-nameserver-policy</code> 只把 hosts 左侧的假域名指向与 <code>dns.listen</code> 同端口的本地回环地址，这组 policy 与全局 <code>proxy-server-nameserver</code> 使用该回环地址的写法等价。</p>
-<pre># 写法一：假域名的入口解析写在 policy 中
+<pre># policy写法：假域名的入口解析写在 policy 中
 dns:
   listen: 127.0.0.1:7846
   proxy-server-nameserver:
@@ -68,9 +68,8 @@ dns:
     FAKE_ENTRY_A: udp://127.0.0.1:7846
     FAKE_ENTRY_B: udp://127.0.0.1:7846
 
-# 等价写法：本地回环入口写在全局 proxy-server-nameserver 中
+# 一般写法：本地回环入口写在全局 proxy-server-nameserver 中
 dns:
-  listen: 127.0.0.1:7846
   proxy-server-nameserver:
     - udp://127.0.0.1:7846</pre>
 <h4 id="mihomo-native-hosts">Mihomo 原生节点解析行为（补充）</h4>
