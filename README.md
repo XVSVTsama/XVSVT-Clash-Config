@@ -19,6 +19,10 @@
 | `enable` / `exclude-uid` | 由客户端注入；脚本移除 `mode` 与角色上的 `enable`，避免与客户端注入字段冲突 |
 | TUN 专属开关 | 脚本不包含 `TUN MTU改为9000` 与 `开启端点独立NAT` |
 
+## 端口入站 JS 开关
+
+`禁用端口入站` 默认关闭，此时保留模板中的 HTTP、SOCKS、Mixed 端口与认证配置。开启后删除顶层 `port`、`socks-port`、`mixed-port`、`authentication`、`skip-auth-prefixes`；Mihomo 会把缺失端口按 `0` 处理并跳过对应监听器。`ebpf-in` listener 不受影响。
+
 ## 字段来源
 
 `type: ebpf` 不是 mihomo 主线的能力，主线内核遇到该类型会报 `unsupport proxy type: ebpf`：
