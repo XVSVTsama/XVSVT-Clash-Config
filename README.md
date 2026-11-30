@@ -23,6 +23,10 @@
 | `TUN MTU改为9000` | 将 TUN listener 的 `mtu` 设为 `9000`。 | 沿用模板值 `1500`。 |
 | `开启端点独立NAT` | 将 TUN listener 的 `endpoint-independent-nat` 设为 `true`。 | 沿用模板值 `false`。 |
 
+## 端口入站 JS 开关
+
+`禁用端口入站` 默认关闭，此时保留模板中的 HTTP、SOCKS、Mixed 端口与认证配置。开启后从最终配置删除顶层 `port`、`socks-port`、`mixed-port`、`authentication`、`skip-auth-prefixes`；Mihomo 会把缺失端口按 `0` 处理并跳过对应监听器。TUN listener、`redir-port` 与 `tproxy-port` 不受影响。
+
 ## 已知约束
 
 - 脚本始终从内嵌模板生成 TUN listener；上述开关只修改字段，不负责新增、删除或启停 listener。
