@@ -1,78 +1,40 @@
 const SWITCHES = {
-
   '👉 手动选择': true,
-
   '♻️ 自动选择': false,
-
   '🔎 Google': false,
-
   '♾️ Meta': false,
-
   '🤖 AI大模型': false,
-
   '📲 Telegram': false,
-
   '✖️ Twitter': false,
-
   '💬 Discord': false,
-
   '👽 Reddit': false,
-
   '💬 LINE': false,
-
   '🎵 TikTok': false,
-
   '🎥 Netflix': false,
-
   '🎧 Spotify': false,
-
   '🎬 Emby': false,
-
   '🍎 海外苹果': false,
-
   '💠 海外微软': false,
-
   '🎮 Steam平台（非下载/CDN）': false,
-
   '🎮 Games-Global': false,
-
   '💳 金融支付': false,
-
   '💝 Patreon': false,
-
   '📚 EHentai': false,
-
   '☁️ PikPak': false,
-
   '强制证书验证': false,
-
   '关闭 Reality 增强': false,
-
   '试开启节点UDP': false,
-
   'IPv6优先': false,
-
   '关闭FCM直连': false,
-
   'TGDC实验分流': false,
-
   '使用SKK广告拦截': false,
-
   '国家/地区分组': false,
-
   '剔除≥2x': false,
   '剔除≤0.5x': false,
-
   '剔除免费': false,
-
   '入口解析': false,
-
   '关闭WebRTC阻断': false,
-
   'QUIC阻断': false,
-
-
-
 };
 
 const REMOVE_ROUTING_RULES_FOR_DISABLED_GROUPS = new Set([

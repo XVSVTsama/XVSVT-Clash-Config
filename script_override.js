@@ -98,123 +98,48 @@
 // ============================================================================
 
 const SWITCHES = {
-
-  /**
- * 自定义配置选项
- * 为模板里的每个代理组（策略组）单独定义开关：
- * true  = 启用该策略组
- * false = 禁用该策略组（会从 proxy-groups 中移除并清理引用；业务组还会删除对应路由规则）
- * 另有只调整组内节点的功能开关（FCM 的直连开关）：不涉及策略组启停。
- */
-
-  // 手动选择策略组
   '👉 手动选择': true,
-  // 延迟自动选择策略组
   '♻️ 自动选择': false,
-  // --- 代理组（策略组）单独控制开关 ---
-  // 负载均衡策略组
   '🔄 负载均衡': false,
-  // Google / Google-CN 共用独立策略组；Google FCM 与 AI 特例仍由原规则处理。
   '🔎 Google': false,
-  // Meta 社交平台策略组
   '♾️ Meta': false,
-  // AI 大模型策略组
   '🤖 AI大模型': false,
-  // Telegram 通讯软件策略组
   '📲 Telegram': false,
-  // Twitter 社交平台策略组
   '✖️ Twitter': false,
-  // Discord 通讯软件策略组
   '💬 Discord': false,
-  // Reddit 社交平台策略组
   '👽 Reddit': false,
-  // LINE 通讯软件策略组
   '💬 LINE': false,
-
-
-  // TikTok 视频平台策略组
   '🎵 TikTok': false,
-  // Netflix 流媒体策略组
   '🎥 Netflix': false,
-  // Spotify 音乐流媒体策略组
   '🎧 Spotify': false,
-  // Emby 播放器进程分流策略组
   '🎬 Emby': false,
-  // 海外 Apple 平台服务
   '🍎 海外苹果': false,
-  // 海外 Microsoft 平台服务
   '💠 海外微软': false,
-  // Steam 平台服务，不负责下载/CDN
   '🎮 Steam平台（非下载/CDN）': false,
-  // 游戏策略组
   '🎮 Games-Global': false,
-  // 金融支付；Instagram 统一归入 Meta。
   '💳 金融支付': false,
-  // Patreon 赞助平台策略组
   '💝 Patreon': false,
-  // EHentai 策略组
   '📚 EHentai': false,
-  // PikPak 网盘策略组
   '☁️ PikPak': false,
-
-
-
-  // --- 节点字段修正 ---
-  // 开启时统一把订阅节点 skip-cert-verify 置为 false（强制校验证书）；关闭时不干预，保留订阅节点原有设置。
-  // provider 节点不在此遍历范围内，开启时改由 override.skip-cert-verify 生效。
   '强制证书验证': false,
-  // 默认关闭：为带非空 public-key/short-id 的 Reality 节点启用 support-x25519mlkem768（X25519MLKEM768 后量子密钥协商）；
-  // 打开本开关后不再写入该字段，保留订阅节点原有值。
-  // 仅遍历订阅顶层 proxies；provider 的 override 只能改固定字段，
-  // 无法改写嵌套 reality-opts，故不涉及 provider 节点。
   '关闭 Reality 增强': false,
-  // 默认不改动订阅节点的 udp；开启时统一设置为 true，允许 UDP 通过代理。
-  // provider 节点不在此遍历范围内，开启时改由 override.udp 生效。
   '试开启节点UDP': false,
-  // 开启后按节点 ip-version 优先使用 IPv6；provider 节点不在此遍历范围内，
-  // 开启时改由 override.ip-version（统一 ipv6-prefer）生效。
   'IPv6优先': false,
-  // --- 组与实验 ---
-  // 默认关闭：隐藏组 FCM 仅含 DIRECT；打开后优先使用 👉 手动选择，若该组已关闭则回退到 🌍 PROXY，再回退到 DIRECT（不移除 FCM 组）。
   '关闭FCM直连': false,
-  // 开启 Telegram DC/地区实验分流；关闭时不改变原 Telegram 规则、策略组和规则集。
   'TGDC实验分流': false,
-  // 开启后注入 SukkaW/Surge 的 reject 规则集与广告拦截策略组；关闭时不注入其策略组、规则集和规则。
   '使用SKK广告拦截': false,
-  // 默认关闭：不做任何改动。开启后按 AIsouler/MyClash 的写法替换国内直连类规则（规则集均取自 bett-rules）：
-  // 直连域名改为 geolocation-cn、games_cn、synology、nvidia_cn、apple_cn、microsoft_cn 与 MyClash 的 3 条字面规则，
-  // private 改为 bett 的 geosite/private 并移到直连段最前；cn_ip、private_ip 不加 no-resolve 放在 MATCH 之前兜底；
-  // DNS 与 fake-ip 的国内部分改用 cn（geosite/cn），沿用本配置的 DNS 服务器；UDP 阻断规则的国内排除改为 MyClash 写法。
   '使用AIsouler直连规则': false,
-  // --- 节点筛选与分组 ---
-  // 为合格的订阅顶层节点生成按国家/地区划分的策略组；与入口解析开关独立。
-  // 只读取订阅顶层 proxies，不枚举 proxy-providers。
   '国家/地区分组': false,
-  // 先按节点名称中的显式数值倍率筛选顶层节点，再据此生成国家/地区组；
-  // 某地区节点全部被筛除时不建该地区组。不处理 proxy-providers。
   '剔除≥2x': false,
   '剔除≤0.5x': false,
-  // 开启后删除名称中带免费类过滤词的顶层节点；过滤词独立维护（见 FREE_NODE_FILTER_REGEX），与倍率剔除互不影响。
   '剔除免费': false,
   '实验剔除指定类型': false,
-  // 开启后，维护区所有分类的入口节点统一加入“国内入口解析”组，不进入其他代理组。
   '入口解析': false,
-  // --- 网络与规则 ---
-  // 最后为节点解析 DNS 的无协议地址补 tcp://；不改变显式协议、出口后缀或 DNS 优先级。
   '代理节点 DNS 使用 TCP': false,
   '代理节点 DNS 使用国内': false,
-  // 默认关闭：保留 WebRTC 阻断规则；打开后删除所有同时包含指定 UDP 网络和端口特征的规则。
   '关闭WebRTC阻断': false,
-  // 默认关闭：不改动规则；打开后阻断非国内、非游戏的 UDP 443（QUIC）。
-  // “关闭WebRTC阻断”未开启时，把 443 并入 WebRTC 阻断规则的 DST-PORT；
-  // 已开启时，按同一组 NOT 条件另建一条 UDP 443 阻断规则并置顶。
   'QUIC阻断': false,
-  // 默认关闭：打开后在 MATCH,🌍 PROXY 之后平铺订阅顶层节点中明确写了 udp: true 的节点，
-  // 各生成一条 MATCH,<节点名>，供 🌍 PROXY 当前节点不支持 UDP 时继续向下命中；
-  // 仍无可用节点时由其后的 NETWORK,UDP,REJECT 拒绝。
   'UDP节点平铺': false,
-  // 默认关闭：直接从输出中删除整个 sniffer 字段（而非改 enable: false），嗅探交由内核或客户端默认值决定；
-  // 打开后保留模板 sniffer。
   '开启Sniffer': false,
   '代理组interval改为5': false,
 };
