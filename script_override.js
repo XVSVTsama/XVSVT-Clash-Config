@@ -1900,17 +1900,9 @@ function compressExactDnsPolicyKeys(policy) {
     return policy;
   }
   const rules = Object.keys(policy);
-  const isExactDomainRule = (rule) =>
-    typeof rule === "string" &&
-    rule.trim() === rule &&
-    !rule.includes(",") &&
-    !rule.includes(":") &&
-    !rule.includes("*") &&
-    !rule.startsWith("+") &&
-    !rule.startsWith(".");
   const groups = new Map();
   rules.forEach((rule, index) => {
-    if (!isExactDomainRule(rule)) {
+    if (!isExactDnsDomainRule(rule)) {
       return;
     }
     const signature = JSON.stringify(asNameserverList(policy[rule]));
@@ -2487,6 +2479,70 @@ function resolveHostsChain(startDomain, hosts) {
   return { target: "", chain, type: "cycle" };
 }
 
+function isExactDnsDomainRule(rule) {
+  if (typeof rule !== 'string') {
+    return false;
+  }
+  const trimmed = rule.trim().toLowerCase();
+  return trimmed !== '' &&
+    trimmed === rule.trim() &&
+    normalizeDomain(trimmed) === trimmed &&
+    !/[*,:+]/.test(trimmed);
+}
+
+// 只移除已经由 hosts 假域名入口和本地 DNS 监听共同证明的 policy。
+// 无 hosts 映射、混合 resolver、循环映射和其他私有 policy 均保持不变。
+function removeHostsEntryLoopProxyPolicies(config, rules) {
+  const dns = config && config.dns;
+  if (!dns || dns["use-hosts"] !== true ||
+      !rules.hosts || Object.keys(rules.hosts).length === 0 ||
+      !rules.proxyServerNameserverPolicy ||
+      Object.keys(rules.proxyServerNameserverPolicy).length === 0) {
+    return;
+  }
+
+  const proxyDomains = new Set();
+  for (const proxy of Array.isArray(config.proxies) ? config.proxies : []) {
+    if (!proxy || typeof proxy.server !== 'string' || isIPAddress(proxy.server)) {
+      continue;
+    }
+    const domain = normalizeDomain(proxy.server);
+    if (domain) {
+      proxyDomains.add(domain);
+    }
+  }
+
+  for (const [rule, value] of Object.entries(
+    rules.proxyServerNameserverPolicy
+  )) {
+    if (!isExactDnsDomainRule(rule) ||
+        !proxyDomains.has(rule) ||
+        !Object.prototype.hasOwnProperty.call(rules.hosts, rule)) {
+      continue;
+    }
+
+    const resolved = resolveHostsChain(rule, rules.hosts);
+    if (!resolved || resolved.type === 'cycle' || !resolved.target) {
+      continue;
+    }
+    const effective = isIPAddress(resolved.target)
+      ? resolved.target
+      : normalizeDomain(resolved.target);
+    if (!effective || effective === rule) {
+      continue;
+    }
+
+    const nameservers = asNameserverList(value);
+    if (nameservers.length === 0 || nameservers.some(
+      (nameserver) => getDnsListenCoverage(dns.listen, nameserver) !== 'covered'
+    )) {
+      continue;
+    }
+
+    delete rules.proxyServerNameserverPolicy[rule];
+  }
+}
+
 // 出现同一个域名规则 key 时，订阅原始配置(true) 还是模板(false) 优先（模板目前未配置
 // proxy-server-nameserver-policy，因此该开关当前实际只影响订阅来源之间的合并）
 const NAMESERVER_POLICY_PREFER_ORIGINAL = true;
@@ -2494,6 +2550,7 @@ const NAMESERVER_POLICY_PREFER_ORIGINAL = true;
 // 根据节点域名补充 DNS
 function smartMergeDnsNode(config, result) {
   const rules = collectDnsRules(config);
+  removeHostsEntryLoopProxyPolicies(config, rules);
   const proxyServerNameserverPolicy = filterPublicDnsPolicy(
     rules.proxyServerNameserverPolicy
   );
@@ -2751,7 +2808,12 @@ function smartMergeDnsNode(config, result) {
     }
   }
 
-  result.dns["proxy-server-nameserver-policy"] = compressExactDnsPolicyKeys(newPolicy);
+  const compressedPolicy = compressExactDnsPolicyKeys(newPolicy);
+  if (Object.keys(compressedPolicy).length > 0) {
+    result.dns["proxy-server-nameserver-policy"] = compressedPolicy;
+  } else {
+    delete result.dns["proxy-server-nameserver-policy"];
+  }
 
   if (Object.keys(newHosts).length) {
     result.hosts = newHosts;
