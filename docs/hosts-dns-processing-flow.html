@@ -239,12 +239,12 @@
       <h2 id="title-hosts">情形一：只有 hosts 真假映射</h2>
       <p class="scenario-intro">订阅未提供私有 DoH；节点原始 <code>server</code> 使用 hosts 左侧的假域名。</p>
       <ol class="steps" aria-label="只有 hosts 真假映射时的处理步骤">
-        <li class="step"><span class="step-number" aria-hidden="true">1</span><div class="step-copy"><h3>检查生效条件</h3><p>需满足 <code>use-hosts=true</code>，且 <code>dns.listen</code> 与节点解析入口在对应端口形成回环。</p></div></li>
-        <li class="step"><span class="step-number" aria-hidden="true">2</span><div class="step-copy"><h3>命中 hosts 映射</h3><p>节点 <code>server</code> 从左侧假域名改写为右侧真域名。</p></div></li>
-        <li class="step"><span class="step-number" aria-hidden="true">3</span><div class="step-copy"><h3>确认最终目标仍是域名</h3><p>改写后的 <code>server</code> 仍需继续进行 DNS 解析。</p></div></li>
-        <li class="step"><span class="step-number" aria-hidden="true">4</span><div class="step-copy"><h3>使用模板全局解析器</h3><p>订阅没有私有 DoH，因此节点域名由模板全局 <code>proxy-server-nameserver</code> 解析。</p></div></li>
+        <li class="step"><span class="step-number" aria-hidden="true">1</span><div class="step-copy"><h3>归一化入口 policy</h3><p>若 <code>proxy-server-nameserver-policy</code> 中与 hosts 左侧假域名对应的 resolver 指向 <code>dns.listen</code> 的本地回环端点，先将这组 policy 归一化为全局 <code>proxy-server-nameserver</code> 回环入口，并移除对应 policy。</p></div></li>
+        <li class="step"><span class="step-number" aria-hidden="true">2</span><div class="step-copy"><h3>检查生效条件</h3><p>需满足 <code>use-hosts=true</code>，且 <code>dns.listen</code> 与节点解析入口在对应端口形成回环。</p></div></li>
+        <li class="step"><span class="step-number" aria-hidden="true">3</span><div class="step-copy"><h3>命中 hosts 映射</h3><p>节点 <code>server</code> 从左侧假域名改写为右侧真域名。</p></div></li>
+        <li class="step"><span class="step-number" aria-hidden="true">4</span><div class="step-copy"><h3>确认最终目标仍是域名</h3><p>改写后的 <code>server</code> 仍需继续进行 DNS 解析。</p></div></li>
+        <li class="step"><span class="step-number" aria-hidden="true">5</span><div class="step-copy"><h3>使用模板全局解析器</h3><p>订阅没有私有 DoH，因此节点域名由模板全局 <code>proxy-server-nameserver</code> 解析。</p></div></li>
       </ol>
-      <aside class="note"><p><strong>特殊等价形态：本地回环入口写在 policy 中。</strong>如果 <code>proxy-server-nameserver-policy</code> 只是把 hosts 左侧的假域名指向与 <code>dns.listen</code> 同端口的本地回环地址，那么它等价于把订阅的全局 <code>proxy-server-nameserver</code> 写成该回环地址后再执行 hosts 映射。它不是需要迁移到最终域名的私有 DNS 策略；完成 hosts 改写后应按本情形的普通流程，由模板全局 <code>proxy-server-nameserver</code> 解析，并删除这组入口 policy。</p></aside>
     </section>
 
     <section class="scenario" id="case-doh" aria-labelledby="title-doh">
