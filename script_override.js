@@ -245,10 +245,6 @@ const ruleOptionsEnable = {
   // 默认关闭：直接从输出中删除整个 sniffer 字段（而非改 enable: false），嗅探交由内核或客户端默认值决定；
   // 打开后保留模板 sniffer。
   '开启Sniffer': false,
-  // 默认关闭：保留模板中的 HTTP/SOCKS/Mixed 端口入站与认证字段。
-  // 打开后删除 port、socks-port、mixed-port、authentication、skip-auth-prefixes；
-  // 内核会把缺失端口按 0 处理，不创建对应监听器。透明代理端口不受影响。
-  '禁用端口入站': false,
   '代理组interval改为5': false,
 };
 
@@ -1741,7 +1737,6 @@ const FEATURE_SWITCH_ICONS = {
   'QUIC阻断': 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-Qure-Style-SVG-Quic.svg',
   'UDP节点平铺': 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/self-udp.svg',
   '开启Sniffer': 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-Qure-Style-SVG-Tracking.svg',
-  '禁用端口入站': 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/self-webrtc-block.svg',
   '代理组interval改为5': 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-DustinWin-ruleset_geodata-auto.png',
   '使用AIsouler直连规则': 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-AIsouler-MyClash-China.svg',
 };
@@ -1841,10 +1836,6 @@ const serviceConfigs = TEMPLATE['proxy-groups']
     {
       name: '开启Sniffer',
       icon: FEATURE_SWITCH_ICONS['开启Sniffer']
-    },
-    {
-      name: '禁用端口入站',
-      icon: FEATURE_SWITCH_ICONS['禁用端口入站']
     },
     {
       name: '代理组interval改为5',
@@ -4611,14 +4602,6 @@ function main(config, profileName) {
 
   // ---- 2. 以模板为主体，深拷贝一份出来当作最终结果 ----
   const result = deepClone(TEMPLATE);
-
-  if (ruleOptionsEnable['禁用端口入站'] === true) {
-    delete result.port;
-    delete result['socks-port'];
-    delete result['mixed-port'];
-    delete result.authentication;
-    delete result['skip-auth-prefixes'];
-  }
 
   if (ruleOptionsEnable['代理节点 DNS 使用国内'] === true && result.dns) {
     result.dns['proxy-server-nameserver'] = [
