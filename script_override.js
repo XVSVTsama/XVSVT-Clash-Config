@@ -2272,6 +2272,124 @@ function dnsServerHostname(value) {
   return hostname.replace(/\.$/, '');
 }
 
+// 纯 JS 只能对可静态证明的 IP literal 关系给出确定结论。
+// hostname、本地非回环地址和双栈覆盖均返回 unknown，避免把猜测当成覆盖。
+function parseDnsEndpointParts(value) {
+  const address = dnsServerAddress(value).trim();
+  if (!address) {
+    return null;
+  }
+
+  const schemeMatch = address.match(/^([a-z][a-z0-9+.-]*):\/\//i);
+  const scheme = schemeMatch ? schemeMatch[1].toLowerCase() : '';
+  let endpoint = schemeMatch
+    ? address.slice(schemeMatch[0].length)
+    : address;
+  const pathIndex = endpoint.search(/[/?]/);
+  if (pathIndex !== -1) {
+    endpoint = endpoint.slice(0, pathIndex);
+  }
+
+  let host = '';
+  let portText = '';
+  if (endpoint.startsWith('[')) {
+    const closingBracket = endpoint.indexOf(']');
+    if (closingBracket === -1) {
+      return null;
+    }
+    host = endpoint.slice(1, closingBracket);
+    const portSuffix = endpoint.slice(closingBracket + 1);
+    if (!portSuffix.startsWith(':')) {
+      return null;
+    }
+    portText = portSuffix.slice(1);
+  } else {
+    const colonCount = (endpoint.match(/:/g) || []).length;
+    if (colonCount > 1) {
+      return null;
+    }
+    const separatorIndex = endpoint.lastIndexOf(':');
+    host = separatorIndex === -1
+      ? endpoint
+      : endpoint.slice(0, separatorIndex);
+    portText = separatorIndex === -1
+      ? ''
+      : endpoint.slice(separatorIndex + 1);
+  }
+
+  if (!/^\d+$/.test(portText)) {
+    return null;
+  }
+  const port = Number(portText);
+  if (!Number.isInteger(port) || port < 1 || port > 65535) {
+    return null;
+  }
+
+  return {
+    scheme,
+    host: host.trim().toLowerCase().replace(/\.$/, ''),
+    port
+  };
+}
+
+function getDnsListenCoverage(listen, resolver) {
+  const listenParts = parseDnsEndpointParts(listen);
+  const resolverParts = parseDnsEndpointParts(resolver);
+  if (!listenParts || !resolverParts) {
+    return 'unknown';
+  }
+  if (listenParts.scheme ||
+      !['', 'udp', 'tcp'].includes(resolverParts.scheme)) {
+    return 'not-covered';
+  }
+  if (listenParts.port !== resolverParts.port) {
+    return 'not-covered';
+  }
+  if (!listenParts.host || !resolverParts.host ||
+      listenParts.host.includes('%') || resolverParts.host.includes('%')) {
+    return 'unknown';
+  }
+
+  const listenIp = normalizeDnsIpAddress(listenParts.host);
+  const resolverIp = normalizeDnsIpAddress(resolverParts.host);
+  if (!listenIp || !resolverIp) {
+    return 'unknown';
+  }
+  if (listenIp === resolverIp) {
+    return 'covered';
+  }
+
+  const listenIsIpv4 = !listenIp.includes(':');
+  const resolverIsIpv4 = !resolverIp.includes(':');
+  const listenIsIpv4Wildcard = listenIp === '0.0.0.0';
+  const listenIsIpv6Wildcard =
+    listenIp === '0000:0000:0000:0000:0000:0000:0000:0000';
+  const resolverIsIpv4Loopback = /^127\./.test(resolverIp);
+  const resolverIsIpv6Loopback =
+    resolverIp === '0000:0000:0000:0000:0000:0000:0000:0001';
+
+  if (listenIsIpv4 && resolverIsIpv4) {
+    return listenIsIpv4Wildcard && resolverIsIpv4Loopback
+      ? 'covered'
+      : listenIsIpv4Wildcard
+        ? 'unknown'
+        : 'not-covered';
+  }
+  if (!listenIsIpv4 && !resolverIsIpv4) {
+    return listenIsIpv6Wildcard && resolverIsIpv6Loopback
+      ? 'covered'
+      : listenIsIpv6Wildcard
+        ? 'unknown'
+        : 'not-covered';
+  }
+
+  // IPv6 wildcard may be dual-stack on some platforms. Cross-family coverage is
+  // intentionally not treated as proven.
+  return listenIsIpv4Wildcard || listenIsIpv6Wildcard
+    ? 'unknown'
+    : 'not-covered';
+}
+
 // system/loopback 不是公共 DNS，但也不作为机场私有上游的全局兜底来源。
 function isNonPrivateNodeDnsServer(value) {
   const address = dnsServerAddress(value).trim();
@@ -2286,10 +2404,6 @@ function isNonPrivateNodeDnsServer(value) {
 
 function hasDnsListenLoop(dns) {
   if (!dns || typeof dns !== "object") {
-    return false;
-  }
-  const listen = dnsServerEndpoint(dns.listen);
-  if (!listen) {
     return false;
   }
 
@@ -2313,7 +2427,9 @@ function hasDnsListenLoop(dns) {
   // proxy-server-nameserver-policy > proxy-server-nameserver > nameserver-policy > nameserver.
   for (const group of candidates) {
     if (group.length > 0) {
-      return group.some((nameserver) => dnsServerEndpoint(nameserver) === listen);
+      return group.some(
+        (nameserver) => getDnsListenCoverage(dns.listen, nameserver) === 'covered'
+      );
     }
   }
   return false;
