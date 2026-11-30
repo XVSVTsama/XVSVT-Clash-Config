@@ -103,8 +103,19 @@ dnsServerEndpoint(nameserver) === listen
 
 `hasDnsListenLoop()` 只接受 `covered`。测试同时覆盖两套脚本；实测
 `listen: 0.0.0.0:7874` 与 `proxy-server-nameserver:
-[udp://127.0.0.1:7874]` 会触发 hosts 改写。当前实现只完成 listen 覆盖判断，
-尚未加入针对 `proxy-server-nameserver-policy` 的 hosts 入口 policy 归一化。
+[udp://127.0.0.1:7874]` 会触发 hosts 改写。
+
+hosts 入口 policy 归一化也已接入 `collectDnsRules()` 之后、hosts 改写之前：
+
+- 仅处理精确域名 policy，且该域名必须同时是顶层节点 `server` 和 hosts 左侧域名。
+- policy 的全部 resolver 都必须由 `covered` 监听回环服务。
+- hosts 链必须解析到不同的非空 IP 或域名，循环映射不处理。
+- 只删除已确认的特殊 policy；其他私有 policy、混合 resolver 和错误端口保持不变。
+- 没有剩余 policy 时删除整个 `proxy-server-nameserver-policy` 字段。
+
+原始样例经两套脚本处理后，两个节点分别使用 hosts 右侧的目标域名，第三个节点使用
+hosts 右侧 IP；输出不再包含 `proxy-server-nameserver-policy`，节点解析回到模板中的
+公共 `proxy-server-nameserver`。
 
 ## 建议测试场景
 
