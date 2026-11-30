@@ -11,6 +11,8 @@
 | 入站 | 不设置任何 listener；入站由客户端或其他组件提供 |
 | `IPv6优先` | 仅控制核心侧 `ipv6`、`dns.ipv6` 与 `fake-ip-range6` |
 
+本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs` 或开关图标；所有开关统一在脚本顶部的 `SWITCHES` 表中编辑。策略组自身的 `icon` 字段仍保留，仅用于策略组显示。
+
 ## 已知约束
 
 - 脚本以模板为主体生成配置，模板没有 `tun`，订阅自带的 `tun` 也不会被保留。
@@ -27,7 +29,7 @@
 https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener/script_override.js
 ```
 
-把该地址作为订阅的覆写脚本加载，入站交给客户端或其他组件。文件首行的 `Compatible_With_Bettbox` 声明不要删除。
+把该地址作为订阅的覆写脚本加载，入站交给客户端或其他组件；开关直接在脚本内的 `SWITCHES` 表中编辑。
 
 ## 维护
 

@@ -1,34 +1,4 @@
-const Compatible_With_Bettbox = {
-  ruleOptionsEnable: true,
-
-  policyGroupOptions: [
-    '👉 手动选择',
-    '♻️ 自动选择',
-    '🔎 Google',
-    '♾️ Meta',
-    '🤖 AI大模型',
-    '📲 Telegram',
-    '✖️ Twitter',
-    '💬 Discord',
-    '👽 Reddit',
-    '💬 LINE',
-    '🎵 TikTok',
-    '🎥 Netflix',
-    '🎧 Spotify',
-    '🎬 Emby',
-    '🍎 海外苹果',
-    '💠 海外微软',
-    '🎮 Steam平台（非下载/CDN）',
-    '🎮 Games-Global',
-    '💳 金融支付',
-    '💝 Patreon',
-    '📚 EHentai',
-    '☁️ PikPak',
-
-  ]
-};
-
-const ruleOptionsEnable = {
+const SWITCHES = {
 
   '👉 手动选择': true,
 
@@ -1323,62 +1293,6 @@ function findPriorityGroupInsertionIndex(proxyGroups) {
 }
 
 
-const serviceConfigs = TEMPLATE['proxy-groups']
-  .filter(
-    (group) =>
-      group &&
-      typeof group.name === 'string' &&
-      Object.prototype.hasOwnProperty.call(ruleOptionsEnable, group.name)
-  )
-  .map((group) => ({
-    name: group.name,
-    icon: group.icon
-  }))
-  .concat([
-    {
-      name: '关闭FCM直连'
-    },
-    {
-      name: '强制证书验证'
-    },
-    {
-      name: '关闭 Reality 增强'
-    },
-    {
-      name: '试开启节点UDP'
-    },
-    {
-      name: 'IPv6优先'
-    },
-    {
-      name: 'TGDC实验分流'
-    },
-    {
-      name: '使用SKK广告拦截'
-    },
-    {
-      name: '国家/地区分组'
-    },
-    {
-      name: '剔除≥2x'
-    },
-    {
-      name: '剔除≤0.5x'
-    },
-    {
-      name: '剔除免费'
-    },
-    {
-      name: '入口解析'
-    },
-    {
-      name: '关闭WebRTC阻断'
-    },
-    {
-      name: 'QUIC阻断'
-    },
-  ]);
-
 function isIPAddress(host) {
   if (!host || typeof host !== "string") {
     return true;
@@ -2513,7 +2427,7 @@ const TGDC_RULES = [
 ];
 
 function applyTelegramDcExperiment(result, originalProxies) {
-  if (ruleOptionsEnable['TGDC实验分流'] !== true) {
+  if (SWITCHES['TGDC实验分流'] !== true) {
     return;
   }
 
@@ -2549,9 +2463,9 @@ function applyTelegramDcExperiment(result, originalProxies) {
   const fallbackIndex = proxyGroups.findIndex(
     (group) => group && group.name === '📲 Telegram(兜底)'
   );
-  const telegramFallbackEnabled = ruleOptionsEnable['📲 Telegram'] !== false;
-  const autoSelectEnabled = ruleOptionsEnable['♻️ 自动选择'] !== false;
-  const manualSwitchEnabled = ruleOptionsEnable['👉 手动选择'] !== false;
+  const telegramFallbackEnabled = SWITCHES['📲 Telegram'] !== false;
+  const autoSelectEnabled = SWITCHES['♻️ 自动选择'] !== false;
+  const manualSwitchEnabled = SWITCHES['👉 手动选择'] !== false;
   let insertIndex = proxyGroups.length;
   if (telegramFallbackEnabled && fallbackIndex >= 0) {
     insertIndex = fallbackIndex;
@@ -2587,7 +2501,7 @@ function applyTelegramDcExperiment(result, originalProxies) {
 function applyNodeFieldOverrides(proxies) {
   const nodeList = Array.isArray(proxies) ? proxies : [];
 
-  const disableRealityEnhance = ruleOptionsEnable['关闭 Reality 增强'] === true;
+  const disableRealityEnhance = SWITCHES['关闭 Reality 增强'] === true;
 
   if (!disableRealityEnhance) {
     for (const proxy of nodeList) {
@@ -2614,7 +2528,7 @@ function applyNodeFieldOverrides(proxies) {
     }
   }
 
-  const enableNodeUdp = ruleOptionsEnable['试开启节点UDP'] === true;
+  const enableNodeUdp = SWITCHES['试开启节点UDP'] === true;
 
   if (enableNodeUdp) {
     for (const proxy of nodeList) {
@@ -2626,7 +2540,7 @@ function applyNodeFieldOverrides(proxies) {
     }
   }
 
-  const forceCertVerify = ruleOptionsEnable['强制证书验证'] === true;
+  const forceCertVerify = SWITCHES['强制证书验证'] === true;
 
   for (const proxy of nodeList) {
     if (!proxy || typeof proxy !== "object") {
@@ -2638,7 +2552,7 @@ function applyNodeFieldOverrides(proxies) {
     }
   }
 
-  const preferIPv6 = ruleOptionsEnable['IPv6优先'] === true;
+  const preferIPv6 = SWITCHES['IPv6优先'] === true;
 
   if (preferIPv6) {
     for (const proxy of nodeList) {
@@ -2658,9 +2572,9 @@ function applyProviderOverrides(result) {
   const providers = result['proxy-providers'];
   if (!providers || typeof providers !== 'object' || Array.isArray(providers)) return;
 
-  const forceCertVerify = ruleOptionsEnable['强制证书验证'] === true;
-  const enableNodeUdp = ruleOptionsEnable['试开启节点UDP'] === true;
-  const preferIPv6 = ruleOptionsEnable['IPv6优先'] === true;
+  const forceCertVerify = SWITCHES['强制证书验证'] === true;
+  const enableNodeUdp = SWITCHES['试开启节点UDP'] === true;
+  const preferIPv6 = SWITCHES['IPv6优先'] === true;
   if (!forceCertVerify && !enableNodeUdp && !preferIPv6) return;
 
   Object.keys(providers).forEach((name) => {
@@ -2736,7 +2650,7 @@ const SKK_RULES = [
 ];
 
 function applySkkAdBlock(result) {
-  if (ruleOptionsEnable['使用SKK广告拦截'] !== true) {
+  if (SWITCHES['使用SKK广告拦截'] !== true) {
     return;
   }
 
@@ -2749,7 +2663,7 @@ function applySkkAdBlock(result) {
 
   const proxyGroups = result['proxy-groups'] || [];
   const insertIndex = findPriorityGroupInsertionIndex(proxyGroups);
-  const reserveEntryGroupPosition = ruleOptionsEnable['入口解析'] === true ? 1 : 0;
+  const reserveEntryGroupPosition = SWITCHES['入口解析'] === true ? 1 : 0;
   proxyGroups.splice(insertIndex + reserveEntryGroupPosition, 0, deepClone(SKK_PROXY_GROUP));
   result['proxy-groups'] = proxyGroups;
 
@@ -2788,8 +2702,8 @@ function collectDialerProxyProtectedNames(proxies) {
 
 function applyProxyMultiplierFilters(result, protectedNames) {
   const removedProxyNames = new Set();
-  const filterHigh = ruleOptionsEnable['剔除≥2x'] === true;
-  const filterLow = ruleOptionsEnable['剔除≤0.5x'] === true;
+  const filterHigh = SWITCHES['剔除≥2x'] === true;
+  const filterLow = SWITCHES['剔除≤0.5x'] === true;
   if (!filterHigh && !filterLow) return removedProxyNames;
   if (!Array.isArray(result.proxies)) return removedProxyNames;
 
@@ -2831,7 +2745,7 @@ const FREE_NODE_FILTER_REGEX = /免费|体验|试用|公益|白嫖|0元|\bfree\b
 
 function applyFreeNodeFilter(result, protectedNames) {
   const removedProxyNames = new Set();
-  if (ruleOptionsEnable['剔除免费'] !== true) return removedProxyNames;
+  if (SWITCHES['剔除免费'] !== true) return removedProxyNames;
   if (!Array.isArray(result.proxies)) return removedProxyNames;
 
   result.proxies = result.proxies.filter((proxy) => {
@@ -3059,7 +2973,7 @@ function appendCountryRegionParentsToTargets(proxyGroups, parentGroups, rules) {
 }
 
 function applyCountryRegionGrouping(result, originalProxies) {
-  if (ruleOptionsEnable['国家/地区分组'] !== true) return;
+  if (SWITCHES['国家/地区分组'] !== true) return;
   const { parentGroups, childGroups } = buildCountryRegionProxyGroups(originalProxies);
   if (parentGroups.length === 0) return;
   const proxyGroups = Array.isArray(result['proxy-groups']) ? result['proxy-groups'] : [];
@@ -3107,7 +3021,7 @@ const ENTRY_RESOLUTION_OPTIONS = [
 ];
 
 function selectedEntryResolutionOptions() {
-  if (ruleOptionsEnable['入口解析'] !== true) {
+  if (SWITCHES['入口解析'] !== true) {
     return [];
   }
   return ENTRY_RESOLUTION_OPTIONS.flatMap((option) => {
@@ -3301,7 +3215,7 @@ function main(config, profileName) {
 
   const entryNamePattern = new RegExp(ENTRY_RESOLUTION_EXCLUDE_FILTER);
   const originalProxies = (Array.isArray(config.proxies) ? config.proxies : []).filter(
-    (proxy) => ruleOptionsEnable['入口解析'] !== true ||
+    (proxy) => SWITCHES['入口解析'] !== true ||
       !(proxy && typeof proxy.name === 'string' &&
         entryNamePattern.test(normalizeNameForJsMatching(proxy.name)))
   );
@@ -3315,7 +3229,7 @@ function main(config, profileName) {
 
   const result = deepClone(TEMPLATE);
 
-  if (ruleOptionsEnable['IPv6优先'] !== true) {
+  if (SWITCHES['IPv6优先'] !== true) {
     result.ipv6 = false;
     if (result.dns) {
       result.dns.ipv6 = false;
@@ -3352,7 +3266,7 @@ function main(config, profileName) {
 
       const optionName = group.name === '📲 Telegram(兜底)' ? '📲 Telegram' : group.name;
 
-      if (ruleOptionsEnable[optionName] === false) {
+      if (SWITCHES[optionName] === false) {
         disabledGroupNames.add(group.name);
       } else {
         activeGroupNames.add(group.name);
@@ -3383,7 +3297,7 @@ function main(config, profileName) {
     ['关闭FCM直连', 'FCM']
   ];
   directSwitchGroups.forEach(([optionName, groupName]) => {
-    const directDisabled = ruleOptionsEnable[optionName] === true;
+    const directDisabled = SWITCHES[optionName] === true;
     result['proxy-groups'].forEach((group) => {
       if (!group || group.name !== groupName) return;
       if (directDisabled) {
@@ -3422,14 +3336,14 @@ function main(config, profileName) {
     typeof rule === 'string' &&
     rule.includes('NETWORK,UDP') &&
     rule.includes(WEBRTC_DST_PORT);
-  if (ruleOptionsEnable['关闭WebRTC阻断'] === true && Array.isArray(result.rules)) {
+  if (SWITCHES['关闭WebRTC阻断'] === true && Array.isArray(result.rules)) {
     if (result.rules.some(isWebRtcBlockingRule)) {
       result.rules = result.rules.filter((rule) => !isWebRtcBlockingRule(rule));
     }
   }
 
-  if (ruleOptionsEnable['QUIC阻断'] === true && Array.isArray(result.rules)) {
-    if (ruleOptionsEnable['关闭WebRTC阻断'] === true) {
+  if (SWITCHES['QUIC阻断'] === true && Array.isArray(result.rules)) {
+    if (SWITCHES['关闭WebRTC阻断'] === true) {
       const templateWebRtcRule = (TEMPLATE.rules || []).find(isWebRtcBlockingRule);
       if (templateWebRtcRule) {
         const quicRule = templateWebRtcRule.replace(WEBRTC_DST_PORT, 'DST-PORT,443');
@@ -3444,7 +3358,7 @@ function main(config, profileName) {
     }
   }
 
-  if (ruleOptionsEnable['QUIC阻断'] === true) {
+  if (SWITCHES['QUIC阻断'] === true) {
     removeQuicNameserverPolicies(result.dns);
     if (result.dns) {
       result.dns['prefer-h3'] = false;
