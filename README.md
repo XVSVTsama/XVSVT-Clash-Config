@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/avatar.png" alt="XVSVTsama" width="120" />
+  <img src="https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/avatar.png" alt="XVSVTsama" width="120" />
 </p>
 
-<h1 align="center">XVSVT's Mihomic Config</h1>
+<h1 align="center">meow-rs/meow/tun</h1>
 
 <p align="center">
   <strong>自用</strong> · 路由配置 · 远程覆写脚本
@@ -10,23 +10,14 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/XVSVTsama/XVSVT-Clash-Config?style=flat-square&label=License&color=informational" alt="License"></a>
-  <a href="https://github.com/XVSVTsama/XVSVT-Clash-Config/commits/main"><img src="https://img.shields.io/github/last-commit/XVSVTsama/XVSVT-Clash-Config?style=flat-square&label=Last%20Commit&color=informational" alt="Last Commit"></a>
-  <a href="https://github.com/XVSVTsama/XVSVT-Clash-Config"><img src="https://img.shields.io/github/repo-size/XVSVTsama/XVSVT-Clash-Config?style=flat-square&label=Repo%20Size&color=informational" alt="Repo Size"></a>
   <a href="https://github.com/XVSVTsama/XVSVT-Clash-Config/stargazers"><img src="https://img.shields.io/github/stars/XVSVTsama/XVSVT-Clash-Config?style=flat-square&label=Stars&color=informational" alt="Stars"></a>
   <a href="https://github.com/XVSVTsama"><img src="https://img.shields.io/badge/XVSVTsama-Homepage-informational?style=flat-square" alt="Homepage"></a>
 </p>
 
-<p align="center">
-  <a href="mihomo.yaml"><img src="https://img.shields.io/badge/YAML-%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6-yellow?style=flat-square&logo=yaml&logoColor=white" alt="YAML"></a>
-  <a href="https://github.com/XVSVTsama/XVSVT-Clash-Config/actions/workflows/yaml-syntax.yml"><img src="https://img.shields.io/github/actions/workflow/status/XVSVTsama/XVSVT-Clash-Config/yaml-syntax.yml?style=flat-square&label=YAML%20Syntax&color=informational" alt="YAML Syntax"></a>
-  <a href="script_override.js"><img src="https://img.shields.io/badge/JavaScript-%E8%A6%86%E5%86%99%E8%84%9A%E6%9C%AC-yellow?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript"></a>
-  <a href="https://github.com/XVSVTsama/XVSVT-Clash-Config/actions/workflows/js-syntax.yml"><img src="https://img.shields.io/github/actions/workflow/status/XVSVTsama/XVSVT-Clash-Config/js-syntax.yml?style=flat-square&label=JS%20Syntax&color=informational" alt="JavaScript Syntax"></a>
-  <a href="https://github.com/XVSVTsama/XVSVT-Clash-Config/actions/workflows/mihomo-check.yml"><img src="https://img.shields.io/github/actions/workflow/status/XVSVTsama/XVSVT-Clash-Config/mihomo-check.yml?style=flat-square&label=Mihomo%20Real%20Core&color=informational" alt="Mihomo Real Core"></a>
-</p>
 
 <p align="center">
-  <a href="#remote-override">远程覆写地址</a> ·
-  <a href="#branches">配置分支</a> ·
+  <a href="#usage">用法</a> ·
+  <a href="#inbound">入站配置</a> ·
   <a href="#yaml-config">YAML 说明</a> ·
   <a href="#script-override">JavaScript 说明</a> ·
   <a href="#dns-model">dns-host背景说明</a> ·
@@ -39,111 +30,43 @@
 
 ---
 
-<a id="remote-override"></a>
+本分支面向 [meow](https://github.com/meow-rs/meow-rs) 内核（Meow 客户端及其他使用该内核的软件/模块），沿用 `main` 的经典顶层 `tun` 形态。配置与脚本以 `main` 为底本，按 meow 的语法与支持面改写 DNS 条目并删除其不支持的字段，其余内容与 `main` 一致；功能与开关说明见下文各节。
 
-## 🔗 远程覆写脚本地址
+<a id="usage"></a>
 
-### main
+## 🔗 用法
 
-⭐ 推荐 · `script_override.js`
+`script_override.js`
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/main/script_override.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-rs%2Fmeow%2Ftun/script_override.js
 ```
 
 `script_override_lite.js`
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/main/script_override_lite.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-rs%2Fmeow%2Ftun/script_override_lite.js
 ```
 
-### 其他分支
-
-#### `script_override.js`
-
-MetaCubeX/mihomo/listener(TUN)
-
-```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Flistener%28TUN%29/script_override.js
-```
-
-MetaCubeX/mihomo/listener(Tproxy)
-
-```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Flistener%28Tproxy%29/script_override.js
-```
-
-liuran001/mihomo/listener(eBPF)
-
-```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/liuran001%2Fmihomo%2Flistener%28eBPF%29/script_override.js
-```
-
-Vialibrex/concord/tun
-
-```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/Vialibrex%2Fconcord%2Ftun/script_override.js
-```
-
-not-any-listener
-
-```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener/script_override.js
-```
-
-#### `script_override_lite.js`
-
-MetaCubeX/mihomo/listener(TUN)
-
-```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Flistener%28TUN%29/script_override_lite.js
-```
-
-MetaCubeX/mihomo/listener(Tproxy)
-
-```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Flistener%28Tproxy%29/script_override_lite.js
-```
-
-liuran001/mihomo/listener(eBPF)
-
-```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/liuran001%2Fmihomo%2Flistener%28eBPF%29/script_override_lite.js
-```
-
-Vialibrex/concord/tun
-
-```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/Vialibrex%2Fconcord%2Ftun/script_override_lite.js
-```
-
-not-any-listener
-
-```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener/script_override_lite.js
-```
-
-<a id="branches"></a>
+<a id="inbound"></a>
 
 <br>
 
-<h2 align="center">🌿 配置分支</h2>
+<h2 align="center">📥 入站配置</h2>
 
 <br>
 
-<table width="100%">
-<thead>
-<tr><th width="28%">分支</th><th width="22%">入站</th><th width="24%">建议内核</th><th width="26%">软件/模块实例</th></tr>
-</thead>
-<tbody>
-<tr><td><strong>main</strong></td><td>顶层 <code>tun</code></td><td>MetaCubeX/<br>mihomo</td><td><a href="https://github.com/appshubcc/Bettbox">Bettbox</a> /<br><a href="https://github.com/chen08209/FlClash">FlClash</a></td></tr>
-<tr><td><strong>MetaCubeX/mihomo/<br>listener(TUN)</strong></td><td><code>listeners.tun-in</code></td><td>MetaCubeX/<br>mihomo</td><td><a href="https://t.me/zero_o0">BoxProxy</a></td></tr>
-<tr><td><strong>MetaCubeX/mihomo/<br>listener(Tproxy)</strong></td><td><code>listeners.tproxy-in</code></td><td>MetaCubeX/<br>mihomo</td><td><a href="https://t.me/zero_o0">BoxProxy</a></td></tr>
-<tr><td><strong>liuran001/mihomo/<br>listener(eBPF)</strong></td><td><code>listeners.ebpf-in</code></td><td>liuran001/<br>mihomo</td><td><a href="https://t.me/zero_o0">BoxProxy</a></td></tr>
-<tr><td><strong>Vialibrex/<br>concord/tun</strong></td><td>顶层 <code>tun</code></td><td>Vialibrex/<br>concord</td><td><a href="https://github.com/chen08209/FlClash">FlClash</a></td></tr>
-<tr><td><strong>not-any-listener</strong></td><td>无内置入站</td><td>由外部入站实现选择</td><td><a href="https://github.com/appshubcc/Bettbox">Bettbox</a> /<br><a href="https://github.com/chen08209/FlClash">FlClash</a></td></tr>
-</tbody>
-</table>
+入站沿用顶层 `tun`，只保留 meow 支持的字段：
+
+| 配置项 | 当前配置 |
+|---|---|
+| 标识与设备 | `enable: true`、`device: XVSVT`、`mtu: 1500` |
+| 地址 | `inet4-address` 为 `198.18.0.1/30`；`inet6-address` 为 `fdfe:dcba:9876::1/126`，由 `IPv6优先` 开关控制是否保留 |
+| 路由 | `auto-route: true`；meow 不支持 `route-address` 与 `route-exclude-address`，为全量接管，私网与局域网地址同样进入 TUN |
+| DNS 劫持 | `dns-hijack` 只保留 `any:53`（meow 只识别该形式） |
+| 协议栈 | 不再指定 `stack`，使用 meow 默认的 `lwip`；Linux 上可自行改为 `system` |
+
+已删除的 `tun` 字段（`endpoint-independent-nat`、`auto-detect-interface`、`auto-redirect`、`strict-route`、`dns-mode`、`stack`、`route-address`、`route-exclude-address`）见 YAML 说明。
 
 <a id="yaml-config"></a>
 
@@ -153,7 +76,31 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-an
 
 <br>
 
-`mihomo.yaml` 是本仓库的基准配置模板，不含任何节点，不可直接使用。
+`mihomo.yaml` 是本分支的基准配置模板，不含任何节点，不可直接使用。与 `main` 的差异：
+
+- DNS 条目按 meow 形式改写（见下「meow 适配差异」）；
+- 规则集 provider 的 `path-in-bundle`（39 处），含 AIsouler 直连规则的 provider 工厂函数生成的那一处；
+- 顶层 `etag-support`；
+- DNS 的 `cache-algorithm` 与 `respect-rules`；
+- 代理组的 `default-selected` 与 `max-failed-times`；
+- sniffer 的 `skip-dst-address`；
+- `tun` 的 `endpoint-independent-nat`、`auto-detect-interface`、`auto-redirect`、`strict-route`、`dns-mode`、`stack`、`route-address`、`route-exclude-address`，`dns-hijack` 只保留 `any:53`。
+
+除此之外，分流组、规则与规则集与 `main` 逐项相同。
+
+### meow 适配差异
+
+- **DNS 条目形式**：meow 中 `#` 是 SNI 而非路由标记，路由组改用 `?proxy=` 参数。Cloudflare、Google 条目改为 IP 字面地址并以 `#域名` 指定 SNI（`https://1.1.1.1/dns-query?proxy=🌍 PROXY#cloudflare-dns.com`、`https://8.8.8.8/dns-query?proxy=🌍 PROXY#dns.google`），保留 HTTP/3；AdGuard 条目保留域名形式并单独关闭 H3（`?proxy=🌍 PROXY&h3=false`）。脚本中与之相关的组名拼接、策略清理逻辑同步改用新形式，入口解析的 `proxy-server-nameserver` 同理（明文条目仍用 `#组名`，TLS/HTTPS 条目用 `?proxy=组名`）。
+
+### meow 与 mihomo 的已知差异
+
+| 项目 | 差异 |
+|---|---|
+| TUIC / SSH 节点 | 未实现，订阅中的这类节点会被跳过，不影响整份配置加载 |
+| VLESS REALITY 节点 | 节点没有 `client-fingerprint` 且配置未设 `global-client-fingerprint` 时被整只丢弃；本配置不设全局客户端指纹 |
+| 负载均衡策略 | 只有 `round-robin` 与 `consistent-hashing`；`sticky-sessions` 子组被丢弃，父组照常工作 |
+| 规则集健康检查 | `lazy` 不生效，成员按 `interval` 全量探测 |
+| TUN 路由范围 | 不支持 `route-address` 与 `route-exclude-address`，`auto-route` 为全量接管 |
 
 <a id="proxy-groups"></a>
 
@@ -165,7 +112,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-an
 
 <table width="100%">
 <thead>
-<tr><th width="20%">代理组<img src="assets/table-spacer.png" width="320" height="1" alt=""></th><th width="80%">嵌套关系<img src="assets/table-spacer.png" width="1280" height="1" alt=""></th></tr>
+<tr><th width="20%">代理组</th><th width="80%">嵌套关系</th></tr>
 </thead>
 <tbody>
 <tr><td><strong>🌍 PROXY</strong></td><td>唯一的顶层入口，不直接纳入节点（无 <code>include-all</code>），实际节点经被嵌套的三组进入；组内只有以下四项：<br><code>👉 手动选择</code><br><code>♻️ 自动选择</code><br><code>🔄 负载均衡</code><br><code>DIRECT</code></td></tr>
@@ -179,7 +126,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-an
 
 <table width="100%">
 <thead>
-<tr><th width="15%">代理组<img src="assets/table-spacer.png" width="240" height="1" alt=""></th><th width="25%">用途<img src="assets/table-spacer.png" width="400" height="1" alt=""></th><th width="60%">路由规则<img src="assets/table-spacer.png" width="960" height="1" alt=""></th></tr>
+<tr><th width="15%">代理组</th><th width="25%">用途</th><th width="60%">路由规则</th></tr>
 </thead>
 <tbody>
 <tr><td><strong>🔎 Google</strong></td><td>Google 与 Gemini 共用出口</td><td>引用规则集合：<code>google</code>、<code>google-cn</code>、<code>Gemini_Domain</code></td></tr>
@@ -211,7 +158,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-an
 
 <table width="100%">
 <thead>
-<tr><th width="25%">代理组<img src="assets/table-spacer.png" width="400" height="1" alt=""></th><th width="75%">嵌套结构<img src="assets/table-spacer.png" width="1200" height="1" alt=""></th></tr>
+<tr><th width="25%">代理组</th><th width="75%">嵌套结构</th></tr>
 </thead>
 <tbody>
 <tr><td><strong>🎮 Games-Global</strong></td><td><code>🎮 Steam平台（非下载/CDN）</code>（默认选中）<br>所有可用节点（<code>include-all</code>）</td></tr>
@@ -237,7 +184,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-an
 
 <br>
 
-覆写脚本把订阅配置与本仓库维护的内嵌模板合并成最终配置：模板中已写好的字段（`dns`、`rules`、`rule-providers`、`sniffer`、`tun`、`proxy-groups` 分组结构等）以模板为准，节点与订阅自带 `proxy-providers` 来自订阅。脚本地址见页首 [远程覆写脚本地址](#remote-override)，在 Bettbox / FlClash 系客户端中给订阅挂上即可。
+覆写脚本把订阅配置与本仓库维护的内嵌模板合并成最终配置：模板中已写好的字段（`dns`、`rules`、`rule-providers`、`sniffer`、`tun`、`proxy-groups` 分组结构等）以模板为准，节点与订阅自带 `proxy-providers` 来自订阅。脚本地址见上方[用法](#usage)，在支持 JS 覆写的软件中给订阅挂上即可。脚本内容与 `main` 的差异与 YAML 相同：DNS 条目改写与删除字段（见 YAML 说明）。
 
 合并产物：
 
@@ -254,7 +201,8 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-an
   - 特征取自节点字段（`network`、`flow`、各类 `*-opts`、`plugin`、`obfs`、`protocol` 等）
   - 四种剔除（`剔除≥2x`、`剔除≤0.5x`、`剔除免费`、`实验剔除指定类型`）执行前预扫 `dialer-proxy`：被指向的节点与自带 `dialer-proxy` 的节点一律不剔除
 - **DNS**：动态合并出 `dns.proxy-server-nameserver-policy`（模板不预置该键，以脚本计算结果为准），细节见下方流程图。
-- **开关声明**：脚本首行的 `Compatible_With_Bettbox` 兼容声明必须置顶——Bettbox 只在脚本开头识别该声明，删除或下移会导致"自定义规则开关"入口不显示；声明中的 `policyGroupOptions` 列出归入图形化开关分类的 23 个策略组，`ruleOptionsEnable` 则是实际生效的开关表，键名需与声明保持一致。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
+
+- **开关**：**开关声明**：脚本首行的 `Compatible_With_Bettbox` 兼容声明必须置顶——Bettbox 只在脚本开头识别该声明，删除或下移会导致"自定义规则开关"入口不显示；声明中的 `policyGroupOptions` 列出归入图形化开关分类的 23 个策略组，`ruleOptionsEnable` 则是实际生效的开关表，键名需与声明保持一致。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
 
 <a id="provider-scope"></a>
 
@@ -280,7 +228,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-an
 
 <table width="100%">
 <thead>
-<tr><th width="42%">策略组名称<img src="assets/table-spacer.png" width="672" height="1" alt=""></th><th width="43%">Bettbox 开关<img src="assets/table-spacer.png" width="688" height="1" alt=""></th><th width="15%">默认<img src="assets/table-spacer.png" width="240" height="1" alt=""></th></tr>
+<tr><th width="42%">策略组名称</th><th width="43%">Bettbox 开关</th><th width="15%">默认</th></tr>
 </thead>
 <tbody>
 <tr><td><strong>👉 手动选择</strong></td><td><code>👉 手动选择</code></td><td>开启</td></tr>
@@ -315,7 +263,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-an
 
 <table width="100%">
 <thead>
-<tr><th width="20%">策略组名称<img src="assets/table-spacer.png" width="320" height="1" alt=""></th><th width="14%">由哪个开关决定<img src="assets/table-spacer.png" width="224" height="1" alt=""></th><th width="8%">默认<img src="assets/table-spacer.png" width="128" height="1" alt=""></th><th width="58%">说明<img src="assets/table-spacer.png" width="928" height="1" alt=""></th></tr>
+<tr><th width="20%">策略组名称</th><th width="14%">由哪个开关决定</th><th width="8%">默认</th><th width="58%">说明</th></tr>
 </thead>
 <tbody>
 <tr><td><strong>FCM</strong></td><td><code>关闭FCM直连</code></td><td>关闭</td><td>开关不移除本组，只改写组内节点：默认关闭时组内=<code>DIRECT</code>；打开后改用 <code>👉 手动选择</code>，若 <code>👉 手动选择</code> 已禁用则回退到全局兜底。脚本内嵌模板把本组标记为隐藏组（<code>hidden</code>）</td></tr>
@@ -333,7 +281,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-an
 
 <table width="100%">
 <thead>
-<tr><th width="18%">开关<img src="assets/table-spacer.png" width="288" height="1" alt=""></th><th width="8%">默认<img src="assets/table-spacer.png" width="128" height="1" alt=""></th><th width="74%">作用<img src="assets/table-spacer.png" width="1184" height="1" alt=""></th></tr>
+<tr><th width="18%">开关</th><th width="8%">默认</th><th width="74%">作用</th></tr>
 </thead>
 <tbody>
 <tr><td><code>强制证书验证</code></td><td>关闭</td><td>开启时统一把订阅顶层节点的 <code>skip-cert-verify</code> 置为 <code>false</code>；provider 节点经 <code>override.skip-cert-verify</code> 同步生效；关闭时不干预订阅原有设置</td></tr>
@@ -355,27 +303,10 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-an
 </tbody>
 </table>
 
-**图标来源（代理组与开关面板）**
-
-<table width="100%">
-<thead>
-<tr><th width="22%">类别<img src="assets/table-spacer.png" width="352" height="1" alt=""></th><th width="7%">开关数<img src="assets/table-spacer.png" width="112" height="1" alt=""></th><th width="9%">代码内图标处数<img src="assets/table-spacer.png" width="144" height="1" alt=""></th><th width="24%">代理组显示<img src="assets/table-spacer.png" width="384" height="1" alt=""></th><th width="26%">开关面板显示（Bettbox 或其他兼容软件）<img src="assets/table-spacer.png" width="416" height="1" alt=""></th><th width="12%">重复<img src="assets/table-spacer.png" width="192" height="1" alt=""></th></tr>
-</thead>
-<tbody>
-<tr><td><strong>A1</strong> 模板内代理组开关（含 FCM 的直连开关）</td><td>24</td><td>24</td><td>有，JS 内模板各代理组自带</td><td>有，自动沿用对应代理组的图标，不重复写地址</td><td>否</td></tr>
-<tr><td><strong>A2</strong> 模板内无开关的组（🌍 PROXY）</td><td>0</td><td>1</td><td>有，JS 内模板的 🌍 PROXY 组自带</td><td>❌</td><td>否</td></tr>
-<tr><td><strong>B1</strong> 注入整组、开关图标＝组图标（SKK、国家/地区、入口解析）</td><td>3</td><td>6</td><td>有，写在各注入组的定义处（SKK 段、国家/地区段、入口解析处）</td><td>有，开关项里内联同一张图</td><td>是，三对</td></tr>
-<tr><td><strong>B2</strong> 注入整组、开关图标≠组图标（TGDC）</td><td>1</td><td>4</td><td>有，写在 TGDC 组的定义处（三个 DC 组各一张国旗，兜底沿用 Telegram 组图标）</td><td>有，开关项里用 Telegram 标</td><td>否</td></tr>
-<tr><td><strong>C</strong> 纯功能开关（只在开关面板）</td><td>16</td><td>16</td><td>❌</td><td>有，集中在功能开关图标表，开关项引用</td><td>是，三对</td></tr>
-</tbody>
-</table>
-
-> 代码内图标处数 51 ｜ 图标数 45 ｜ 重复对数 6
-
-> **关于客户端**：这套图形化开关由 Bettbox 原生支持——脚本开头的 `Compatible_With_Bettbox` 声明就是给 Bettbox 识别用的。换到其他客户端分两种情况：
+> **关于客户端**：脚本保留 `main` 的 Bettbox 图形化开关声明，在 Bettbox 中仍可用面板开关。换到本分支面向的 meow 内核软件分两种情况：
 >
-> - 支持 JS 覆写脚本、但没有开关面板的客户端（例如 FlClash）：需要自行打开 `script_override.js`，把 `ruleOptionsEnable` 里对应开关的值改成 `true` 或 `false`，保存后重新加载订阅即可生效；
-> - 不支持 JS 覆写脚本的客户端：没有这个入口，只能改用 `mihomo.yaml` 模板自行维护策略组。
+> - 支持 JS 覆写脚本、但没有开关面板的软件：需要自行打开 `script_override.js`，把 `ruleOptionsEnable` 里对应开关的值改成 `true` 或 `false`，保存后重新加载订阅即可生效；
+> - 不支持 JS 覆写脚本的软件：没有这个入口，只能改用 `mihomo.yaml` 模板自行维护策略组。
 
 <a id="dns-model"></a>
 
@@ -474,6 +405,8 @@ venn-beta
 - [SlothClash](https://github.com/Nemu-x/SlothClash)
 - [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev)
 - [Concord](https://github.com/Vialibrex/concord)
+- [meow](https://github.com/meow-rs/meow-rs)
+- [Stash](https://stash.ws)
 
 ### 安卓 root 模块
 
@@ -506,17 +439,6 @@ venn-beta
 
 
 
-### 图标作者与原项目
-
-- [Koolson/Qure](https://github.com/Koolson/Qure)
-- [aaANDkk/Qure_Style_SVG](https://github.com/aaANDkk/Qure_Style_SVG)
-- [DustinWin/ruleset_geodata](https://github.com/DustinWin/ruleset_geodata)
-- [AIsouler/MyClash](https://github.com/AIsouler/MyClash)
-- [Clash Verge](https://www.clashverge.dev/)
-- [Simple Icons](https://github.com/simple-icons/simple-icons)
-
-各图标文件的来源、许可、可使用范围及 SVG 优先维护约定，统一见 [图标资源与使用说明](assets/icons/README.md)。
-
 ### 脚本与配置参考
 
 - [AIsouler/MyClash](https://github.com/AIsouler/MyClash)
@@ -524,6 +446,8 @@ venn-beta
 - [HenryChiao/MIHOMO_YAMLS](https://github.com/HenryChiao/MIHOMO_YAMLS)
 
 以上参考均用于学习与对照，具体实现以本仓库代码为准。
+
+本项目采用 [GNU GPL v3](LICENSE)，许可全文见本分支 [LICENSE](LICENSE)。
 
 <a id="star-history"></a>
 
@@ -545,10 +469,11 @@ venn-beta
 
 <!-- 新增警告在本节末尾照第一条的格式追加，一条一句话：对象 + 起始版本 + 变更 + 影响 + 本仓库态度 + 请用户自行安排。第一条即模板示例，不留空位。 -->
 
+- meow 不实现 TUIC / SSH 节点与 `sticky-sessions` 负载均衡策略，订阅中的这类节点与子组会被跳过或丢弃（见「meow 与 mihomo 的已知差异」）。
+- 在 Meow 客户端中，端口、listener、sniffer 与 `external-controller` 等字段由客户端接管，配置文件中的取值不生效；本分支的完整字段面向独立运行的 meow 内核及其他软件/模块。
+- 本分支的内核侧结论已用 meow 官方 v0.30.0 二进制的 `-t` 校验（YAML 与脚本两种生成物）；客户端与模块侧的实际运行没有实机验证。
+- 管理 API 默认绑定所有网络接口，部署前请限制访问范围并更换强随机密钥。
 - `实验剔除指定类型` 的协议表默认取值全为 false，等效于不生效，需用户手动调整相关取值才起作用；若已实际使用该功能，后续更新脚本前请先自行记录当前取值，获取新版脚本后再改回。
-- 本仓库没有计划安排链式代理，需要链式代理的用户请自行安排。
-- 管理 API 默认绑定所有网络接口，公开模板也使用固定密钥；部署前请限制管理端口访问，并更换为独有强随机密钥。
-- blackmatrix7/ios_rule_script 的作者已在 [#1747](https://github.com/blackmatrix7/ios_rule_script/issues/1747) 宣布迁移至 [magical404/MagicRule](https://github.com/magical404/MagicRule)（随缘更新），原仓库将于 2026 年底彻底停止自动更新；本仓库当前配置未直接引用该规则源，致谢保留仅作来源记录。
 
 <a id="disclaimer"></a>
 
@@ -558,5 +483,5 @@ venn-beta
 
 <br>
 
-1. 本仓库的YAML模板与JS脚本设计并非完美，或可能有代码质量问题，也不一定适合所有环境，尤其是 DNS 与路由规则。
+1. 本分支配置与脚本已按 meow 适配，内核侧经 meow 官方二进制 `-t` 校验；客户端与模块侧没有实机验证，不保证在所有环境可用。
 2. 使用者应自行评估使用、修改或传播本仓库内容所涉及的风险，并遵守所在地区适用的法律法规。因使用本仓库内容产生的后果，由使用者自行承担。
