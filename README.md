@@ -184,7 +184,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 <tr><th width="28%">分支</th><th width="22%">入站</th><th width="24%">建议内核</th><th width="26%">软件/模块实例</th></tr>
 </thead>
 <tbody>
-<tr><td><strong>main</strong></td><td>顶层 <code>tun</code></td><td>MetaCubeX/<br>mihomo</td><td><a href="https://github.com/chen08209/FlClash">FlClash</a></td></tr>
+<tr><td><strong>main</strong></td><td>顶层 <code>tun</code></td><td>MetaCubeX/<br>mihomo</td><td><a href="https://github.com/appshubcc/Bettbox">Bettbox</a></td></tr>
 <tr><td><strong>not-any-listener</strong></td><td>无内置入站</td><td>MetaCubeX/<br>mihomo</td><td><a href="https://github.com/appshubcc/Bettbox">Bettbox</a></td></tr>
 <tr><td><strong>not-any-listener<br>(Flclash/concord)</strong></td><td>无内置入站</td><td>Vialibrex/<br>concord</td><td><a href="https://github.com/chen08209/FlClash">FlClash</a></td></tr>
 <tr><td><strong>MetaCubeX/mihomo/<br>listener(TUN)</strong></td><td><code>listeners.tun-in</code></td><td>MetaCubeX/<br>mihomo</td><td><a href="https://t.me/zero_o0">BoxProxy</a></td></tr>
