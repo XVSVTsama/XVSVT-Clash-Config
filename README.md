@@ -379,7 +379,7 @@ venn-beta
 - [ClashFest](https://github.com/Nemu-x/ClashFest)
 - [SlothClash](https://github.com/Nemu-x/SlothClash)
 - [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev)
-- [Concord](https://github.com/Vialibrex/concord)
+- [Concord](https://github.com/concord-net/concord)
 
 ### 安卓 root 模块
 
