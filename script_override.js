@@ -33,7 +33,7 @@ const Compatible_With_Bettbox = {
 
 /**
  * ============================================================================
- *  Bettbox（FlClash 系内核 / mihomo 下游客户端）JS 覆写脚本
+ *  适用于 Mihomo (Clash Meta) 生态的 JS 覆写脚本
  * ============================================================================
  *
  *  来源：
@@ -45,8 +45,8 @@ const Compatible_With_Bettbox = {
  *    https://github.com/XVSVTsama/XVSVT-Clash-Config
  *    作者：
  *    https://github.com/XVSVTsama
- *    用法：本脚本可直接作为 Bettbox / FlClash 系客户端的远程覆写脚本加载
- *         （文件首行为 Bettbox 兼容声明，请勿删除）。
+ *    用法：本脚本适用于 Mihomo (Clash Meta) 生态中支持 JS 覆写的客户端，可直接
+ *         作为远程覆写脚本加载（文件首行为 Bettbox 兼容声明，请勿删除）。
  *
  *  用途：
  *    把当前订阅（原始配置）与本仓库维护的"标准模板"（mihomo.yaml）合并成最终生效配置。
@@ -116,14 +116,14 @@ const Compatible_With_Bettbox = {
  *       - 模板全局 proxy-server-nameserver 始终保留，作为最终兜底；
  *       相同 key 冲突时按 NAMESERVER_POLICY_PREFER_ORIGINAL 决定优先级。
  *
- *  使用方法（Bettbox / FlClash 系客户端通用）：
+ *  使用方法（支持 JS 覆写的客户端通用）：
  *    配置 → 对应订阅右上角"..." → 编辑覆写脚本（或"打开脚本"）→ 新建脚本，
  *    把本文件全部内容粘贴进去保存，然后在该订阅上启用这个脚本即可。
  * ============================================================================
  */
 
 // ============================================================================
-// Bettbox 开关定义（ruleOptionsEnable 的键即客户端开关面板；开关图标表见模板之后的 serviceConfigs）
+// 开关定义（ruleOptionsEnable 的键即开关项；Bettbox 等兼容客户端据此生成开关面板，开关图标表见模板之后的 serviceConfigs）
 // ============================================================================
 
 const ruleOptionsEnable = {
@@ -1740,7 +1740,7 @@ const FEATURE_SWITCH_ICONS = {
   '使用AIsouler直连规则': 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-AIsouler-MyClash-China.svg',
 };
 
-// Bettbox 的可视化开关图标：客户端会读取全局 serviceConfigs（name 对应 ruleOptionsEnable 的 key，
+// 可视化开关图标：Bettbox 等兼容客户端会读取全局 serviceConfigs（name 对应 ruleOptionsEnable 的 key，
 // icon 为该开关行显示的图标）。上面只覆盖代理组；功能开关的图标来源：
 // 关闭FCM直连 从 FCM 代理组的 icon 字段派生；
 // 其余功能开关在此直接指定固定图标；所有图标均由本仓库 assets/icons 通过 jsDelivr 提供。
@@ -3607,7 +3607,7 @@ function applyFreeNodeFilter(result, protectedNames) {
 }
 
 // 节点类型剔除名单（亚开关，独立维护，与倍率阈值、免费过滤词互不影响）。
-// 操作说明（本表按 type 从属嵌套、逐 type 修改；Bettbox 主开关「实验剔除指定类型」打开后才生效）：
+// 操作说明（本表按 type 从属嵌套、逐 type 修改；主开关「实验剔除指定类型」打开后才生效）：
 // 二级 mode 是每个 type 的办法开关：false 不剔；true 剔整类；'selection' 用下属具体表；'combination' 用下属结构抉择表。
 // mode 为 true/false 时不看三级及以下设置；为 'selection'/'combination' 时只有对应表生效，另一张不看。
 // 三级具体表 selection：条目是互斥的具体类型，键为维度取值以 + 连接（如 'xhttp+reality'），节点须全中才算命中。
@@ -4574,7 +4574,7 @@ function removeUnusedRuleProviders(result) {
 }
 
 // ============================================================================
-// 入口函数：Bettbox / FlClash 系客户端会调用 main(config) 并使用其返回值
+// 入口函数：客户端会调用 main(config) 并使用其返回值
 // ============================================================================
 
 function main(config, profileName) {
