@@ -388,8 +388,6 @@ venn-beta
 - [Clash Verge](https://www.clashverge.dev/)
 - [Simple Icons](https://github.com/simple-icons/simple-icons)
 
-本分支不含 `assets/` 目录；图标文件的来源、许可与使用约定统一见 [main 分支图标说明](https://github.com/XVSVTsama/XVSVT-Clash-Config/blob/main/assets/icons/README.md)。
-
 ### 脚本与配置参考
 
 - [AIsouler/MyClash](https://github.com/AIsouler/MyClash)
