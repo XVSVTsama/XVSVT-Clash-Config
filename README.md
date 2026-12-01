@@ -1,20 +1,22 @@
 # Vialibrex/concord/tun 覆写脚本
 
-本分支面向 [Concord](https://github.com/Vialibrex/concord) 内核（FlClash 自 v0.9.4-rs.1 起的 `-rs` 系列使用），沿用 `main` 的经典顶层 `tun` 形态。
-
-> **占位分支，暂不可用**：`mihomo.yaml`、`script_override.js`、`script_override_lite.js` 目前都是 0 字节空文件，内容尚未适配。填入内容并通过校验前，不要把这里的地址放进客户端订阅。
+本分支面向 [Concord](https://github.com/Vialibrex/concord) 内核（FlClash 自 v0.9.4-rs.1 起的 `-rs` 系列使用），沿用 `main` 的经典顶层 `tun` 形态。配置与脚本以 `main` 为底本，只删除 Concord 不支持的字段，其余内容与 `main` 一致；功能与开关说明见 [main 分支 README](https://github.com/XVSVTsama/XVSVT-Clash-Config/blob/main/README.md)。
 
 ## 当前状态
 
-占位分支：三个配置文件为空，除本说明与 `LICENSE` 外没有可用内容。内容会在逐项适配、校验通过后填入，并在提交说明里写清验证方式与对应版本。
+已适配。`mihomo.yaml`、`script_override.js`、`script_override_lite.js` 均已填入并通过校验（校验方式与结果见「维护」）。
+
+与 `main` 的差异只有删除字段：
+
+- 规则集 provider 的 `path-in-bundle`（39 处），含 AIsouler 直连规则的 provider 工厂函数生成的那一处；
+- 顶层 `external-ui`、`external-ui-name`、`external-ui-url` 与 `etag-support`；
+- `tun` 的 `inet4-address`、`inet6-address`、`endpoint-independent-nat`、`auto-redirect`、`dns-mode`、`stack`。
 
 ## 警告
 
-- 配置文件为空，加载后不会产生任何有效配置。
-- Concord 不支持规则集的 `path-in-bundle`，直接沿用 `main` 的规则集会失效或告警。
-- `listeners`、`tunnels`、`ss-config` 等由宿主启动与停止；TUN 由 FlClash 托管，照抄 `main` 的顶层 `tun` 不代表内核会接管 TUN。
+- `listeners`、`tunnels`、`ss-config` 等由宿主启动与停止；TUN 由 FlClash 托管，配置里的顶层 `tun` 只保留 Concord 会读的字段，TUN 接口地址由内核自定。
 - `external-controller` 在被 App 内嵌时由 App 设置，配置里的值会被忽略并告警。
-- 本分支的差异结论只来自 Concord 官方文档，没有实机验证。
+- 本分支的内核侧结论已用 Concord 自带检查器校验（见「维护」）；FlClash 客户端侧的 JS 覆写执行与 TUN 托管没有实机验证。
 - 管理 API 默认绑定所有网络接口，部署前请限制访问范围并更换强随机密钥。
 
 ## Concord 与 mihomo 的已知差异
@@ -32,21 +34,27 @@
 
 ## 用法
 
-暂不提供订阅地址：配置文件为空。填入内容后可按下式加载：
+`script_override.js`
 
 ```text
 https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/Vialibrex%2Fconcord%2Ftun/script_override.js
 ```
 
+`script_override_lite.js`
+
+```text
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/Vialibrex%2Fconcord%2Ftun/script_override_lite.js
+```
+
 ## 维护
 
-适配时至少要处理：
+适配记录（对应 Concord 源码提交 `2c4459b`）：
 
-1. 规则集 provider 去掉 `path-in-bundle`，确认 `classical` 与 `.mrs` 格式在 Concord 下的行为；
-2. TUN 由 FlClash 托管，确认 `tun` 段哪些字段需要保留、哪些属于「接受但无效果」；
-3. `external-controller` 相关字段在被 App 内嵌时是否与 App 冲突；
-4. 用 Concord 的配置校验（若提供）跑一遍，把所有 warning 记录下来；
-5. 适配完成后把内容填进 `mihomo.yaml` 与两份覆写脚本，并在本文件写明对应 Concord 版本。
+1. 规则集 provider 已去掉 `path-in-bundle`，改为从各自 `url` 加载；`classical` 与 `.mrs` 格式均经检查器确认可正常加载；
+2. `tun` 只保留 Concord 会读的字段：`enable`、`device`、`mtu`、`auto-detect-interface`、`auto-route`、`strict-route`、`dns-hijack`、`route-address`、`route-exclude-address`；
+3. `external-controller`、`secret`、`external-controller-cors` 保留：独立运行（`concord run`）时读配置，被 App 内嵌时由 App 接管；
+4. 已用 `concord -t --android` 检查 `mihomo.yaml` 与两份脚本的生成结果（默认开关、全开关开启、lite 三种）：无 warning，仅一条 info 级 `rule_unreachable`——检查器的静态分析不建模 UDP 回退，MATCH 之后的 UDP 尾巴因此被报不可达；回退行为已在内核源码 `crates/tunnel/src/route.rs` 中确认存在（命中目标不支持 UDP 时跳过该规则继续向下匹配），属预期提示；
+5. 从 `main` 同步内容时，重复上述删除并重跑第 4 项检查。
 
 ## 致谢
 
@@ -123,5 +131,5 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/Vialib
 
 ## 免责声明
 
-1. 本分支为占位结构，配置与脚本尚未适配，不保证可用。
+1. 本分支配置与脚本已按 Concord 适配，内核侧经其自带检查器校验；FlClash 客户端侧没有实机验证，不保证在所有环境可用。
 2. 使用者应自行评估使用、修改或传播本仓库内容所涉及的风险，并遵守所在地区适用的法律法规。因使用本仓库内容产生的后果，由使用者自行承担。
