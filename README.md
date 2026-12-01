@@ -477,7 +477,7 @@ venn-beta
 
 ### 安卓 root 模块
 
-- [BoxProxy / Box for Root](https://github.com/boxproxy/box)
+- [BoxProxy / Box for Root](https://t.me/zero_o0)
 - [CHIZI-0618/box4magisk](https://github.com/CHIZI-0618/box4magisk)
 - [CHIZI-0618/AndroidTProxyShell](https://github.com/CHIZI-0618/AndroidTProxyShell)
 - [taamarin/box_for_magisk](https://github.com/taamarin/box_for_magisk)
