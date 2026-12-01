@@ -179,7 +179,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCu
   - 四种剔除（`剔除≥2x`、`剔除≤0.5x`、`剔除免费`、`实验剔除指定类型`）执行前预扫 `dialer-proxy`：被指向的节点与自带 `dialer-proxy` 的节点一律不剔除
 - **DNS**：动态合并出 `dns.proxy-server-nameserver-policy`（模板不预置该键，以脚本计算结果为准），细节见下方流程图。
 
-- **开关**：全部开关统一在脚本顶部的 `SWITCHES` 表中编辑，共 45 个——与 `main` 相同的 44 个（23 个策略组开关与 21 个功能开关）加本分支的 `禁用端口入站`（已并入下方纯功能开关表）。其中 `TUN MTU改为9000`、`开启端点独立NAT` 仍会写入 `tun` 字段，但本分支 TUN 未启用，不产生作用。本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs` 。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
+- **开关**：全部开关统一在脚本顶部的 `SWITCHES` 表中编辑，共 46 个——与 `main` 相同的 45 个（23 个策略组开关与 22 个功能开关）加本分支的 `禁用端口入站`（已并入下方纯功能开关表）。其中 `TUN MTU改为9000`、`开启端点独立NAT` 仍会写入 `tun` 字段，但本分支 TUN 未启用，不产生作用。本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs` 。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
 
 <a id="provider-scope"></a>
 
@@ -199,7 +199,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCu
 
 ### 🗂 代理组与开关（脚本合并后）
 
-本分支的开关与 `main` 的对应关系如下：23 个策略组开关、由功能开关控制存在形态的组、16 个纯功能开关，名称与默认值均与 `main` 相同，只是改值位置从 `ruleOptionsEnable` 换成 `SWITCHES` 表；余下 1 个入站相关开关 `禁用端口入站` 已并入下方纯功能开关表。
+本分支的开关与 `main` 的对应关系如下：23 个策略组开关、由功能开关控制存在形态的组、17 个纯功能开关，名称与默认值均与 `main` 相同，只是改值位置从 `ruleOptionsEnable` 换成 `SWITCHES` 表；余下 1 个入站相关开关 `禁用端口入站` 已并入下方纯功能开关表。
 
 **策略组开关（23 个）**
 
