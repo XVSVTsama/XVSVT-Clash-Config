@@ -30,7 +30,7 @@
 
 ---
 
-本分支面向 [Concord](https://github.com/Vialibrex/concord) 内核（FlClash 自 v0.9.4-rs.1 起的 `-rs` 系列使用）。本配置不设置 TUN、端口入站或其他入站。脚本以 `mihomo.yaml` 为模板生成配置，订阅自带的 `tun` 及端口字段不会保留；实际入站由客户端或其他组件提供。`IPv6优先` 仅控制核心侧 IPv6 配置。
+本分支面向 [Concord](https://github.com/concord-net/concord) 内核（FlClash 自 v0.9.4-rs.1 起的 `-rs` 系列使用）。本配置不设置 TUN、端口入站或其他入站。脚本以 `mihomo.yaml` 为模板生成配置，订阅自带的 `tun` 及端口字段不会保留；实际入站由客户端或其他组件提供。`IPv6优先` 仅控制核心侧 IPv6 配置。
 
 <a id="usage"></a>
 
@@ -81,7 +81,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-an
 
 ### Concord 与 mihomo 的已知差异
 
-以下取自 Concord 官方兼容性文档（[docs/compatibility.md](https://github.com/Vialibrex/concord/blob/main/docs/compatibility.md)）：
+以下取自 Concord 官方兼容性文档（[docs/compatibility.md](https://github.com/concord-net/concord/blob/main/docs/compatibility.md)）：
 
 | 项目 | 差异 |
 |---|---|
@@ -389,7 +389,7 @@ venn-beta
 - [ClashFest](https://github.com/Nemu-x/ClashFest)
 - [SlothClash](https://github.com/Nemu-x/SlothClash)
 - [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev)
-- [Concord](https://github.com/Vialibrex/concord)
+- [Concord](https://github.com/concord-net/concord)
 
 ### 安卓 root 模块
 
