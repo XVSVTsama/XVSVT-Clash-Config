@@ -145,7 +145,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCu
   - 四种剔除（`剔除≥2x`、`剔除≤0.5x`、`剔除免费`、`实验剔除指定类型`）执行前预扫 `dialer-proxy`：被指向的节点与自带 `dialer-proxy` 的节点一律不剔除
 - **DNS**：动态合并出 `dns.proxy-server-nameserver-policy`（模板不预置该键，以脚本计算结果为准），细节见下方流程图。
 
-- **开关**：全部开关统一在脚本顶部的 `SWITCHES` 表中编辑，共 45 个——与 `main` 相同的 44 个（23 个策略组开关与 21 个功能开关）加本分支的 `禁用端口入站`（见本节末尾）。其中 `TUN MTU改为9000`、`开启端点独立NAT` 仍会写入 `tun` 字段，但本分支 TUN 未启用，不产生作用。本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs` 或开关图标；策略组自身的 `icon` 字段仍保留，仅用于策略组显示。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
+- **开关**：全部开关统一在脚本顶部的 `SWITCHES` 表中编辑，共 45 个——与 `main` 相同的 44 个（23 个策略组开关与 21 个功能开关）加本分支的 `禁用端口入站`（见本节末尾）。其中 `TUN MTU改为9000`、`开启端点独立NAT` 仍会写入 `tun` 字段，但本分支 TUN 未启用，不产生作用。本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs` 。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
 
 <a id="provider-scope"></a>
 
@@ -246,7 +246,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCu
 </tbody>
 </table>
 
-本分支脚本不生成开关面板与 `serviceConfigs`，上表开关均在 `SWITCHES` 表中直接改值生效；策略组自身的 `icon` 字段仍保留，仅用于策略组显示。
+本分支脚本不生成开关面板与 `serviceConfigs`，上表开关均在 `SWITCHES` 表中直接改值生效。
 
 **端口入站开关**：`禁用端口入站` 默认关闭，此时保留模板中的 HTTP、SOCKS、Mixed 端口与认证配置。开启后删除顶层 `port`、`socks-port`、`mixed-port`、`authentication`、`skip-auth-prefixes`；Mihomo 会把缺失端口按 `0` 处理并跳过对应监听器。`tproxy-in` listener 不受影响。
 
@@ -380,15 +380,6 @@ venn-beta
 - [static-file-global.353355.xyz](https://static-file-global.353355.xyz/rules/cn-additional-list.mrs)
 
 
-
-### 图标作者与原项目
-
-- [Koolson/Qure](https://github.com/Koolson/Qure)
-- [aaANDkk/Qure_Style_SVG](https://github.com/aaANDkk/Qure_Style_SVG)
-- [DustinWin/ruleset_geodata](https://github.com/DustinWin/ruleset_geodata)
-- [AIsouler/MyClash](https://github.com/AIsouler/MyClash)
-- [Clash Verge](https://www.clashverge.dev/)
-- [Simple Icons](https://github.com/simple-icons/simple-icons)
 
 ### 脚本与配置参考
 
