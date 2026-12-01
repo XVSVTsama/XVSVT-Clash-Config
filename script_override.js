@@ -5,9 +5,9 @@
  *
  *  来源：
  *    JS 脚本：
- *    https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener/script_override.js
+ *    https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener%28Flclash%2Fconcord%29/script_override.js
  *    YAML 模板：
- *    https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener/mihomo.yaml
+ *    https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener%28Flclash%2Fconcord%29/mihomo.yaml
  *    仓库：
  *    https://github.com/XVSVTsama/XVSVT-Clash-Config
  *    作者：
@@ -256,7 +256,6 @@ const TEMPLATE = {
     "0.0.0.0/0",
     "::/0"
   ],
-  "etag-support": true,
   "ipv6": true,
   "log-level": "info",
   // 安全警告：管理 API 绑定所有网络接口，且 CORS 允许任意来源；请仅在可信网络使用，并通过防火墙限制访问。
@@ -269,9 +268,6 @@ const TEMPLATE = {
   },
   // 安全警告：此固定值随公开模板发布；部署前请替换为自己的独有强随机密钥。
   "secret": "318a2fbc9f4836b114c0ada7e6d5f36e",
-  "external-ui": "dashboard",
-  "external-ui-name": "metacubexd",
-  "external-ui-url": "https://github.com/MetaCubeX/metacubexd/archive/refs/heads/gh-pages.zip",
   "unified-delay": true,
   "tcp-concurrent": true,
   "keep-alive-idle": 600,
@@ -934,7 +930,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/tiktok.mrs",
       "path": "./ruleset/tiktok.mrs",
-      "path-in-bundle": "geo/geosite/tiktok.mrs"
     },
     "ai": {
       "type": "http",
@@ -943,7 +938,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/category-ai-!cn.mrs",
       "path": "./ruleset/ai.mrs",
-      "path-in-bundle": "geo/geosite/category-ai-!cn.mrs"
     },
     "apple": {
       "type": "http",
@@ -952,7 +946,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/apple.mrs",
       "path": "./ruleset/apple.mrs",
-      "path-in-bundle": "geo/geosite/apple.mrs"
     },
     "apple_ip": {
       "type": "http",
@@ -961,7 +954,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geoip/apple.mrs",
       "path": "./ruleset/apple_ip.mrs",
-      "path-in-bundle": "geo/geoip/apple.mrs"
     },
     "category-cryptocurrency": {
       "type": "http",
@@ -970,7 +962,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/category-cryptocurrency.mrs",
       "path": "./ruleset/category-cryptocurrency.mrs",
-      "path-in-bundle": "geo/geosite/category-cryptocurrency.mrs"
     },
     "discord": {
       "type": "http",
@@ -979,7 +970,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/discord.mrs",
       "path": "./ruleset/discord.mrs",
-      "path-in-bundle": "geo/geosite/discord.mrs"
     },
     "douyin": {
       "type": "http",
@@ -988,7 +978,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/douyin.mrs",
       "path": "./ruleset/douyin.mrs",
-      "path-in-bundle": "geo/geosite/douyin.mrs"
     },
     "geolocation-cn": {
       "type": "http",
@@ -997,7 +986,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/geolocation-cn.mrs",
       "path": "./ruleset/geolocation-cn.mrs",
-      "path-in-bundle": "geo/geosite/geolocation-cn.mrs"
     },
     "cn-additional": {
       "type": "http",
@@ -1006,7 +994,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://static-file-global.353355.xyz/rules/cn-additional-list.mrs",
       "path": "./ruleset/cn-additional.mrs",
-      "path-in-bundle": "geo/geosite/cn.mrs"
     },
     "apple-cn": {
       "type": "http",
@@ -1015,7 +1002,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/apple-cn.mrs",
       "path": "./ruleset/apple-cn.mrs",
-      "path-in-bundle": "geo/geosite/apple@cn.mrs"
     },
     "microsoft-cn": {
       "type": "http",
@@ -1024,7 +1010,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/microsoft-cn.mrs",
       "path": "./ruleset/microsoft-cn.mrs",
-      "path-in-bundle": "geo/geosite/microsoft@cn.mrs"
     },
     "games-cn": {
       "type": "http",
@@ -1033,7 +1018,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/games-cn.mrs",
       "path": "./ruleset/games-cn.mrs",
-      "path-in-bundle": "geo/geosite/category-games-cn.mrs"
     },
     "echs_direct_ip": {
       "type": "http",
@@ -1042,7 +1026,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/echs-top/proxy/main/mrs/ip/direct.mrs",
       "path": "./ruleset/echs_direct_ip.mrs",
-      "path-in-bundle": "geo/geoip/cn.mrs"
     },
     "ehentai": {
       "type": "http",
@@ -1051,7 +1034,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/ehentai.mrs",
       "path": "./ruleset/ehentai.mrs",
-      "path-in-bundle": "geo/geosite/ehentai.mrs"
     },
     "fakeip-filter_domain": {
       "type": "http",
@@ -1060,7 +1042,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/fakeip-filter.mrs",
       "path": "./ruleset/fakeip-filter_domain.mrs",
-      "path-in-bundle": "geo/geosite/fakeip-filter.mrs"
     },
     "connectcheck": {
       "type": "http",
@@ -1069,7 +1050,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://cdn.jsdmirror.com/gh/appshubcc/bett-rules@meta/geo/geosite/connectivity-check.mrs",
       "path": "./ruleset/connectcheck.mrs",
-      "path-in-bundle": "geo/geosite/connectivity-check.mrs"
     },
     "games": {
       "type": "http",
@@ -1078,7 +1058,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/games.mrs",
       "path": "./ruleset/games.mrs",
-      "path-in-bundle": "geo/geosite/category-games-!cn.mrs"
     },
     "google": {
       "type": "http",
@@ -1094,7 +1073,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/google-cn.mrs",
       "path": "./ruleset/google-cn.mrs",
-      "path-in-bundle": "geo/geosite/google@cn.mrs"
     },
     "googlefcm": {
       "type": "http",
@@ -1103,7 +1081,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/googlefcm.mrs",
       "path": "./ruleset/googlefcm.mrs",
-      "path-in-bundle": "geo/geosite/googlefcm.mrs"
     },
     "line": {
       "type": "http",
@@ -1112,7 +1089,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/line.mrs",
       "path": "./ruleset/line.mrs",
-      "path-in-bundle": "geo/geosite/line.mrs"
     },
     "mastercard": {
       "type": "http",
@@ -1121,7 +1097,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/mastercard.mrs",
       "path": "./ruleset/mastercard.mrs",
-      "path-in-bundle": "geo/geosite/mastercard.mrs"
     },
     "meta": {
       "type": "http",
@@ -1130,7 +1105,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/meta.mrs",
       "path": "./ruleset/meta.mrs",
-      "path-in-bundle": "geo/geosite/meta.mrs"
     },
     "netflix": {
       "type": "http",
@@ -1147,7 +1121,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geoip/microsoft.mrs",
       "path": "./ruleset/microsoft_ip.mrs",
-      "path-in-bundle": "geo/geoip/microsoft.mrs"
     },
     "microsoft": {
       "type": "http",
@@ -1156,7 +1129,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/microsoft.mrs",
       "path": "./ruleset/microsoft.mrs",
-      "path-in-bundle": "geo/geosite/microsoft.mrs"
     },
     "paypal": {
       "type": "http",
@@ -1165,7 +1137,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/paypal.mrs",
       "path": "./ruleset/paypal.mrs",
-      "path-in-bundle": "geo/geosite/paypal.mrs"
     },
     "patreon": {
       "type": "http",
@@ -1174,7 +1145,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/patreon.mrs",
       "path": "./ruleset/patreon.mrs",
-      "path-in-bundle": "geo/geosite/patreon.mrs"
     },
     "pikpak": {
       "type": "http",
@@ -1183,7 +1153,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/pikpak.mrs",
       "path": "./ruleset/pikpak.mrs",
-      "path-in-bundle": "geo/geosite/pikpak.mrs"
     },
     "pixiv": {
       "type": "http",
@@ -1192,7 +1161,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/pixiv.mrs",
       "path": "./ruleset/pixiv.mrs",
-      "path-in-bundle": "geo/geosite/pixiv.mrs"
     },
     "private": {
       "type": "http",
@@ -1216,7 +1184,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/reddit.mrs",
       "path": "./ruleset/reddit.mrs",
-      "path-in-bundle": "geo/geosite/reddit.mrs"
     },
     "spotify": {
       "type": "http",
@@ -1225,7 +1192,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/spotify.mrs",
       "path": "./ruleset/spotify.mrs",
-      "path-in-bundle": "geo/geosite/spotify.mrs"
     },
     "steam_ip": {
       "type": "http",
@@ -1234,7 +1200,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geoip/steam.mrs",
       "path": "./ruleset/steam_ip.mrs",
-      "path-in-bundle": "geo/geoip/steam.mrs"
     },
     "steam": {
       "type": "http",
@@ -1243,7 +1208,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/steam.mrs",
       "path": "./ruleset/steam.mrs",
-      "path-in-bundle": "geo/geosite/steam.mrs"
     },
     "stripe": {
       "type": "http",
@@ -1252,7 +1216,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/stripe.mrs",
       "path": "./ruleset/stripe.mrs",
-      "path-in-bundle": "geo/geosite/stripe.mrs"
     },
     "telegram_domain": {
       "type": "http",
@@ -1261,7 +1224,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/telegram.mrs",
       "path": "./rules/telegram_domain.mrs",
-      "path-in-bundle": "geo/geosite/telegram.mrs"
     },
     "telegramcidr": {
       "type": "http",
@@ -1270,7 +1232,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/reddishJade/private_proxy/main/Mihomo/Provider/telegram%40ip.mrs",
       "path": "./ruleset/telegramcidr.mrs",
-      "path-in-bundle": "geo/geoip/telegram.mrs"
     },
     "twitter-x-ipcidr": {
       "type": "http",
@@ -1287,7 +1248,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/twitter.mrs",
       "path": "./ruleset/twitter/x-domain.mrs",
-      "path-in-bundle": "geo/geosite/twitter.mrs"
     },
     "twitter-x-ip": {
       "type": "http",
@@ -1296,7 +1256,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geoip/twitter.mrs",
       "path": "./ruleset/twitter/x-ip.mrs",
-      "path-in-bundle": "geo/geoip/twitter.mrs"
     },
     "visa": {
       "type": "http",
@@ -1305,7 +1264,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/visa.mrs",
       "path": "./ruleset/visa.mrs",
-      "path-in-bundle": "geo/geosite/visa.mrs"
     },
     "wise": {
       "type": "http",
@@ -1314,7 +1272,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/wise.mrs",
       "path": "./ruleset/wise.mrs",
-      "path-in-bundle": "geo/geosite/wise.mrs"
     }
   },
   "sub-rules": {
@@ -3073,7 +3030,6 @@ function buildAisoulerProvider(name, behavior, geoPath) {
     format: 'mrs',
     url: `${AISOULER_BETT_BASE}/${geoPath}`,
     path: `./ruleset/${name}.mrs`,
-    'path-in-bundle': `geo/${geoPath}`
   };
 }
 
