@@ -298,8 +298,6 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCu
 
 本分支脚本不生成开关面板与 `serviceConfigs`，上表开关均在 `SWITCHES` 表中直接改值生效。
 
-**维护**：`mihomo.yaml` 与两份脚本中的内嵌模板需要保持一致。修改 TUN listener 的类型或字段时，同时检查脚本中按 `type: tun` 查找 listener 的逻辑及三个相关开关的字段处理，并确认生成配置仍包含预期的 `listeners` 项。
-
 <a id="dns-model"></a>
 
 <br>
