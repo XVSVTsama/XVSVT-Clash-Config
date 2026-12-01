@@ -283,8 +283,6 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCu
 
 本分支脚本不生成开关面板与 `serviceConfigs`，上表开关均在 `SWITCHES` 表中直接改值生效。
 
-**维护**：修改 `tproxy-in` listener 配置时，检查 `mihomo.yaml` 与两份脚本中的名称、类型、监听地址、端口和 UDP 设置保持一致。
-
 <a id="dns-model"></a>
 
 <br>
