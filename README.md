@@ -189,7 +189,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 <tr><td><strong>MetaCubeX/mihomo/<br>listener(Tproxy)</strong></td><td><code>listeners.tproxy-in</code></td><td>MetaCubeX/<br>mihomo</td><td><a href="https://t.me/zero_o0">BoxProxy</a></td></tr>
 <tr><td><strong>liuran001/mihomo/<br>listener(eBPF)</strong></td><td><code>listeners.ebpf-in</code></td><td>liuran001/<br>mihomo</td><td><a href="https://t.me/zero_o0">BoxProxy</a></td></tr>
 <tr><td><strong>Vialibrex/<br>concord/tun</strong></td><td>顶层 <code>tun</code></td><td>Vialibrex/<br>concord</td><td><a href="https://github.com/chen08209/FlClash">FlClash</a></td></tr>
-<tr><td><strong>not-any-listener</strong></td><td>无内置入站</td><td>由外部入站实现选择</td><td><a href="https://github.com/appshubcc/Bettbox">Bettbox</a></td></tr>
+<tr><td><strong>not-any-listener</strong></td><td>无内置入站</td><td>MetaCubeX/<br>mihomo</td><td><a href="https://github.com/appshubcc/Bettbox">Bettbox</a></td></tr>
 <tr><td><strong>meow-rs/meow/<br>listener(TUN)</strong></td><td><code>listeners.tun-in</code></td><td>meow-rs/<br>meow</td><td><a href="https://github.com/meow-rs/meow-android">Meow</a></td></tr>
 <tr><td><strong>meow-rs/meow/<br>listener(Tproxy)</strong></td><td><code>listeners.tproxy-in</code></td><td>meow-rs/<br>meow</td><td><a href="https://github.com/meow-rs/meow-android">Meow</a></td></tr>
 <tr><td><strong>meow-rs/<br>meow/tun</strong></td><td>顶层 <code>tun</code></td><td>meow-rs/<br>meow</td><td><a href="https://github.com/meow-rs/meow-android">Meow</a></td></tr>
