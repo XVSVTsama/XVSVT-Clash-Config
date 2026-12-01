@@ -91,10 +91,10 @@ liuran001/mihomo/listener(eBPF)
 https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/liuran001%2Fmihomo%2Flistener%28eBPF%29/script_override.js
 ```
 
-Vialibrex/concord/tun
+concord-net/concord/tun
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/Vialibrex%2Fconcord%2Ftun/script_override.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/concord-net%2Fconcord%2Ftun/script_override.js
 ```
 
 meow-rs/meow/listener(TUN)
@@ -147,10 +147,10 @@ liuran001/mihomo/listener(eBPF)
 https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/liuran001%2Fmihomo%2Flistener%28eBPF%29/script_override_lite.js
 ```
 
-Vialibrex/concord/tun
+concord-net/concord/tun
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/Vialibrex%2Fconcord%2Ftun/script_override_lite.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/concord-net%2Fconcord%2Ftun/script_override_lite.js
 ```
 
 meow-rs/meow/listener(TUN)
@@ -186,11 +186,11 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 <tbody>
 <tr><td><strong>main</strong></td><td>顶层 <code>tun</code></td><td>MetaCubeX/<br>mihomo</td><td><a href="https://github.com/appshubcc/Bettbox">Bettbox</a></td></tr>
 <tr><td><strong>not-any-listener</strong></td><td>无内置入站</td><td>MetaCubeX/<br>mihomo</td><td><a href="https://github.com/appshubcc/Bettbox">Bettbox</a></td></tr>
-<tr><td><strong>not-any-listener<br>(Flclash/concord)</strong></td><td>无内置入站</td><td>Vialibrex/<br>concord</td><td><a href="https://github.com/chen08209/FlClash">FlClash</a></td></tr>
+<tr><td><strong>not-any-listener<br>(Flclash/concord)</strong></td><td>无内置入站</td><td>concord-net/<br>concord</td><td><a href="https://github.com/chen08209/FlClash">FlClash</a></td></tr>
 <tr><td><strong>MetaCubeX/mihomo/<br>listener(TUN)</strong></td><td><code>listeners.tun-in</code></td><td>MetaCubeX/<br>mihomo</td><td><a href="https://t.me/zero_o0">BoxProxy</a></td></tr>
 <tr><td><strong>MetaCubeX/mihomo/<br>listener(Tproxy)</strong></td><td><code>listeners.tproxy-in</code></td><td>MetaCubeX/<br>mihomo</td><td><a href="https://t.me/zero_o0">BoxProxy</a></td></tr>
 <tr><td><strong>liuran001/mihomo/<br>listener(eBPF)</strong></td><td><code>listeners.ebpf-in</code></td><td>liuran001/<br>mihomo</td><td><a href="https://t.me/zero_o0">BoxProxy</a></td></tr>
-<tr><td><strong>Vialibrex/<br>concord/tun</strong></td><td>顶层 <code>tun</code></td><td>Vialibrex/<br>concord</td><td><a href="https://github.com/chen08209/FlClash">FlClash</a></td></tr>
+<tr><td><strong>concord-net/<br>concord/tun</strong></td><td>顶层 <code>tun</code></td><td>concord-net/<br>concord</td><td><a href="https://github.com/chen08209/FlClash">FlClash</a></td></tr>
 <tr><td><strong>meow-rs/meow/<br>listener(TUN)</strong></td><td><code>listeners.tun-in</code></td><td>meow-rs/<br>meow</td><td><a href="https://github.com/meow-rs/meow-android">Meow</a></td></tr>
 <tr><td><strong>meow-rs/meow/<br>listener(Tproxy)</strong></td><td><code>listeners.tproxy-in</code></td><td>meow-rs/<br>meow</td><td><a href="https://github.com/meow-rs/meow-android">Meow</a></td></tr>
 <tr><td><strong>meow-rs/<br>meow/tun</strong></td><td>顶层 <code>tun</code></td><td>meow-rs/<br>meow</td><td><a href="https://github.com/meow-rs/meow-android">Meow</a></td></tr>
@@ -525,7 +525,7 @@ venn-beta
 - [ClashFest](https://github.com/Nemu-x/ClashFest)
 - [SlothClash](https://github.com/Nemu-x/SlothClash)
 - [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev)
-- [Concord](https://github.com/Vialibrex/concord)
+- [Concord](https://github.com/concord-net/concord)
 
 ### 安卓 root 模块
 
