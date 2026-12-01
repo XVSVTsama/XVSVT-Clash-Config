@@ -1,10 +1,49 @@
-# liuran001/mihomo/listener(eBPF) 覆写脚本
+<p align="center">
+  <img src="https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/avatar.png" alt="XVSVTsama" width="120" />
+</p>
+
+<h1 align="center">liuran001/mihomo/listener(eBPF) 覆写脚本</h1>
+
+<p align="center">
+  <strong>自用</strong> · 路由配置 · 远程覆写脚本
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/XVSVTsama/XVSVT-Clash-Config?style=flat-square&label=License&color=informational" alt="License"></a>
+  <a href="https://github.com/XVSVTsama/XVSVT-Clash-Config/commits/main"><img src="https://img.shields.io/github/last-commit/XVSVTsama/XVSVT-Clash-Config?style=flat-square&label=Last%20Commit&color=informational" alt="Last Commit"></a>
+  <a href="https://github.com/XVSVTsama/XVSVT-Clash-Config"><img src="https://img.shields.io/github/repo-size/XVSVTsama/XVSVT-Clash-Config?style=flat-square&label=Repo%20Size&color=informational" alt="Repo Size"></a>
+  <a href="https://github.com/XVSVTsama/XVSVT-Clash-Config/stargazers"><img src="https://img.shields.io/github/stars/XVSVTsama/XVSVT-Clash-Config?style=flat-square&label=Stars&color=informational" alt="Stars"></a>
+  <a href="https://github.com/XVSVTsama"><img src="https://img.shields.io/badge/XVSVTsama-Homepage-informational?style=flat-square" alt="Homepage"></a>
+</p>
+
+<p align="center">
+  <a href="mihomo.yaml"><img src="https://img.shields.io/badge/YAML-%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6-yellow?style=flat-square&logo=yaml&logoColor=white" alt="YAML"></a>
+  <a href="https://github.com/XVSVTsama/XVSVT-Clash-Config/actions/workflows/yaml-syntax.yml"><img src="https://img.shields.io/github/actions/workflow/status/XVSVTsama/XVSVT-Clash-Config/yaml-syntax.yml?style=flat-square&label=YAML%20Syntax&color=informational" alt="YAML Syntax"></a>
+  <a href="script_override.js"><img src="https://img.shields.io/badge/JavaScript-%E8%A6%86%95%E5%86%99%E8%84%9A%E6%9C%AC-yellow?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript"></a>
+  <a href="https://github.com/XVSVTsama/XVSVT-Clash-Config/actions/workflows/js-syntax.yml"><img src="https://img.shields.io/github/actions/workflow/status/XVSVTsama/XVSVT-Clash-Config/js-syntax.yml?style=flat-square&label=JS%20Syntax&color=informational" alt="JS Syntax"></a>
+  <a href="https://github.com/XVSVTsama/XVSVT-Clash-Config/actions/workflows/mihomo-check.yml"><img src="https://img.shields.io/github/actions/workflow/status/XVSVTsama/XVSVT-Clash-Config/mihomo-check.yml?style=flat-square&label=Mihomo%20Real%20Core&color=informational" alt="Mihomo Real Core"></a>
+</p>
+
+<p align="center">
+  <a href="#usage">用法</a> ·
+  <a href="#inbound">入站配置</a> ·
+  <a href="#yaml-config">YAML 说明</a> ·
+  <a href="#script-override">JavaScript 说明</a> ·
+  <a href="#dns-model">dns-host背景说明</a> ·
+  <a href="#ruleset-overlap">规则集重合</a> ·
+  <a href="#acknowledgments">致谢</a> ·
+  <a href="#star-history">Star History</a> ·
+  <a href="#warning">警告</a> ·
+  <a href="#disclaimer">免责声明</a>
+</p>
+
+---
 
 本配置通过 `listeners` 中名为 `ebpf-in` 的 eBPF listener 提供入站，包含 `local` 与 `shared` 两个角色。`local` 使用 cgroup，`shared` 默认使用 `packet_rewrite`；预留段及国内 IP 放行由内核处理，命中的流量不进入用户态。
 
 <a id="usage"></a>
 
-## 用法
+## 🔗 用法
 
 ```text
 https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/liuran001%2Fmihomo%2Flistener%28eBPF%29/script_override.js
@@ -18,7 +57,11 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/liuran
 
 <a id="inbound"></a>
 
-## 入站配置
+<br>
+
+<h2 align="center">📥 入站配置</h2>
+
+<br>
 
 ### eBPF 入站配置
 
