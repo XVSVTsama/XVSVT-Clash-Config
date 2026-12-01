@@ -140,12 +140,10 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/Vialib
 <tr><td><strong>MetaCubeX/mihomo/listener(TUN)</strong></td><td><code>listeners.tun-in</code></td><td>MetaCubeX/mihomo</td></tr>
 <tr><td><strong>MetaCubeX/mihomo/listener(Tproxy)</strong></td><td><code>listeners.tproxy-in</code></td><td>MetaCubeX/mihomo</td></tr>
 <tr><td><strong>liuran001/mihomo/listener(eBPF)</strong></td><td><code>listeners.ebpf-in</code></td><td>liuran001/mihomo</td></tr>
-<tr><td><strong>not-any-listener</strong></td><td>无内置入站</td><td>由外部入站实现选择</td></tr>
 <tr><td><strong>Vialibrex/concord/tun</strong></td><td>顶层 <code>tun</code></td><td>Vialibrex/concord</td></tr>
+<tr><td><strong>not-any-listener</strong></td><td>无内置入站</td><td>由外部入站实现选择</td></tr>
 </tbody>
 </table>
-
-`Vialibrex/concord/tun` 已按 Concord 适配：与 `main` 的差异只有删除该内核不支持的字段，详见该分支 README。
 
 <a id="yaml-config"></a>
 
@@ -547,7 +545,6 @@ venn-beta
 
 <!-- 新增警告在本节末尾照第一条的格式追加，一条一句话：对象 + 起始版本 + 变更 + 影响 + 本仓库态度 + 请用户自行安排。第一条即模板示例，不留空位。 -->
 
-- FlClash 自 **v0.9.4-rs.1** 起的 `-rs` 系列已改用 [Concord](https://github.com/Vialibrex/concord) 内核，该内核不支持 `path-in-bundle`；`main` 的配置不要直接用于该系列，请改用已按 Concord 适配的 `Vialibrex/concord/tun` 分支。
 - `实验剔除指定类型` 的协议表默认取值全为 false，等效于不生效，需用户手动调整相关取值才起作用；若已实际使用该功能，后续更新脚本前请先自行记录当前取值，获取新版脚本后再改回。
 - 本仓库没有计划安排链式代理，需要链式代理的用户请自行安排。
 - 管理 API 默认绑定所有网络接口，公开模板也使用固定密钥；部署前请限制管理端口访问，并更换为独有强随机密钥。
