@@ -194,7 +194,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCu
   - 特征取自节点字段（`network`、`flow`、各类 `*-opts`、`plugin`、`obfs`、`protocol` 等）
   - 四种剔除（`剔除≥2x`、`剔除≤0.5x`、`剔除免费`、`实验剔除指定类型`）执行前预扫 `dialer-proxy`：被指向的节点与自带 `dialer-proxy` 的节点一律不剔除
 - **DNS**：动态合并出 `dns.proxy-server-nameserver-policy`（模板不预置该键，以脚本计算结果为准），细节见下方流程图。
-- **开关**：全部开关统一在脚本顶部的 `SWITCHES` 表中编辑，共 47 个——与 `main` 相同的 44 个（23 个策略组开关与 21 个功能开关）加本分支入站相关的 3 个（`禁用端口入站`、`TUN MTU改为9000`、`开启端点独立NAT`；后两者见[入站配置](#inbound)，`禁用端口入站` 见本节末尾）。本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs` 。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
+- **开关**：全部开关统一在脚本顶部的 `SWITCHES` 表中编辑，共 47 个——与 `main` 相同的 44 个（23 个策略组开关与 21 个功能开关）加本分支入站相关的 3 个（`禁用端口入站`、`TUN MTU改为9000`、`开启端点独立NAT`；后两者见[入站配置](#inbound)，`禁用端口入站` 见下文「端口入站开关」一节）。本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs` 。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
 
 <a id="provider-scope"></a>
 
@@ -214,7 +214,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCu
 
 ### 🗂 代理组与开关（脚本合并后）
 
-本分支的开关与 `main` 的对应关系如下：23 个策略组开关、由功能开关控制存在形态的组、16 个纯功能开关，名称与默认值均与 `main` 相同，只是改值位置从 `ruleOptionsEnable` 换成 `SWITCHES` 表；余下 3 个入站相关开关中，`TUN MTU改为9000` 与 `开启端点独立NAT` 见[入站配置](#inbound)，`禁用端口入站` 见本节末尾。
+本分支的开关与 `main` 的对应关系如下：23 个策略组开关、由功能开关控制存在形态的组、16 个纯功能开关，名称与默认值均与 `main` 相同，只是改值位置从 `ruleOptionsEnable` 换成 `SWITCHES` 表；余下 3 个入站相关开关中，`TUN MTU改为9000` 与 `开启端点独立NAT` 见[入站配置](#inbound)，`禁用端口入站` 见下文「端口入站开关」一节。
 
 **策略组开关（23 个）**
 
@@ -297,9 +297,11 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCu
 
 本分支脚本不生成开关面板与 `serviceConfigs`，上表开关均在 `SWITCHES` 表中直接改值生效。
 
-**端口入站开关**：`禁用端口入站` 默认关闭，此时保留模板中的 HTTP、SOCKS、Mixed 端口与认证配置。开启后从最终配置删除顶层 `port`、`socks-port`、`mixed-port`、`authentication`、`skip-auth-prefixes`；Mihomo 会把缺失端口按 `0` 处理并跳过对应监听器。TUN listener、`redir-port` 与 `tproxy-port` 不受影响。
-
 **维护**：`mihomo.yaml` 与两份脚本中的内嵌模板需要保持一致。修改 TUN listener 的类型或字段时，同时检查脚本中按 `type: tun` 查找 listener 的逻辑及三个相关开关的字段处理，并确认生成配置仍包含预期的 `listeners` 项。
+
+### 端口入站开关
+
+`禁用端口入站` 默认关闭，此时保留模板中的 HTTP、SOCKS、Mixed 端口与认证配置。开启后从最终配置删除顶层 `port`、`socks-port`、`mixed-port`、`authentication`、`skip-auth-prefixes`；Mihomo 会把缺失端口按 `0` 处理并跳过对应监听器。TUN listener、`redir-port` 与 `tproxy-port` 不受影响。
 
 <a id="dns-model"></a>
 
