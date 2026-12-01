@@ -133,15 +133,15 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-an
 
 <table width="100%">
 <thead>
-<tr><th width="28%">分支<img src="assets/table-spacer.png" width="448" height="1" alt=""></th><th width="22%">入站<img src="assets/table-spacer.png" width="352" height="1" alt=""></th><th width="24%">建议内核<img src="assets/table-spacer.png" width="384" height="1" alt=""></th><th width="26%">软件/模块实例<img src="assets/table-spacer.png" width="416" height="1" alt=""></th></tr>
+<tr><th width="28%">分支</th><th width="22%">入站</th><th width="24%">建议内核</th><th width="26%">软件/模块实例</th></tr>
 </thead>
 <tbody>
-<tr><td><strong>main</strong></td><td>顶层 <code>tun</code></td><td>MetaCubeX/mihomo</td><td><a href="https://github.com/appshubcc/Bettbox">Bettbox</a> / <a href="https://github.com/chen08209/FlClash">FlClash</a></td></tr>
-<tr><td><strong>MetaCubeX/mihomo/listener(TUN)</strong></td><td><code>listeners.tun-in</code></td><td>MetaCubeX/mihomo</td><td><a href="https://github.com/boxproxy/box">BoxProxy</a></td></tr>
-<tr><td><strong>MetaCubeX/mihomo/listener(Tproxy)</strong></td><td><code>listeners.tproxy-in</code></td><td>MetaCubeX/mihomo</td><td><a href="https://github.com/boxproxy/box">BoxProxy</a></td></tr>
-<tr><td><strong>liuran001/mihomo/listener(eBPF)</strong></td><td><code>listeners.ebpf-in</code></td><td>liuran001/mihomo</td><td><a href="https://github.com/boxproxy/box">BoxProxy</a></td></tr>
-<tr><td><strong>Vialibrex/concord/tun</strong></td><td>顶层 <code>tun</code></td><td>Vialibrex/concord</td><td><a href="https://github.com/chen08209/FlClash">FlClash</a></td></tr>
-<tr><td><strong>not-any-listener</strong></td><td>无内置入站</td><td>由外部入站实现选择</td><td><a href="https://github.com/appshubcc/Bettbox">Bettbox</a> / <a href="https://github.com/chen08209/FlClash">FlClash</a></td></tr>
+<tr><td><strong>main</strong></td><td>顶层 <code>tun</code></td><td>MetaCubeX/<br>mihomo</td><td><a href="https://github.com/appshubcc/Bettbox">Bettbox</a> /<br><a href="https://github.com/chen08209/FlClash">FlClash</a></td></tr>
+<tr><td><strong>MetaCubeX/mihomo/<br>listener(TUN)</strong></td><td><code>listeners.tun-in</code></td><td>MetaCubeX/<br>mihomo</td><td><a href="https://github.com/boxproxy/box">BoxProxy</a></td></tr>
+<tr><td><strong>MetaCubeX/mihomo/<br>listener(Tproxy)</strong></td><td><code>listeners.tproxy-in</code></td><td>MetaCubeX/<br>mihomo</td><td><a href="https://github.com/boxproxy/box">BoxProxy</a></td></tr>
+<tr><td><strong>liuran001/mihomo/<br>listener(eBPF)</strong></td><td><code>listeners.ebpf-in</code></td><td>liuran001/<br>mihomo</td><td><a href="https://github.com/boxproxy/box">BoxProxy</a></td></tr>
+<tr><td><strong>Vialibrex/<br>concord/tun</strong></td><td>顶层 <code>tun</code></td><td>Vialibrex/<br>concord</td><td><a href="https://github.com/chen08209/FlClash">FlClash</a></td></tr>
+<tr><td><strong>not-any-listener</strong></td><td>无内置入站</td><td>由外部入站实现选择</td><td><a href="https://github.com/appshubcc/Bettbox">Bettbox</a> /<br><a href="https://github.com/chen08209/FlClash">FlClash</a></td></tr>
 </tbody>
 </table>
 
