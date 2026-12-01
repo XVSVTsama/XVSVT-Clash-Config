@@ -2,7 +2,7 @@
   <img src="https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/avatar.png" alt="XVSVTsama" width="120" />
 </p>
 
-<h1 align="center">not-any-listener 覆写脚本</h1>
+<h1 align="center">not-any-listener(Flclash/concord)</h1>
 
 <p align="center">
   <strong>自用</strong> · 路由配置 · 远程覆写脚本
@@ -30,18 +30,18 @@
 
 ---
 
-本配置不设置 TUN、端口入站或其他入站。脚本以 `mihomo.yaml` 为模板生成配置，订阅自带的 `tun` 及端口字段不会保留；实际入站由客户端或其他组件提供。`IPv6优先` 仅控制核心侧 IPv6 配置。
+本分支面向 [Concord](https://github.com/Vialibrex/concord) 内核（FlClash 自 v0.9.4-rs.1 起的 `-rs` 系列使用）。本配置不设置 TUN、端口入站或其他入站。脚本以 `mihomo.yaml` 为模板生成配置，订阅自带的 `tun` 及端口字段不会保留；实际入站由客户端或其他组件提供。`IPv6优先` 仅控制核心侧 IPv6 配置。
 
 <a id="usage"></a>
 
 ## 🔗 用法
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener/script_override.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener%28Flclash%2Fconcord%29/script_override.js
 ```
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener/script_override_lite.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener%28Flclash%2Fconcord%29/script_override_lite.js
 ```
 
 把该地址作为订阅的覆写脚本加载，入站交给客户端或其他组件；开关直接在脚本内的 `SWITCHES` 表中编辑。
@@ -77,7 +77,18 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-an
 
 <br>
 
-`mihomo.yaml` 是本分支的基准配置模板，不含任何节点，不可直接使用。与 `main` 的差异只有入站：没有顶层 `tun`、不设 `listeners`，也不定义端口入站五项（`port`、`socks-port`、`mixed-port`、`authentication`、`skip-auth-prefixes`）；分流组、规则、规则集与 DNS 与 `main` 逐项相同。
+`mihomo.yaml` 是本分支的基准配置模板，不含任何节点，不可直接使用。与 `main` 的差异：入站方面，没有顶层 `tun`、不设 `listeners`，也不定义端口入站五项（`port`、`socks-port`、`mixed-port`、`authentication`、`skip-auth-prefixes`）；另按 Concord 的支持面删除字段：规则集 provider 的 `path-in-bundle`（39 处）、顶层 `external-ui`、`external-ui-name`、`external-ui-url` 与 `etag-support`。其余分流组、规则、规则集与 DNS 与 `main` 逐项相同。
+
+### Concord 与 mihomo 的已知差异
+
+以下取自 Concord 官方兼容性文档（[docs/compatibility.md](https://github.com/Vialibrex/concord/blob/main/docs/compatibility.md)）：
+
+| 项目 | 差异 |
+|---|---|
+| `listeners`、`tunnels`、`ss-config`、`vmess-config`、`tuic-server` | 由宿主启动与停止，不是加载配置就打开；本分支不带入站，入站正由宿主提供 |
+| `external-controller`、`secret` | 独立运行（`concord run`）时读配置；被 App 内嵌时由 App 设置，配置值被忽略并告警 |
+| 拨号重试 | 不做重试，一次拨号失败即失败 |
+| 未知键 | 顶层以及 `dns`、`tun`、`sniffer`、`ntp`、`geox-url`、`profile` 下的未知键会告警，而 mihomo 静默忽略 |
 
 <a id="proxy-groups"></a>
 
@@ -442,6 +453,7 @@ venn-beta
 <!-- 新增警告在本节末尾照第一条的格式追加，一条一句话：对象 + 起始版本 + 变更 + 影响 + 本仓库态度 + 请用户自行安排。第一条即模板示例，不留空位。 -->
 
 - `实验剔除指定类型` 的协议表默认取值全为 false，等效于不生效，需用户手动调整相关取值才起作用；若已实际使用该功能，后续更新脚本前请先自行记录当前取值，获取新版脚本后再改回。
+- 本分支的内核侧结论已用 Concord 自带检查器校验；FlClash 客户端侧的 JS 覆写执行没有实机验证。
 - 本仓库没有计划安排链式代理，需要链式代理的用户请自行安排。
 - 管理 API 默认绑定所有网络接口，公开模板也使用固定密钥；部署前请限制管理端口访问，并更换为独有强随机密钥。
 - blackmatrix7/ios_rule_script 的作者已在 [#1747](https://github.com/blackmatrix7/ios_rule_script/issues/1747) 宣布迁移至 [magical404/MagicRule](https://github.com/magical404/MagicRule)（随缘更新），原仓库将于 2026 年底彻底停止自动更新；本仓库当前配置未直接引用该规则源，致谢保留仅作来源记录。
