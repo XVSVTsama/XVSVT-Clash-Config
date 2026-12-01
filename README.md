@@ -282,8 +282,6 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-an
 
 本分支脚本不生成开关面板与 `serviceConfigs`，上表开关均在 `SWITCHES` 表中直接改值生效。
 
-**维护**：修改配置模板时，检查 `mihomo.yaml` 与两份 JS 中的模板保持一致；模板不定义 `tun` 及端口入站字段，订阅自带对应字段不会保留，入站需由客户端或其他组件提供。
-
 <a id="dns-model"></a>
 
 <br>
