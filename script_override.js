@@ -377,12 +377,8 @@ const TEMPLATE = {
     "nameserver-policy": {
       // 本节按 rules 中对应规则的先后顺序排列；douyin 等特例条目保留原位。
       "rule-set:douyin": [
-        "system",
         "180.184.1.1",
         "180.184.2.2"
-      ],
-      "rule-set:private": [
-        "system"
       ],
       "rule-set:geolocation-cn,cn-additional,apple-cn,microsoft-cn,games-cn": [
         "https://dns.alidns.com/dns-query",

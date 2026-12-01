@@ -225,12 +225,8 @@ const TEMPLATE = {
     "nameserver-policy": {
 
       "rule-set:douyin": [
-        "system",
         "180.184.1.1",
         "180.184.2.2"
-      ],
-      "rule-set:private": [
-        "system"
       ],
       "rule-set:geolocation-cn,cn-additional,apple-cn,microsoft-cn,games-cn": [
         "https://dns.alidns.com/dns-query",
