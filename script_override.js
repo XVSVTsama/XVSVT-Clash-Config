@@ -380,6 +380,9 @@ const TEMPLATE = {
         "180.184.1.1",
         "180.184.2.2"
       ],
+      // meow 没有 system / dhcp:// 上游，私有域在这里没有可用解析器：
+      // 需要时请手动补一条具体 IP，例如 "rule-set:private": ["192.168.1.1"]；
+      // 或在 hosts 中写死映射；也可改用支持 system 的客户端（mihomo、concord 等）。
       "rule-set:geolocation-cn,cn-additional,apple-cn,microsoft-cn,games-cn": [
         "https://dns.alidns.com/dns-query",
         "https://doh.pub/dns-query",
