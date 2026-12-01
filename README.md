@@ -2,7 +2,7 @@
   <img src="https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/avatar.png" alt="XVSVTsama" width="120" />
 </p>
 
-<h1 align="center">MetaCubeX/mihomo/listener(TUN)</h1>
+<h1 align="center">meow-rs/meow/listener(TUN)</h1>
 
 <p align="center">
   <strong>自用</strong> · 路由配置 · 远程覆写脚本
@@ -30,7 +30,7 @@
 
 ---
 
-本配置将 TUN 从顶层 `tun` 配置迁移为 `listeners` 数组中的 `tun-in` listener，类型为 `tun`。除入站形态外，其余配置与 `main` 逐项相同。覆写脚本内嵌相同的 listener 模板，并按 `type: tun` 定位它，处理 TUN 相关 JS 开关。
+本分支面向 [meow](https://github.com/meow-rs/meow-rs) 内核（Meow 客户端及其他使用该内核的软件/模块）。入站是 `listeners` 数组中的 `tun-in` listener，类型为 `tun`；其余分流、规则与 DNS 模型与 `main` 相同，DNS 条目与部分键按 meow 的语法与支持面改写（见 YAML 说明的「meow 适配差异」）。覆写脚本内嵌相同的 listener 模板，并按 `type: tun` 定位它，处理 TUN 相关 JS 开关。
 
 <a id="usage"></a>
 
@@ -41,13 +41,13 @@
 `script_override.js`
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Flistener%28TUN%29/script_override.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-rs%2Fmeow%2Flistener%28TUN%29/script_override.js
 ```
 
 `script_override_lite.js`
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Flistener%28TUN%29/script_override_lite.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-rs%2Fmeow%2Flistener%28TUN%29/script_override_lite.js
 ```
 
 <a id="inbound"></a>
@@ -64,10 +64,10 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCu
 |---|---|
 | 标识与设备 | `name: tun-in`、`type: tun`、`device: XVSVT` |
 | 地址 | IPv4 地址为 `198.18.0.1/30`；IPv6 地址为 `fdfe:dcba:9876::1/126`，由 `IPv6优先` 开关控制是否保留。 |
-| 路由范围 | IPv4 接管 `0.0.0.0/1` 与 `128.0.0.0/1`；IPv6 接管 `2000::/3` 与 `fdfe:dcba:9876::/64`。IPv4 排除列表覆盖私网、链路本地、保留、组播与 CGNAT 等地址；fake-IP 段 `198.18.0.0/15` 保持在接管范围内。 |
-| DNS | `dns-mode: hijack`，劫持 `any:53`、`udp://any:53` 与 `tcp://any:53`。 |
-| 路由与协议栈 | `auto-detect-interface`、`auto-route`、`auto-redirect`、`strict-route` 均为 `true`；`stack` 为 `mips`。 |
-| 默认参数 | `mtu: 1500`；`endpoint-independent-nat: false`。 |
+| 路由范围 | meow 不支持 `route-address` 与 `route-exclude-address`，`auto-route: true` 为全量接管，私网与局域网地址同样进入 TUN。 |
+| DNS | `dns-hijack` 只保留 `any:53`（meow 只识别该形式）；`dns-mode` 已删除（meow 不支持）。 |
+| 路由与协议栈 | `auto-route` 为 `true`；`auto-detect-interface`、`auto-redirect`、`strict-route` 已删除（meow 不支持）；`stack` 不再指定，使用 meow 默认的 `lwip`，Linux 上可自行改为 `system`。 |
+| 默认参数 | `mtu: 1500`；`endpoint-independent-nat` 已删除（meow 不支持）。 |
 
 ### TUN 相关 JS 开关
 
@@ -75,9 +75,9 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCu
 
 | JS 开关 | 开启时 | 关闭时 |
 |---|---|---|
-| `IPv6优先` | 将核心与 DNS 的 IPv6 设为开启；保留模板中的 listener `inet6-address` 和 IPv6 `route-address`。 | 将核心与 DNS 的 IPv6 设为关闭；删除 DNS 的 `fake-ip-range6`，并从 listener 移除 `inet6-address` 和 IPv6 `route-address`。 |
+| `IPv6优先` | 将核心与 DNS 的 IPv6 设为开启；保留模板中的 listener `inet6-address`。 | 将核心与 DNS 的 IPv6 设为关闭；删除 DNS 的 `fake-ip-range6`，并从 listener 移除 `inet6-address`。 |
 | `TUN MTU改为9000` | 将 TUN listener 的 `mtu` 设为 `9000`。 | 沿用模板值 `1500`。 |
-| `开启端点独立NAT` | 将 TUN listener 的 `endpoint-independent-nat` 设为 `true`。 | 沿用模板值 `false`。 |
+| `开启端点独立NAT` | 将 TUN listener 的 `endpoint-independent-nat` 设为 `true`（meow 不支持该字段，写入后被忽略，无实际效果）。 | 不写入该字段。 |
 
 ### 已知约束
 
@@ -93,7 +93,22 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCu
 
 <br>
 
-`mihomo.yaml` 是本分支的基准配置模板，不含任何节点，不可直接使用。与 `main` 的差异只有入站：没有顶层 `tun`，改为 `listeners` 中的 `tun-in`（字段与取值见[入站配置](#inbound)）；分流组、规则、规则集与 DNS 与 `main` 逐项相同。
+`mihomo.yaml` 是本分支的基准配置模板，不含任何节点，不可直接使用。与 `main` 的差异：入站为 `listeners` 中的 `tun-in`（字段与取值见[入站配置](#inbound)）；DNS 条目形式与若干键按 meow 改写（见下）；其余分流组、规则与规则集与 `main` 逐项相同。
+
+### meow 适配差异
+
+- **DNS 条目形式**：meow 中 `#` 是 SNI 而非路由标记，路由组改用 `?proxy=` 参数。Cloudflare、Google 条目改为 IP 字面地址并以 `#域名` 指定 SNI（`https://1.1.1.1/dns-query?proxy=🌍 PROXY#cloudflare-dns.com`、`https://8.8.8.8/dns-query?proxy=🌍 PROXY#dns.google`），保留 HTTP/3；AdGuard 条目保留域名形式并单独关闭 H3（`?proxy=🌍 PROXY&h3=false`）。脚本中与之相关的组名拼接、策略清理逻辑同步改用新形式，入口解析的 `proxy-server-nameserver` 同理（明文条目仍用 `#组名`，TLS/HTTPS 条目用 `?proxy=组名`）。
+- **删除 meow 不支持的键**：规则集 provider 的 `path-in-bundle`（含脚本内 provider 工厂生成的那一处）、顶层 `etag-support`、DNS 的 `cache-algorithm` 与 `respect-rules`、代理组的 `default-selected` 与 `max-failed-times`、sniffer 的 `skip-dst-address`；`tun-in` 删除的字段见[入站配置](#inbound)。
+
+### meow 与 mihomo 的已知差异
+
+| 项目 | 差异 |
+|---|---|
+| TUIC / SSH 节点 | 未实现，订阅中的这类节点会被跳过，不影响整份配置加载 |
+| VLESS REALITY 节点 | 节点没有 `client-fingerprint` 且配置未设 `global-client-fingerprint` 时被整只丢弃；本配置不设全局客户端指纹 |
+| 负载均衡策略 | 只有 `round-robin` 与 `consistent-hashing`；`sticky-sessions` 子组被丢弃，父组照常工作 |
+| 规则集健康检查 | `lazy` 不生效，成员按 `interval` 全量探测 |
+| TUN 路由范围 | 不支持 `route-address` 与 `route-exclude-address`，`auto-route` 为全量接管 |
 
 <a id="proxy-groups"></a>
 
@@ -395,6 +410,7 @@ venn-beta
 - [SlothClash](https://github.com/Nemu-x/SlothClash)
 - [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev)
 - [Concord](https://github.com/Vialibrex/concord)
+- [meow](https://github.com/meow-rs/meow-rs)
 
 ### 安卓 root 模块
 
@@ -458,6 +474,7 @@ venn-beta
 <!-- 新增警告在本节末尾照第一条的格式追加，一条一句话：对象 + 起始版本 + 变更 + 影响 + 本仓库态度 + 请用户自行安排。第一条即模板示例，不留空位。 -->
 
 - `实验剔除指定类型` 的协议表默认取值全为 false，等效于不生效，需用户手动调整相关取值才起作用；若已实际使用该功能，后续更新脚本前请先自行记录当前取值，获取新版脚本后再改回。
+- 本分支的内核侧结论已用 meow 官方 v0.30.0 二进制的 `-t` 校验（YAML 与脚本生成物）；客户端与模块侧的实际运行没有实机验证。
 - 本仓库没有计划安排链式代理，需要链式代理的用户请自行安排。
 - 管理 API 默认绑定所有网络接口，公开模板也使用固定密钥；部署前请限制管理端口访问，并更换为独有强随机密钥。
 - blackmatrix7/ios_rule_script 的作者已在 [#1747](https://github.com/blackmatrix7/ios_rule_script/issues/1747) 宣布迁移至 [magical404/MagicRule](https://github.com/magical404/MagicRule)（随缘更新），原仓库将于 2026 年底彻底停止自动更新；本仓库当前配置未直接引用该规则源，致谢保留仅作来源记录。
