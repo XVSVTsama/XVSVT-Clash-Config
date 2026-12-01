@@ -2,7 +2,7 @@
   <img src="https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/avatar.png" alt="XVSVTsama" width="120" />
 </p>
 
-<h1 align="center">MetaCubeX/mihomo/listener(Tproxy) 覆写脚本</h1>
+<h1 align="center">meow-rs/meow/listener(Tproxy)</h1>
 
 <p align="center">
   <strong>自用</strong> · 路由配置 · 远程覆写脚本
@@ -30,18 +30,18 @@
 
 ---
 
-本配置通过 `listeners` 中名为 `tproxy-in` 的 `tproxy` listener 提供透明代理入站，监听 `0.0.0.0:9898` 并启用 UDP。`tun` 仅保留 `enable: false`；`IPv6优先` 控制核心侧 IPv6 配置。
+本分支面向 [meow](https://github.com/meow-rs/meow-rs) 内核（Meow 客户端及其他使用该内核的软件/模块）。入站是 `listeners` 中名为 `tproxy-in` 的 `tproxy` listener，监听 `0.0.0.0:9898` 并启用 UDP；`tun` 仅保留 `enable: false`；`IPv6优先` 控制核心侧 IPv6 配置。其余分流、规则与 DNS 模型与 `main` 相同，DNS 条目与部分键按 meow 的语法与支持面改写（见 YAML 说明的「meow 适配差异」）。
 
 <a id="usage"></a>
 
 ## 🔗 用法
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Flistener%28Tproxy%29/script_override.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-rs%2Fmeow%2Flistener%28Tproxy%29/script_override.js
 ```
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Flistener%28Tproxy%29/script_override_lite.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-rs%2Fmeow%2Flistener%28Tproxy%29/script_override_lite.js
 ```
 
 把该地址作为订阅的覆写脚本加载，网络模式选 tproxy；开关直接在脚本内的 `SWITCHES` 表中编辑。
@@ -60,6 +60,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCu
 |---|---|
 | Listener | `name: tproxy-in`、`type: tproxy` |
 | 监听地址与端口 | `listen: 0.0.0.0`、`port: 9898`、`udp: true` |
+| 防火墙 | `firewall: false`；meow 的托管模式只装 TCP REDIRECT 且不管理 UDP 规则，`udp: true` 必须关闭其防火墙管理，规则全部由外部建立 |
 | TUN | `enable: false`，不配置其他 TUN 字段 |
 | `IPv6优先` | 控制核心侧 `ipv6`、`dns.ipv6` 与 `fake-ip-range6` |
 
@@ -77,7 +78,22 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCu
 
 <br>
 
-`mihomo.yaml` 是本分支的基准配置模板，不含任何节点，不可直接使用。与 `main` 的差异只有入站：新增 `listeners` 中的 `tproxy-in`，顶层 `tun` 只保留 `enable: false`（见[入站配置](#inbound)）；分流组、规则、规则集与 DNS 与 `main` 逐项相同。
+`mihomo.yaml` 是本分支的基准配置模板，不含任何节点，不可直接使用。与 `main` 的差异：入站为 `listeners` 中的 `tproxy-in`，顶层 `tun` 只保留 `enable: false`（见[入站配置](#inbound)）；DNS 条目形式与若干键按 meow 改写（见下）；其余分流组、规则与规则集与 `main` 逐项相同。
+
+### meow 适配差异
+
+- **DNS 条目形式**：meow 中 `#` 是 SNI 而非路由标记，路由组改用 `?proxy=` 参数。Cloudflare、Google 条目改为 IP 字面地址并以 `#域名` 指定 SNI（`https://1.1.1.1/dns-query?proxy=🌍 PROXY#cloudflare-dns.com`、`https://8.8.8.8/dns-query?proxy=🌍 PROXY#dns.google`），保留 HTTP/3；AdGuard 条目保留域名形式并单独关闭 H3（`?proxy=🌍 PROXY&h3=false`）。脚本中与之相关的组名拼接、策略清理逻辑同步改用新形式，入口解析的 `proxy-server-nameserver` 同理（明文条目仍用 `#组名`，TLS/HTTPS 条目用 `?proxy=组名`）。
+- **删除 meow 不支持的键**：规则集 provider 的 `path-in-bundle`（含脚本内 provider 工厂生成的那一处）、顶层 `etag-support`、DNS 的 `cache-algorithm` 与 `respect-rules`、代理组的 `default-selected` 与 `max-failed-times`、sniffer 的 `skip-dst-address`。
+
+### meow 与 mihomo 的已知差异
+
+| 项目 | 差异 |
+|---|---|
+| TUIC / SSH 节点 | 未实现，订阅中的这类节点会被跳过，不影响整份配置加载 |
+| VLESS REALITY 节点 | 节点没有 `client-fingerprint` 且配置未设 `global-client-fingerprint` 时被整只丢弃；本配置不设全局客户端指纹 |
+| 负载均衡策略 | 只有 `round-robin` 与 `consistent-hashing`；`sticky-sessions` 子组被丢弃，父组照常工作 |
+| 规则集健康检查 | `lazy` 不生效，成员按 `interval` 全量探测 |
+| TPROXY 防火墙 | `udp: true` 必须配 `firewall: false`，TPROXY / REDIRECT 规则全部由外部建立 |
 
 <a id="proxy-groups"></a>
 
@@ -380,6 +396,7 @@ venn-beta
 - [SlothClash](https://github.com/Nemu-x/SlothClash)
 - [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev)
 - [Concord](https://github.com/Vialibrex/concord)
+- [meow](https://github.com/meow-rs/meow-rs)
 
 ### 安卓 root 模块
 
@@ -443,6 +460,7 @@ venn-beta
 <!-- 新增警告在本节末尾照第一条的格式追加，一条一句话：对象 + 起始版本 + 变更 + 影响 + 本仓库态度 + 请用户自行安排。第一条即模板示例，不留空位。 -->
 
 - `实验剔除指定类型` 的协议表默认取值全为 false，等效于不生效，需用户手动调整相关取值才起作用；若已实际使用该功能，后续更新脚本前请先自行记录当前取值，获取新版脚本后再改回。
+- 本分支的内核侧结论已用 meow 官方 v0.30.0 二进制的 `-t` 校验（YAML 与脚本生成物）；客户端与模块侧的实际运行没有实机验证。
 - 本仓库没有计划安排链式代理，需要链式代理的用户请自行安排。
 - 管理 API 默认绑定所有网络接口，公开模板也使用固定密钥；部署前请限制管理端口访问，并更换为独有强随机密钥。
 - blackmatrix7/ios_rule_script 的作者已在 [#1747](https://github.com/blackmatrix7/ios_rule_script/issues/1747) 宣布迁移至 [magical404/MagicRule](https://github.com/magical404/MagicRule)（随缘更新），原仓库将于 2026 年底彻底停止自动更新；本仓库当前配置未直接引用该规则源，致谢保留仅作来源记录。
