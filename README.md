@@ -306,8 +306,6 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/liuran
 
 本分支脚本不生成开关面板与 `serviceConfigs`，上表开关均在 `SWITCHES` 表中直接改值生效。
 
-**维护**：修改 eBPF listener 字段时，检查 `mihomo.yaml` 与两份脚本中的配置保持一致，并确认 `local`、`shared` 的注入字段符合所用内核实现。
-
 <a id="dns-model"></a>
 
 <br>
