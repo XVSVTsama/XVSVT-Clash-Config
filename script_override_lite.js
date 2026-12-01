@@ -226,7 +226,7 @@ const TEMPLATE = {
         "180.184.2.2"
       ],
       // meow 内核不提供 system / dhcp:// 上游，私有域在这里没有可用解析器：
-      // 需要时请手动补一条具体 IP，例如 "rule-set:private": ["192.168.1.1"]；
+      // 需要时补一条自己路由器或局域网 DNS 的地址，例如 "rule-set:private": ["<路由器 IP>"]；
       // 或在 hosts 中写死映射；也可改用能提供 hosts / 系统 DNS 等能力的 meow 客户端来协助。
       "rule-set:geolocation-cn,cn-additional,apple-cn,microsoft-cn,games-cn": [
         "https://dns.alidns.com/dns-query",
