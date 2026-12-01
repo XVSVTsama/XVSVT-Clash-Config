@@ -38,6 +38,7 @@ const SWITCHES = {
   'QUIC阻断': false,
   'TUN MTU改为9000': false,
   '开启端点独立NAT': false,
+  '国内DNS改用系统': false,
 };
 
 const REMOVE_ROUTING_RULES_FOR_DISABLED_GROUPS = new Set([
@@ -3260,6 +3261,68 @@ function removeUnusedRuleProviders(result) {
   });
 }
 
+// ---- 国内 DNS 改用系统：默认关闭；开启后把国内公共加密 DNS 换成 system，明文解析器保留 ----
+const CN_ENCRYPTED_DNS = new Set([
+  'tls://223.5.5.5',
+  'https://1.12.12.12/dns-query',
+  'https://dns.alidns.com/dns-query',
+  'https://doh.pub/dns-query',
+  'https://doh.360.cn/dns-query',
+]);
+
+// 拆分 tcp:// 前缀与 #后缀 / ?proxy= 尾部：只在地址部分匹配。
+function splitDnsEntry(entry) {
+  let rest = entry;
+  let prefix = '';
+  if (/^tcp:\/\//i.test(rest)) {
+    prefix = 'tcp://';
+    rest = rest.slice(prefix.length);
+  }
+  const cut = rest.search(/[#?]/);
+  return {
+    prefix: prefix,
+    address: cut === -1 ? rest : rest.slice(0, cut),
+    tail: cut === -1 ? '' : rest.slice(cut),
+  };
+}
+
+function rewriteCnEncryptedDns(servers) {
+  if (!Array.isArray(servers)) return servers;
+  const kept = [];
+  let replaced = false;
+  for (const server of servers) {
+    if (typeof server !== 'string') {
+      kept.push(server);
+      continue;
+    }
+    const { address, tail } = splitDnsEntry(server);
+    if (CN_ENCRYPTED_DNS.has(address)) {
+      if (!replaced) {
+        kept.push(tail ? 'system' + tail : 'system');
+        replaced = true;
+      }
+      continue;
+    }
+    kept.push(server);
+  }
+  return kept.length > 0 ? kept : ['system'];
+}
+
+function applyDnsSwitch(result) {
+  if (SWITCHES['国内DNS改用系统'] !== true) return;
+  const dns = result && result.dns;
+  if (!dns || typeof dns !== 'object') return;
+  ['default-nameserver', 'direct-nameserver', 'proxy-server-nameserver'].forEach((key) => {
+    if (Array.isArray(dns[key])) dns[key] = rewriteCnEncryptedDns(dns[key]);
+  });
+  const policy = dns['nameserver-policy'];
+  if (policy && typeof policy === 'object') {
+    Object.keys(policy).forEach((key) => {
+      policy[key] = rewriteCnEncryptedDns(policy[key]);
+    });
+  }
+}
+
 function main(config, profileName) {
   config = config || {};
 
@@ -3464,6 +3527,9 @@ function main(config, profileName) {
 
   removeUnusedRuleProviders(result);
 
+
+  // ---- 12. 国内 DNS 改用系统：默认关闭，开启后只替换国内公共加密 DNS ----
+  applyDnsSwitch(result);
 
   return result;
 }
