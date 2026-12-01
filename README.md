@@ -302,12 +302,6 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/Vialib
 > - 支持 JS 覆写脚本、但没有开关面板的客户端（例如 FlClash）：需要自行打开 `script_override.js`，把 `ruleOptionsEnable` 里对应开关的值改成 `true` 或 `false`，保存后重新加载订阅即可生效；
 > - 不支持 JS 覆写脚本的客户端：没有这个入口，只能改用 `mihomo.yaml` 模板自行维护策略组。
 
-**维护**：适配记录（对应 Concord 源码提交 `2c4459b`）：1. 规则集 provider 已去掉 `path-in-bundle`，改为从各自 `url` 加载；`classical` 与 `.mrs` 格式均经检查器确认可正常加载；
-2. `tun` 只保留 Concord 会读的字段：`enable`、`device`、`mtu`、`auto-detect-interface`、`auto-route`、`strict-route`、`dns-hijack`、`route-address`、`route-exclude-address`；
-3. `external-controller`、`secret`、`external-controller-cors` 保留：独立运行（`concord run`）时读配置，被 App 内嵌时由 App 接管；
-4. 已用 `concord -t --android` 检查 `mihomo.yaml` 与两份脚本的生成结果（默认开关、全开关开启、lite 三种）：无 warning，仅一条 info 级 `rule_unreachable`——检查器的静态分析不建模 UDP 回退，MATCH 之后的 UDP 尾巴因此被报不可达；回退行为已在内核源码 `crates/tunnel/src/route.rs` 中确认存在（命中目标不支持 UDP 时跳过该规则继续向下匹配），属预期提示；
-5. 从 `main` 同步内容时，重复上述删除并重跑第 4 项检查。
-
 <a id="dns-model"></a>
 
 <br>
