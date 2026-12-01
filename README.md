@@ -37,10 +37,6 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/liuran
 | `enable` / `exclude-uid` | 由客户端注入；脚本移除 `mode` 与角色上的 `enable`，避免与客户端注入字段冲突 |
 | TUN 专属开关 | 脚本不包含 `TUN MTU改为9000` 与 `开启端点独立NAT` |
 
-### 端口入站 JS 开关
-
-`禁用端口入站` 默认关闭，此时保留模板中的 HTTP、SOCKS、Mixed 端口与认证配置。开启后删除顶层 `port`、`socks-port`、`mixed-port`、`authentication`、`skip-auth-prefixes`；Mihomo 会把缺失端口按 `0` 处理并跳过对应监听器。`ebpf-in` listener 不受影响。
-
 ### 字段来源
 
 `type: ebpf` 不是 mihomo 主线的能力，主线内核遇到该类型会报 `unsupport proxy type: ebpf`：
@@ -172,7 +168,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/liuran
   - 四种剔除（`剔除≥2x`、`剔除≤0.5x`、`剔除免费`、`实验剔除指定类型`）执行前预扫 `dialer-proxy`：被指向的节点与自带 `dialer-proxy` 的节点一律不剔除
 - **DNS**：动态合并出 `dns.proxy-server-nameserver-policy`（模板不预置该键，以脚本计算结果为准），细节见下方流程图。
 
-- **开关**：全部开关统一在脚本顶部的 `SWITCHES` 表中编辑，共 45 个——与 `main` 相同的 44 个（23 个策略组开关与 21 个功能开关）加本分支的 `禁用端口入站`（见[入站配置](#inbound)）。脚本另行处理 eBPF listener（写入共享下联网卡、移除与客户端注入冲突的字段），见[入站配置](#inbound)。本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs` 或开关图标；策略组自身的 `icon` 字段仍保留，仅用于策略组显示。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
+- **开关**：全部开关统一在脚本顶部的 `SWITCHES` 表中编辑，共 45 个——与 `main` 相同的 44 个（23 个策略组开关与 21 个功能开关）加本分支的 `禁用端口入站`（见本节末尾）。脚本另行处理 eBPF listener（写入共享下联网卡、移除与客户端注入冲突的字段），见[入站配置](#inbound)。本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs` 或开关图标；策略组自身的 `icon` 字段仍保留，仅用于策略组显示。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
 
 <a id="provider-scope"></a>
 
@@ -192,7 +188,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/liuran
 
 ### 🗂 代理组与开关（脚本合并后）
 
-本分支的开关与 `main` 的对应关系如下：23 个策略组开关、由功能开关控制存在形态的组、16 个纯功能开关，名称与默认值均与 `main` 相同，只是改值位置从 `ruleOptionsEnable` 换成 `SWITCHES` 表；余下 1 个入站相关开关（`禁用端口入站`）见[入站配置](#inbound)。
+本分支的开关与 `main` 的对应关系如下：23 个策略组开关、由功能开关控制存在形态的组、16 个纯功能开关，名称与默认值均与 `main` 相同，只是改值位置从 `ruleOptionsEnable` 换成 `SWITCHES` 表；余下 1 个入站相关开关（`禁用端口入站`）见本节末尾。
 
 **策略组开关（23 个）**
 
@@ -274,6 +270,8 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/liuran
 </table>
 
 本分支脚本不生成开关面板与 `serviceConfigs`，上表开关均在 `SWITCHES` 表中直接改值生效；策略组自身的 `icon` 字段仍保留，仅用于策略组显示。
+
+**端口入站开关**：`禁用端口入站` 默认关闭，此时保留模板中的 HTTP、SOCKS、Mixed 端口与认证配置。开启后删除顶层 `port`、`socks-port`、`mixed-port`、`authentication`、`skip-auth-prefixes`；Mihomo 会把缺失端口按 `0` 处理并跳过对应监听器。`ebpf-in` listener 不受影响。
 
 **维护**：修改 eBPF listener 字段时，检查 `mihomo.yaml` 与两份脚本中的配置保持一致，并确认 `local`、`shared` 的注入字段符合所用内核实现。
 
@@ -414,8 +412,6 @@ venn-beta
 - [AIsouler/MyClash](https://github.com/AIsouler/MyClash)
 - [Clash Verge](https://www.clashverge.dev/)
 - [Simple Icons](https://github.com/simple-icons/simple-icons)
-
-本分支不含 `assets/` 目录；图标文件的来源、许可与使用约定统一见 [main 分支图标说明](https://github.com/XVSVTsama/XVSVT-Clash-Config/blob/main/assets/icons/README.md)。
 
 ### 脚本与配置参考
 
