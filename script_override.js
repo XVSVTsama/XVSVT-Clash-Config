@@ -143,6 +143,7 @@ const SWITCHES = {
   '开启Sniffer': false,
   '禁用端口入站': false,
   '代理组interval改为5': false,
+  '国内DNS改用明文': false,
 };
 
 // 关闭这些业务组时删除指向它们的路由规则，而不是把规则改写到全局兜底。
@@ -4215,6 +4216,62 @@ function removeUnusedRuleProviders(result) {
 // 入口函数：支持 JS 覆写的客户端会调用 main(config) 并使用其返回值
 // ============================================================================
 
+// ---- 国内 DNS 改用明文：默认关闭；开启后把国内公共加密 DNS 逐条换成对应的明文 IP ----
+const CN_PLAINTEXT_DNS = {
+  'tls://223.5.5.5': '223.5.5.5',
+  'https://dns.alidns.com/dns-query': '223.5.5.5',
+  'https://doh.pub/dns-query': '119.29.29.29',
+  'https://doh.360.cn/dns-query': '101.226.4.6',
+  'https://1.12.12.12/dns-query': '1.12.12.12',
+};
+
+// 拆分 tcp:// 前缀与 #后缀 / ?proxy= 尾部：只在地址部分匹配。
+function splitDnsEntry(entry) {
+  let rest = entry;
+  let prefix = '';
+  if (/^tcp:\/\//i.test(rest)) {
+    prefix = 'tcp://';
+    rest = rest.slice(prefix.length);
+  }
+  const cut = rest.search(/[#?]/);
+  return {
+    prefix: prefix,
+    address: cut === -1 ? rest : rest.slice(0, cut),
+    tail: cut === -1 ? '' : rest.slice(cut),
+  };
+}
+
+function rewriteCnEncryptedDns(servers) {
+  if (!Array.isArray(servers)) return servers;
+  const mapped = servers.map((server) => {
+    if (typeof server !== 'string') return server;
+    const { address, tail } = splitDnsEntry(server);
+    if (!Object.prototype.hasOwnProperty.call(CN_PLAINTEXT_DNS, address)) return server;
+    const plain = CN_PLAINTEXT_DNS[address];
+    if (!tail) return plain;
+    // meow 的加密条目用 ?proxy=组名，换成明文后要写成 #组名。
+    const group = tail.match(/^[?#](?:proxy=)?([^&]+)/);
+    return group ? plain + '#' + group[1] : plain;
+  });
+  // 映射后可能撞车（tls://223.5.5.5 与 alidns 同为 223.5.5.5），按出现顺序去重。
+  return mapped.filter((value, index) => mapped.indexOf(value) === index);
+}
+
+function applyDnsSwitch(result) {
+  if (SWITCHES['国内DNS改用明文'] !== true) return;
+  const dns = result && result.dns;
+  if (!dns || typeof dns !== 'object') return;
+  ['default-nameserver', 'direct-nameserver', 'proxy-server-nameserver'].forEach((key) => {
+    if (Array.isArray(dns[key])) dns[key] = rewriteCnEncryptedDns(dns[key]);
+  });
+  const policy = dns['nameserver-policy'];
+  if (policy && typeof policy === 'object') {
+    Object.keys(policy).forEach((key) => {
+      policy[key] = rewriteCnEncryptedDns(policy[key]);
+    });
+  }
+}
+
 function main(config, profileName) {
   config = config || {};
 
@@ -4483,6 +4540,9 @@ function main(config, profileName) {
       }
     }
   }
+
+  // ---- 12. 国内 DNS 改用明文：默认关闭，开启后逐条替换国内公共加密 DNS ----
+  applyDnsSwitch(result);
 
   return result;
 }
