@@ -220,7 +220,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 
 [<kbd>在线查看：hosts / DNS 三种处理流程</kbd>](https://XVSVTsama.github.io/XVSVT-Clash-Config/hosts-dns-processing-flow.html)
 
-### 🗂 代理组与 Bettbox 开关（脚本合并后）
+### 🗂 代理组与图形化开关（脚本合并后）
 
 脚本开头的 `Compatible_With_Bettbox` 声明用 `policyGroupOptions` 划定了"策略组开关"分类：只列进去的组出现在该分类下，没列进去的组不受它控制，改由脚本的 `ruleOptionsEnable` 决定存在形态（两者都在脚本顶部可查）。
 
@@ -228,7 +228,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 
 <table width="100%">
 <thead>
-<tr><th width="42%">策略组名称</th><th width="43%">Bettbox 开关</th><th width="15%">默认</th></tr>
+<tr><th width="42%">策略组名称</th><th width="43%">图形化开关</th><th width="15%">默认</th></tr>
 </thead>
 <tbody>
 <tr><td><strong>👉 手动选择</strong></td><td><code>👉 手动选择</code></td><td>开启</td></tr>
