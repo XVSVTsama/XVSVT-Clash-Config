@@ -155,7 +155,6 @@ const TEMPLATE = {
     "127.0.0.1/8",
     "::1/128"
   ],
-  "etag-support": true,
   "ipv6": true,
   "log-level": "info",
   // 安全警告：管理 API 绑定所有网络接口，且 CORS 允许任意来源；请仅在可信网络使用，并通过防火墙限制访问。
@@ -185,7 +184,8 @@ const TEMPLATE = {
       "type": "tproxy",
       "port": 9898,
       "listen": "0.0.0.0",
-      "udp": true
+      "udp": true,
+      "firewall": false
     }
   ],
   "tun": {
@@ -199,7 +199,6 @@ const TEMPLATE = {
   },
   "dns": {
     "enable": true,
-    "cache-algorithm": "arc",
     "ipv6": true,
     "listen": "0.0.0.0:1053",
     "use-hosts": true,
@@ -219,9 +218,9 @@ const TEMPLATE = {
     ],
     "direct-nameserver-follow-policy": true,
     "nameserver": [
-      "https://cloudflare-dns.com/dns-query#🌍 PROXY",
-      "https://dns.google/dns-query#🌍 PROXY",
-      "https://unfiltered.adguard-dns.com/dns-query#🌍 PROXY"
+      "https://1.1.1.1/dns-query?proxy=🌍 PROXY#cloudflare-dns.com",
+      "https://8.8.8.8/dns-query?proxy=🌍 PROXY#dns.google",
+      "https://unfiltered.adguard-dns.com/dns-query?proxy=🌍 PROXY&h3=false"
     ],
     "nameserver-policy": {
 
@@ -239,86 +238,85 @@ const TEMPLATE = {
         "https://doh.360.cn/dns-query"
       ],
 
-      "rule-set:microsoft": ["https://cloudflare-dns.com/dns-query#💠 海外微软", "https://dns.google/dns-query#💠 海外微软", "https://unfiltered.adguard-dns.com/dns-query#💠 海外微软"],
-      "rule-set:apple": ["https://cloudflare-dns.com/dns-query#🍎 海外苹果", "https://dns.google/dns-query#🍎 海外苹果", "https://unfiltered.adguard-dns.com/dns-query#🍎 海外苹果"],
+      "rule-set:microsoft": ["https://1.1.1.1/dns-query?proxy=💠 海外微软#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=💠 海外微软#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=💠 海外微软&h3=false"],
+      "rule-set:apple": ["https://1.1.1.1/dns-query?proxy=🍎 海外苹果#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🍎 海外苹果#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🍎 海外苹果&h3=false"],
       "rule-set:proxy@direct": [
         "https://dns.alidns.com/dns-query",
         "https://doh.pub/dns-query",
         "https://doh.360.cn/dns-query"
       ],
-      "rule-set:telegram_domain": ["https://cloudflare-dns.com/dns-query#📲 Telegram", "https://dns.google/dns-query#📲 Telegram", "https://unfiltered.adguard-dns.com/dns-query#📲 Telegram"],
-      "rule-set:google": ["https://cloudflare-dns.com/dns-query#🔎 Google", "https://dns.google/dns-query#🔎 Google", "https://unfiltered.adguard-dns.com/dns-query#🔎 Google"],
-      "rule-set:google-cn": ["https://cloudflare-dns.com/dns-query#🔎 Google", "https://dns.google/dns-query#🔎 Google", "https://unfiltered.adguard-dns.com/dns-query#🔎 Google"],
-      "rule-set:Gemini_Domain": ["https://cloudflare-dns.com/dns-query#🔎 Google", "https://dns.google/dns-query#🔎 Google", "https://unfiltered.adguard-dns.com/dns-query#🔎 Google"],
-      "rule-set:meta": ["https://cloudflare-dns.com/dns-query#♾️ Meta", "https://dns.google/dns-query#♾️ Meta", "https://unfiltered.adguard-dns.com/dns-query#♾️ Meta"],
-      "+.muse.ai": ["https://cloudflare-dns.com/dns-query#♾️ Meta", "https://dns.google/dns-query#♾️ Meta", "https://unfiltered.adguard-dns.com/dns-query#♾️ Meta"],
-      "hatch-api.meta.ai": ["https://cloudflare-dns.com/dns-query#♾️ Meta", "https://dns.google/dns-query#♾️ Meta", "https://unfiltered.adguard-dns.com/dns-query#♾️ Meta"],
-      "api.meta.ai": ["https://cloudflare-dns.com/dns-query#♾️ Meta", "https://dns.google/dns-query#♾️ Meta", "https://unfiltered.adguard-dns.com/dns-query#♾️ Meta"],
-      "agent.meta.ai": ["https://cloudflare-dns.com/dns-query#♾️ Meta", "https://dns.google/dns-query#♾️ Meta", "https://unfiltered.adguard-dns.com/dns-query#♾️ Meta"],
-      "+.metaaivm.com": ["https://cloudflare-dns.com/dns-query#♾️ Meta", "https://dns.google/dns-query#♾️ Meta", "https://unfiltered.adguard-dns.com/dns-query#♾️ Meta"],
-      "auth.meta.com": ["https://cloudflare-dns.com/dns-query#♾️ Meta", "https://dns.google/dns-query#♾️ Meta", "https://unfiltered.adguard-dns.com/dns-query#♾️ Meta"],
-      "meta.graph.meta.com": ["https://cloudflare-dns.com/dns-query#♾️ Meta", "https://dns.google/dns-query#♾️ Meta", "https://unfiltered.adguard-dns.com/dns-query#♾️ Meta"],
-      "edge-metaclaw-http.c10r.facebook.com": ["https://cloudflare-dns.com/dns-query#♾️ Meta", "https://dns.google/dns-query#♾️ Meta", "https://unfiltered.adguard-dns.com/dns-query#♾️ Meta"],
-      "shortwave.facebook.com": ["https://cloudflare-dns.com/dns-query#♾️ Meta", "https://dns.google/dns-query#♾️ Meta", "https://unfiltered.adguard-dns.com/dns-query#♾️ Meta"],
-      "node.hatch.one": ["https://cloudflare-dns.com/dns-query#♾️ Meta", "https://dns.google/dns-query#♾️ Meta", "https://unfiltered.adguard-dns.com/dns-query#♾️ Meta"],
-      "+.hark.com": ["https://cloudflare-dns.com/dns-query#🤖 AI大模型", "https://dns.google/dns-query#🤖 AI大模型", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI大模型"],
-      "+.wabi.ai": ["https://cloudflare-dns.com/dns-query#🤖 AI大模型", "https://dns.google/dns-query#🤖 AI大模型", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI大模型"],
-      "+.tabbyml.com": ["https://cloudflare-dns.com/dns-query#🤖 AI大模型", "https://dns.google/dns-query#🤖 AI大模型", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI大模型"],
-      "+.pickle.com": ["https://cloudflare-dns.com/dns-query#🤖 AI大模型", "https://dns.google/dns-query#🤖 AI大模型", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI大模型"],
-      "api.anthropic.com": ["https://cloudflare-dns.com/dns-query#🤖 AI大模型", "https://dns.google/dns-query#🤖 AI大模型", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI大模型"],
-      "console.anthropic.com": ["https://cloudflare-dns.com/dns-query#🤖 AI大模型", "https://dns.google/dns-query#🤖 AI大模型", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI大模型"],
-      "statsig.anthropic.com": ["https://cloudflare-dns.com/dns-query#🤖 AI大模型", "https://dns.google/dns-query#🤖 AI大模型", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI大模型"],
-      "status.anthropic.com": ["https://cloudflare-dns.com/dns-query#🤖 AI大模型", "https://dns.google/dns-query#🤖 AI大模型", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI大模型"],
-      "sentry.anthropic.com": ["https://cloudflare-dns.com/dns-query#🤖 AI大模型", "https://dns.google/dns-query#🤖 AI大模型", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI大模型"],
-      "support.anthropic.com": ["https://cloudflare-dns.com/dns-query#🤖 AI大模型", "https://dns.google/dns-query#🤖 AI大模型", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI大模型"],
-      "mcp-proxy.anthropic.com": ["https://cloudflare-dns.com/dns-query#🤖 AI大模型", "https://dns.google/dns-query#🤖 AI大模型", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI大模型"],
-      "platform.claude.com": ["https://cloudflare-dns.com/dns-query#🤖 AI大模型", "https://dns.google/dns-query#🤖 AI大模型", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI大模型"],
-      "code.claude.com": ["https://cloudflare-dns.com/dns-query#🤖 AI大模型", "https://dns.google/dns-query#🤖 AI大模型", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI大模型"],
-      "downloads.claude.ai": ["https://cloudflare-dns.com/dns-query#🤖 AI大模型", "https://dns.google/dns-query#🤖 AI大模型", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI大模型"],
-      "bridge.claudeusercontent.com": ["https://cloudflare-dns.com/dns-query#🤖 AI大模型", "https://dns.google/dns-query#🤖 AI大模型", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI大模型"],
-      "cdn.growthbook.io": ["https://cloudflare-dns.com/dns-query#🤖 AI大模型", "https://dns.google/dns-query#🤖 AI大模型", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI大模型"],
-      "cdn.usefathom.com": ["https://cloudflare-dns.com/dns-query#🤖 AI大模型", "https://dns.google/dns-query#🤖 AI大模型", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI大模型"],
-      "registry.npmjs.org": ["https://cloudflare-dns.com/dns-query#🤖 AI大模型", "https://dns.google/dns-query#🤖 AI大模型", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI大模型"],
-      "storage.googleapis.com": ["https://cloudflare-dns.com/dns-query#🤖 AI大模型", "https://dns.google/dns-query#🤖 AI大模型", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI大模型"],
-      "formulae.brew.sh": ["https://cloudflare-dns.com/dns-query#🤖 AI大模型", "https://dns.google/dns-query#🤖 AI大模型", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI大模型"],
-      "http-intake.logs.us5.datadoghq.com": ["https://cloudflare-dns.com/dns-query#🤖 AI大模型", "https://dns.google/dns-query#🤖 AI大模型", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI大模型"],
-      "browser-intake-us5-datadoghq.com": ["https://cloudflare-dns.com/dns-query#🤖 AI大模型", "https://dns.google/dns-query#🤖 AI大模型", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI大模型"],
-      "servd-anthropic-website.b-cdn.net": ["https://cloudflare-dns.com/dns-query#🤖 AI大模型", "https://dns.google/dns-query#🤖 AI大模型", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI大模型"],
-      "claudemcpclient.com": ["https://cloudflare-dns.com/dns-query#🤖 AI大模型", "https://dns.google/dns-query#🤖 AI大模型", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI大模型"],
-      "claudemcpcontent.com": ["https://cloudflare-dns.com/dns-query#🤖 AI大模型", "https://dns.google/dns-query#🤖 AI大模型", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI大模型"],
-      "+.anthropic.com": ["https://cloudflare-dns.com/dns-query#🤖 AI大模型", "https://dns.google/dns-query#🤖 AI大模型", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI大模型"],
-      "+.claude.ai": ["https://cloudflare-dns.com/dns-query#🤖 AI大模型", "https://dns.google/dns-query#🤖 AI大模型", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI大模型"],
-      "+.claude.com": ["https://cloudflare-dns.com/dns-query#🤖 AI大模型", "https://dns.google/dns-query#🤖 AI大模型", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI大模型"],
-      "+.claudeusercontent.com": ["https://cloudflare-dns.com/dns-query#🤖 AI大模型", "https://dns.google/dns-query#🤖 AI大模型", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI大模型"],
-      "+.clau.de": ["https://cloudflare-dns.com/dns-query#🤖 AI大模型", "https://dns.google/dns-query#🤖 AI大模型", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI大模型"],
-      "+.modelcontextprotocol.io": ["https://cloudflare-dns.com/dns-query#🤖 AI大模型", "https://dns.google/dns-query#🤖 AI大模型", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI大模型"],
-      "anthropic.com.cdn.cloudflare.net": ["https://cloudflare-dns.com/dns-query#🤖 AI大模型", "https://dns.google/dns-query#🤖 AI大模型", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI大模型"],
-      "anthropic-com.ghost.io": ["https://cloudflare-dns.com/dns-query#🤖 AI大模型", "https://dns.google/dns-query#🤖 AI大模型", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI大模型"],
-      "+.sentry.io": ["https://cloudflare-dns.com/dns-query#🤖 AI大模型", "https://dns.google/dns-query#🤖 AI大模型", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI大模型"],
-      "+.statsigapi.net": ["https://cloudflare-dns.com/dns-query#🤖 AI大模型", "https://dns.google/dns-query#🤖 AI大模型", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI大模型"],
-      "rule-set:ai": ["https://cloudflare-dns.com/dns-query#🤖 AI大模型", "https://dns.google/dns-query#🤖 AI大模型", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI大模型"],
-      "rule-set:spotify": ["https://cloudflare-dns.com/dns-query#🎧 Spotify", "https://dns.google/dns-query#🎧 Spotify", "https://unfiltered.adguard-dns.com/dns-query#🎧 Spotify"],
-      "rule-set:discord": ["https://cloudflare-dns.com/dns-query#💬 Discord", "https://dns.google/dns-query#💬 Discord", "https://unfiltered.adguard-dns.com/dns-query#💬 Discord"],
-      "rule-set:reddit": ["https://cloudflare-dns.com/dns-query#👽 Reddit", "https://dns.google/dns-query#👽 Reddit", "https://unfiltered.adguard-dns.com/dns-query#👽 Reddit"],
-      "rule-set:netflix": ["https://cloudflare-dns.com/dns-query#🎥 Netflix", "https://dns.google/dns-query#🎥 Netflix", "https://unfiltered.adguard-dns.com/dns-query#🎥 Netflix"],
-      "rule-set:patreon": ["https://cloudflare-dns.com/dns-query#💝 Patreon", "https://dns.google/dns-query#💝 Patreon", "https://unfiltered.adguard-dns.com/dns-query#💝 Patreon"],
-      "rule-set:ehentai": ["https://cloudflare-dns.com/dns-query#📚 EHentai", "https://dns.google/dns-query#📚 EHentai", "https://unfiltered.adguard-dns.com/dns-query#📚 EHentai"],
-      "rule-set:pikpak": ["https://cloudflare-dns.com/dns-query#☁️ PikPak", "https://dns.google/dns-query#☁️ PikPak", "https://unfiltered.adguard-dns.com/dns-query#☁️ PikPak"],
-      "rule-set:line": ["https://cloudflare-dns.com/dns-query#💬 LINE", "https://dns.google/dns-query#💬 LINE", "https://unfiltered.adguard-dns.com/dns-query#💬 LINE"],
-      "d3r7nsslvs6aaf.cloudfront.net": ["https://cloudflare-dns.com/dns-query#💳 金融支付", "https://dns.google/dns-query#💳 金融支付", "https://unfiltered.adguard-dns.com/dns-query#💳 金融支付"],
-      "rule-set:category-cryptocurrency": ["https://cloudflare-dns.com/dns-query#💳 金融支付", "https://dns.google/dns-query#💳 金融支付", "https://unfiltered.adguard-dns.com/dns-query#💳 金融支付"],
-      "rule-set:paypal": ["https://cloudflare-dns.com/dns-query#💳 金融支付", "https://dns.google/dns-query#💳 金融支付", "https://unfiltered.adguard-dns.com/dns-query#💳 金融支付"],
-      "rule-set:stripe": ["https://cloudflare-dns.com/dns-query#💳 金融支付", "https://dns.google/dns-query#💳 金融支付", "https://unfiltered.adguard-dns.com/dns-query#💳 金融支付"],
-      "rule-set:visa": ["https://cloudflare-dns.com/dns-query#💳 金融支付", "https://dns.google/dns-query#💳 金融支付", "https://unfiltered.adguard-dns.com/dns-query#💳 金融支付"],
-      "rule-set:mastercard": ["https://cloudflare-dns.com/dns-query#💳 金融支付", "https://dns.google/dns-query#💳 金融支付", "https://unfiltered.adguard-dns.com/dns-query#💳 金融支付"],
-      "rule-set:wise": ["https://cloudflare-dns.com/dns-query#💳 金融支付", "https://dns.google/dns-query#💳 金融支付", "https://unfiltered.adguard-dns.com/dns-query#💳 金融支付"],
-      "rule-set:twitter-x-domain": ["https://cloudflare-dns.com/dns-query#✖️ Twitter", "https://dns.google/dns-query#✖️ Twitter", "https://unfiltered.adguard-dns.com/dns-query#✖️ Twitter"],
-      "rule-set:steam": ["https://cloudflare-dns.com/dns-query#🎮 Steam平台（非下载/CDN）", "https://dns.google/dns-query#🎮 Steam平台（非下载/CDN）", "https://unfiltered.adguard-dns.com/dns-query#🎮 Steam平台（非下载/CDN）"],
-      "rule-set:games": ["https://cloudflare-dns.com/dns-query#🎮 Games-Global", "https://dns.google/dns-query#🎮 Games-Global", "https://unfiltered.adguard-dns.com/dns-query#🎮 Games-Global"],
-      "rule-set:TikTok": ["https://cloudflare-dns.com/dns-query#🎵 TikTok", "https://dns.google/dns-query#🎵 TikTok", "https://unfiltered.adguard-dns.com/dns-query#🎵 TikTok"],
+      "rule-set:telegram_domain": ["https://1.1.1.1/dns-query?proxy=📲 Telegram#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=📲 Telegram#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=📲 Telegram&h3=false"],
+      "rule-set:google": ["https://1.1.1.1/dns-query?proxy=🔎 Google#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🔎 Google#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🔎 Google&h3=false"],
+      "rule-set:google-cn": ["https://1.1.1.1/dns-query?proxy=🔎 Google#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🔎 Google#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🔎 Google&h3=false"],
+      "rule-set:Gemini_Domain": ["https://1.1.1.1/dns-query?proxy=🔎 Google#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🔎 Google#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🔎 Google&h3=false"],
+      "rule-set:meta": ["https://1.1.1.1/dns-query?proxy=♾️ Meta#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=♾️ Meta#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=♾️ Meta&h3=false"],
+      "+.muse.ai": ["https://1.1.1.1/dns-query?proxy=♾️ Meta#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=♾️ Meta#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=♾️ Meta&h3=false"],
+      "hatch-api.meta.ai": ["https://1.1.1.1/dns-query?proxy=♾️ Meta#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=♾️ Meta#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=♾️ Meta&h3=false"],
+      "api.meta.ai": ["https://1.1.1.1/dns-query?proxy=♾️ Meta#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=♾️ Meta#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=♾️ Meta&h3=false"],
+      "agent.meta.ai": ["https://1.1.1.1/dns-query?proxy=♾️ Meta#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=♾️ Meta#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=♾️ Meta&h3=false"],
+      "+.metaaivm.com": ["https://1.1.1.1/dns-query?proxy=♾️ Meta#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=♾️ Meta#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=♾️ Meta&h3=false"],
+      "auth.meta.com": ["https://1.1.1.1/dns-query?proxy=♾️ Meta#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=♾️ Meta#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=♾️ Meta&h3=false"],
+      "meta.graph.meta.com": ["https://1.1.1.1/dns-query?proxy=♾️ Meta#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=♾️ Meta#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=♾️ Meta&h3=false"],
+      "edge-metaclaw-http.c10r.facebook.com": ["https://1.1.1.1/dns-query?proxy=♾️ Meta#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=♾️ Meta#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=♾️ Meta&h3=false"],
+      "shortwave.facebook.com": ["https://1.1.1.1/dns-query?proxy=♾️ Meta#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=♾️ Meta#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=♾️ Meta&h3=false"],
+      "node.hatch.one": ["https://1.1.1.1/dns-query?proxy=♾️ Meta#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=♾️ Meta#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=♾️ Meta&h3=false"],
+      "+.hark.com": ["https://1.1.1.1/dns-query?proxy=🤖 AI大模型#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🤖 AI大模型#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🤖 AI大模型&h3=false"],
+      "+.wabi.ai": ["https://1.1.1.1/dns-query?proxy=🤖 AI大模型#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🤖 AI大模型#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🤖 AI大模型&h3=false"],
+      "+.tabbyml.com": ["https://1.1.1.1/dns-query?proxy=🤖 AI大模型#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🤖 AI大模型#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🤖 AI大模型&h3=false"],
+      "+.pickle.com": ["https://1.1.1.1/dns-query?proxy=🤖 AI大模型#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🤖 AI大模型#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🤖 AI大模型&h3=false"],
+      "api.anthropic.com": ["https://1.1.1.1/dns-query?proxy=🤖 AI大模型#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🤖 AI大模型#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🤖 AI大模型&h3=false"],
+      "console.anthropic.com": ["https://1.1.1.1/dns-query?proxy=🤖 AI大模型#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🤖 AI大模型#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🤖 AI大模型&h3=false"],
+      "statsig.anthropic.com": ["https://1.1.1.1/dns-query?proxy=🤖 AI大模型#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🤖 AI大模型#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🤖 AI大模型&h3=false"],
+      "status.anthropic.com": ["https://1.1.1.1/dns-query?proxy=🤖 AI大模型#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🤖 AI大模型#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🤖 AI大模型&h3=false"],
+      "sentry.anthropic.com": ["https://1.1.1.1/dns-query?proxy=🤖 AI大模型#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🤖 AI大模型#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🤖 AI大模型&h3=false"],
+      "support.anthropic.com": ["https://1.1.1.1/dns-query?proxy=🤖 AI大模型#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🤖 AI大模型#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🤖 AI大模型&h3=false"],
+      "mcp-proxy.anthropic.com": ["https://1.1.1.1/dns-query?proxy=🤖 AI大模型#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🤖 AI大模型#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🤖 AI大模型&h3=false"],
+      "platform.claude.com": ["https://1.1.1.1/dns-query?proxy=🤖 AI大模型#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🤖 AI大模型#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🤖 AI大模型&h3=false"],
+      "code.claude.com": ["https://1.1.1.1/dns-query?proxy=🤖 AI大模型#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🤖 AI大模型#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🤖 AI大模型&h3=false"],
+      "downloads.claude.ai": ["https://1.1.1.1/dns-query?proxy=🤖 AI大模型#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🤖 AI大模型#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🤖 AI大模型&h3=false"],
+      "bridge.claudeusercontent.com": ["https://1.1.1.1/dns-query?proxy=🤖 AI大模型#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🤖 AI大模型#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🤖 AI大模型&h3=false"],
+      "cdn.growthbook.io": ["https://1.1.1.1/dns-query?proxy=🤖 AI大模型#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🤖 AI大模型#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🤖 AI大模型&h3=false"],
+      "cdn.usefathom.com": ["https://1.1.1.1/dns-query?proxy=🤖 AI大模型#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🤖 AI大模型#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🤖 AI大模型&h3=false"],
+      "registry.npmjs.org": ["https://1.1.1.1/dns-query?proxy=🤖 AI大模型#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🤖 AI大模型#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🤖 AI大模型&h3=false"],
+      "storage.googleapis.com": ["https://1.1.1.1/dns-query?proxy=🤖 AI大模型#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🤖 AI大模型#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🤖 AI大模型&h3=false"],
+      "formulae.brew.sh": ["https://1.1.1.1/dns-query?proxy=🤖 AI大模型#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🤖 AI大模型#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🤖 AI大模型&h3=false"],
+      "http-intake.logs.us5.datadoghq.com": ["https://1.1.1.1/dns-query?proxy=🤖 AI大模型#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🤖 AI大模型#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🤖 AI大模型&h3=false"],
+      "browser-intake-us5-datadoghq.com": ["https://1.1.1.1/dns-query?proxy=🤖 AI大模型#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🤖 AI大模型#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🤖 AI大模型&h3=false"],
+      "servd-anthropic-website.b-cdn.net": ["https://1.1.1.1/dns-query?proxy=🤖 AI大模型#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🤖 AI大模型#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🤖 AI大模型&h3=false"],
+      "claudemcpclient.com": ["https://1.1.1.1/dns-query?proxy=🤖 AI大模型#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🤖 AI大模型#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🤖 AI大模型&h3=false"],
+      "claudemcpcontent.com": ["https://1.1.1.1/dns-query?proxy=🤖 AI大模型#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🤖 AI大模型#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🤖 AI大模型&h3=false"],
+      "+.anthropic.com": ["https://1.1.1.1/dns-query?proxy=🤖 AI大模型#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🤖 AI大模型#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🤖 AI大模型&h3=false"],
+      "+.claude.ai": ["https://1.1.1.1/dns-query?proxy=🤖 AI大模型#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🤖 AI大模型#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🤖 AI大模型&h3=false"],
+      "+.claude.com": ["https://1.1.1.1/dns-query?proxy=🤖 AI大模型#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🤖 AI大模型#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🤖 AI大模型&h3=false"],
+      "+.claudeusercontent.com": ["https://1.1.1.1/dns-query?proxy=🤖 AI大模型#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🤖 AI大模型#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🤖 AI大模型&h3=false"],
+      "+.clau.de": ["https://1.1.1.1/dns-query?proxy=🤖 AI大模型#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🤖 AI大模型#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🤖 AI大模型&h3=false"],
+      "+.modelcontextprotocol.io": ["https://1.1.1.1/dns-query?proxy=🤖 AI大模型#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🤖 AI大模型#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🤖 AI大模型&h3=false"],
+      "anthropic.com.cdn.cloudflare.net": ["https://1.1.1.1/dns-query?proxy=🤖 AI大模型#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🤖 AI大模型#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🤖 AI大模型&h3=false"],
+      "anthropic-com.ghost.io": ["https://1.1.1.1/dns-query?proxy=🤖 AI大模型#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🤖 AI大模型#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🤖 AI大模型&h3=false"],
+      "+.sentry.io": ["https://1.1.1.1/dns-query?proxy=🤖 AI大模型#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🤖 AI大模型#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🤖 AI大模型&h3=false"],
+      "+.statsigapi.net": ["https://1.1.1.1/dns-query?proxy=🤖 AI大模型#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🤖 AI大模型#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🤖 AI大模型&h3=false"],
+      "rule-set:ai": ["https://1.1.1.1/dns-query?proxy=🤖 AI大模型#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🤖 AI大模型#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🤖 AI大模型&h3=false"],
+      "rule-set:spotify": ["https://1.1.1.1/dns-query?proxy=🎧 Spotify#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🎧 Spotify#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🎧 Spotify&h3=false"],
+      "rule-set:discord": ["https://1.1.1.1/dns-query?proxy=💬 Discord#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=💬 Discord#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=💬 Discord&h3=false"],
+      "rule-set:reddit": ["https://1.1.1.1/dns-query?proxy=👽 Reddit#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=👽 Reddit#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=👽 Reddit&h3=false"],
+      "rule-set:netflix": ["https://1.1.1.1/dns-query?proxy=🎥 Netflix#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🎥 Netflix#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🎥 Netflix&h3=false"],
+      "rule-set:patreon": ["https://1.1.1.1/dns-query?proxy=💝 Patreon#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=💝 Patreon#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=💝 Patreon&h3=false"],
+      "rule-set:ehentai": ["https://1.1.1.1/dns-query?proxy=📚 EHentai#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=📚 EHentai#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=📚 EHentai&h3=false"],
+      "rule-set:pikpak": ["https://1.1.1.1/dns-query?proxy=☁️ PikPak#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=☁️ PikPak#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=☁️ PikPak&h3=false"],
+      "rule-set:line": ["https://1.1.1.1/dns-query?proxy=💬 LINE#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=💬 LINE#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=💬 LINE&h3=false"],
+      "d3r7nsslvs6aaf.cloudfront.net": ["https://1.1.1.1/dns-query?proxy=💳 金融支付#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=💳 金融支付#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=💳 金融支付&h3=false"],
+      "rule-set:category-cryptocurrency": ["https://1.1.1.1/dns-query?proxy=💳 金融支付#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=💳 金融支付#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=💳 金融支付&h3=false"],
+      "rule-set:paypal": ["https://1.1.1.1/dns-query?proxy=💳 金融支付#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=💳 金融支付#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=💳 金融支付&h3=false"],
+      "rule-set:stripe": ["https://1.1.1.1/dns-query?proxy=💳 金融支付#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=💳 金融支付#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=💳 金融支付&h3=false"],
+      "rule-set:visa": ["https://1.1.1.1/dns-query?proxy=💳 金融支付#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=💳 金融支付#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=💳 金融支付&h3=false"],
+      "rule-set:mastercard": ["https://1.1.1.1/dns-query?proxy=💳 金融支付#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=💳 金融支付#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=💳 金融支付&h3=false"],
+      "rule-set:wise": ["https://1.1.1.1/dns-query?proxy=💳 金融支付#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=💳 金融支付#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=💳 金融支付&h3=false"],
+      "rule-set:twitter-x-domain": ["https://1.1.1.1/dns-query?proxy=✖️ Twitter#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=✖️ Twitter#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=✖️ Twitter&h3=false"],
+      "rule-set:steam": ["https://1.1.1.1/dns-query?proxy=🎮 Steam平台（非下载/CDN）#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🎮 Steam平台（非下载/CDN）#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🎮 Steam平台（非下载/CDN）&h3=false"],
+      "rule-set:games": ["https://1.1.1.1/dns-query?proxy=🎮 Games-Global#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🎮 Games-Global#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🎮 Games-Global&h3=false"],
+      "rule-set:TikTok": ["https://1.1.1.1/dns-query?proxy=🎵 TikTok#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🎵 TikTok#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🎵 TikTok&h3=false"],
     },
       "prefer-h3": true,
-    "respect-rules": false,
     "enhanced-mode": "fake-ip",
     "fake-ip-range": "198.18.0.1/16",
     "fake-ip-range6": "fdfe:dcba:9876::1/64",
@@ -400,7 +398,6 @@ const TEMPLATE = {
       "interval": 300,
       "tolerance": 10,
       "lazy": true,
-      "max-failed-times": 1,
       "include-all": true
     },
     {
@@ -561,7 +558,6 @@ const TEMPLATE = {
       "name": "🎮 Steam平台（非下载/CDN）",
       "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-AIsouler-MyClash-Steam.svg",
       "type": "select",
-      "default-selected": "DIRECT",
       "proxies": [
         "👉 手动选择",
         "♻️ 自动选择",
@@ -573,7 +569,6 @@ const TEMPLATE = {
       "name": "🎮 Games-Global",
       "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-DustinWin-ruleset_geodata-games-cn.png",
       "type": "select",
-      "default-selected": "🎮 Steam平台（非下载/CDN）",
       "proxies": [
         "🎮 Steam平台（非下载/CDN）"
       ],
@@ -656,7 +651,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/tiktok.mrs",
       "path": "./ruleset/tiktok.mrs",
-      "path-in-bundle": "geo/geosite/tiktok.mrs"
     },
     "ai": {
       "type": "http",
@@ -665,7 +659,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/category-ai-!cn.mrs",
       "path": "./ruleset/ai.mrs",
-      "path-in-bundle": "geo/geosite/category-ai-!cn.mrs"
     },
     "apple": {
       "type": "http",
@@ -674,7 +667,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/apple.mrs",
       "path": "./ruleset/apple.mrs",
-      "path-in-bundle": "geo/geosite/apple.mrs"
     },
     "apple_ip": {
       "type": "http",
@@ -683,7 +675,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geoip/apple.mrs",
       "path": "./ruleset/apple_ip.mrs",
-      "path-in-bundle": "geo/geoip/apple.mrs"
     },
     "category-cryptocurrency": {
       "type": "http",
@@ -692,7 +683,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/category-cryptocurrency.mrs",
       "path": "./ruleset/category-cryptocurrency.mrs",
-      "path-in-bundle": "geo/geosite/category-cryptocurrency.mrs"
     },
     "discord": {
       "type": "http",
@@ -701,7 +691,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/discord.mrs",
       "path": "./ruleset/discord.mrs",
-      "path-in-bundle": "geo/geosite/discord.mrs"
     },
     "douyin": {
       "type": "http",
@@ -710,7 +699,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/douyin.mrs",
       "path": "./ruleset/douyin.mrs",
-      "path-in-bundle": "geo/geosite/douyin.mrs"
     },
     "geolocation-cn": {
       "type": "http",
@@ -719,7 +707,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/geolocation-cn.mrs",
       "path": "./ruleset/geolocation-cn.mrs",
-      "path-in-bundle": "geo/geosite/geolocation-cn.mrs"
     },
     "cn-additional": {
       "type": "http",
@@ -728,7 +715,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://static-file-global.353355.xyz/rules/cn-additional-list.mrs",
       "path": "./ruleset/cn-additional.mrs",
-      "path-in-bundle": "geo/geosite/cn.mrs"
     },
     "apple-cn": {
       "type": "http",
@@ -737,7 +723,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/apple-cn.mrs",
       "path": "./ruleset/apple-cn.mrs",
-      "path-in-bundle": "geo/geosite/apple@cn.mrs"
     },
     "microsoft-cn": {
       "type": "http",
@@ -746,7 +731,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/microsoft-cn.mrs",
       "path": "./ruleset/microsoft-cn.mrs",
-      "path-in-bundle": "geo/geosite/microsoft@cn.mrs"
     },
     "games-cn": {
       "type": "http",
@@ -755,7 +739,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/games-cn.mrs",
       "path": "./ruleset/games-cn.mrs",
-      "path-in-bundle": "geo/geosite/category-games-cn.mrs"
     },
     "echs_direct_ip": {
       "type": "http",
@@ -764,7 +747,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/echs-top/proxy/main/mrs/ip/direct.mrs",
       "path": "./ruleset/echs_direct_ip.mrs",
-      "path-in-bundle": "geo/geoip/cn.mrs"
     },
     "ehentai": {
       "type": "http",
@@ -773,7 +755,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/ehentai.mrs",
       "path": "./ruleset/ehentai.mrs",
-      "path-in-bundle": "geo/geosite/ehentai.mrs"
     },
     "fakeip-filter_domain": {
       "type": "http",
@@ -782,7 +763,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/fakeip-filter.mrs",
       "path": "./ruleset/fakeip-filter_domain.mrs",
-      "path-in-bundle": "geo/geosite/fakeip-filter.mrs"
     },
     "connectcheck": {
       "type": "http",
@@ -791,7 +771,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://cdn.jsdmirror.com/gh/appshubcc/bett-rules@meta/geo/geosite/connectivity-check.mrs",
       "path": "./ruleset/connectcheck.mrs",
-      "path-in-bundle": "geo/geosite/connectivity-check.mrs"
     },
     "games": {
       "type": "http",
@@ -800,7 +779,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/games.mrs",
       "path": "./ruleset/games.mrs",
-      "path-in-bundle": "geo/geosite/category-games-!cn.mrs"
     },
     "google": {
       "type": "http",
@@ -816,7 +794,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/google-cn.mrs",
       "path": "./ruleset/google-cn.mrs",
-      "path-in-bundle": "geo/geosite/google@cn.mrs"
     },
     "googlefcm": {
       "type": "http",
@@ -825,7 +802,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/googlefcm.mrs",
       "path": "./ruleset/googlefcm.mrs",
-      "path-in-bundle": "geo/geosite/googlefcm.mrs"
     },
     "line": {
       "type": "http",
@@ -834,7 +810,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/line.mrs",
       "path": "./ruleset/line.mrs",
-      "path-in-bundle": "geo/geosite/line.mrs"
     },
     "mastercard": {
       "type": "http",
@@ -843,7 +818,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/mastercard.mrs",
       "path": "./ruleset/mastercard.mrs",
-      "path-in-bundle": "geo/geosite/mastercard.mrs"
     },
     "meta": {
       "type": "http",
@@ -852,7 +826,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/meta.mrs",
       "path": "./ruleset/meta.mrs",
-      "path-in-bundle": "geo/geosite/meta.mrs"
     },
     "netflix": {
       "type": "http",
@@ -869,7 +842,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geoip/microsoft.mrs",
       "path": "./ruleset/microsoft_ip.mrs",
-      "path-in-bundle": "geo/geoip/microsoft.mrs"
     },
     "microsoft": {
       "type": "http",
@@ -878,7 +850,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/microsoft.mrs",
       "path": "./ruleset/microsoft.mrs",
-      "path-in-bundle": "geo/geosite/microsoft.mrs"
     },
     "paypal": {
       "type": "http",
@@ -887,7 +858,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/paypal.mrs",
       "path": "./ruleset/paypal.mrs",
-      "path-in-bundle": "geo/geosite/paypal.mrs"
     },
     "patreon": {
       "type": "http",
@@ -896,7 +866,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/patreon.mrs",
       "path": "./ruleset/patreon.mrs",
-      "path-in-bundle": "geo/geosite/patreon.mrs"
     },
     "pikpak": {
       "type": "http",
@@ -905,7 +874,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/pikpak.mrs",
       "path": "./ruleset/pikpak.mrs",
-      "path-in-bundle": "geo/geosite/pikpak.mrs"
     },
     "pixiv": {
       "type": "http",
@@ -914,7 +882,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/pixiv.mrs",
       "path": "./ruleset/pixiv.mrs",
-      "path-in-bundle": "geo/geosite/pixiv.mrs"
     },
     "private": {
       "type": "http",
@@ -938,7 +905,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/reddit.mrs",
       "path": "./ruleset/reddit.mrs",
-      "path-in-bundle": "geo/geosite/reddit.mrs"
     },
     "spotify": {
       "type": "http",
@@ -947,7 +913,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/spotify.mrs",
       "path": "./ruleset/spotify.mrs",
-      "path-in-bundle": "geo/geosite/spotify.mrs"
     },
     "steam_ip": {
       "type": "http",
@@ -956,7 +921,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geoip/steam.mrs",
       "path": "./ruleset/steam_ip.mrs",
-      "path-in-bundle": "geo/geoip/steam.mrs"
     },
     "steam": {
       "type": "http",
@@ -965,7 +929,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/steam.mrs",
       "path": "./ruleset/steam.mrs",
-      "path-in-bundle": "geo/geosite/steam.mrs"
     },
     "stripe": {
       "type": "http",
@@ -974,7 +937,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/stripe.mrs",
       "path": "./ruleset/stripe.mrs",
-      "path-in-bundle": "geo/geosite/stripe.mrs"
     },
     "telegram_domain": {
       "type": "http",
@@ -983,7 +945,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/telegram.mrs",
       "path": "./rules/telegram_domain.mrs",
-      "path-in-bundle": "geo/geosite/telegram.mrs"
     },
     "telegramcidr": {
       "type": "http",
@@ -992,7 +953,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/reddishJade/private_proxy/main/Mihomo/Provider/telegram%40ip.mrs",
       "path": "./ruleset/telegramcidr.mrs",
-      "path-in-bundle": "geo/geoip/telegram.mrs"
     },
     "twitter-x-ipcidr": {
       "type": "http",
@@ -1009,7 +969,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/twitter.mrs",
       "path": "./ruleset/twitter/x-domain.mrs",
-      "path-in-bundle": "geo/geosite/twitter.mrs"
     },
     "twitter-x-ip": {
       "type": "http",
@@ -1018,7 +977,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geoip/twitter.mrs",
       "path": "./ruleset/twitter/x-ip.mrs",
-      "path-in-bundle": "geo/geoip/twitter.mrs"
     },
     "visa": {
       "type": "http",
@@ -1027,7 +985,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/visa.mrs",
       "path": "./ruleset/visa.mrs",
-      "path-in-bundle": "geo/geosite/visa.mrs"
     },
     "wise": {
       "type": "http",
@@ -1036,7 +993,6 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/wise.mrs",
       "path": "./ruleset/wise.mrs",
-      "path-in-bundle": "geo/geosite/wise.mrs"
     }
   },
   "sub-rules": {
@@ -3027,9 +2983,27 @@ function selectedEntryResolutionOptions() {
 }
 
 function withDnsPolicySuffix(value, suffix) {
-  const str = String(value);
+  const groupName = suffix.startsWith('#') ? suffix.slice(1) : suffix;
+  let str = String(value);
+  str = str.replace(/([?&])proxy=[^&#]*(&?)/, (match, p1, p2) => (p2 ? p1 : ''));
+  str = str.replace(/[?&]$/, '');
+  const isTlsLike = /^(?:https|tls):\/\//i.test(str);
   const hashIndex = str.indexOf('#');
-  return (hashIndex === -1 ? str : str.slice(0, hashIndex)) + suffix;
+  let fragment = '';
+  if (hashIndex !== -1) {
+    if (isTlsLike) fragment = str.slice(hashIndex);
+    str = str.slice(0, hashIndex);
+  }
+  if (isTlsLike) {
+    let result = str + (str.includes('?') ? '&' : '?') + 'proxy=' + groupName;
+    if (/^https:\/\//i.test(str)) {
+      const host = str.replace(/^https:\/\//i, '').split(/[:/?#]/, 1)[0];
+      const isIpLiteral = /^\d{1,3}(\.\d{1,3}){3}$/.test(host) || host.startsWith('[');
+      if (!isIpLiteral && !/[?&]h3=/.test(result)) result += '&h3=false';
+    }
+    return result + fragment;
+  }
+  return str + '#' + groupName;
 }
 
 function applyEntryResolution(result) {
@@ -3146,9 +3120,16 @@ function removeDisabledDnsNameserverPolicies(dns, disabledGroupNames) {
     const nameservers = Array.isArray(original) ? original : [original];
     const retained = nameservers.filter((nameserver) => {
       if (typeof nameserver !== 'string') return true;
-      const groupIndex = nameserver.lastIndexOf('#');
-      if (groupIndex < 0) return true;
-      return !managedDisabledGroups.has(nameserver.slice(groupIndex + 1).trim());
+      const proxyParam = nameserver.match(/[?&]proxy=([^&#]+)/);
+      let taggedGroup = null;
+      if (proxyParam) {
+        taggedGroup = proxyParam[1].trim();
+      } else if (!/^(?:https|tls):\/\//i.test(nameserver)) {
+        const groupIndex = nameserver.lastIndexOf('#');
+        if (groupIndex >= 0) taggedGroup = nameserver.slice(groupIndex + 1).trim();
+      }
+      if (taggedGroup === null) return true;
+      return !managedDisabledGroups.has(taggedGroup);
     });
     if (retained.length === 0) {
       delete policy[rule];
