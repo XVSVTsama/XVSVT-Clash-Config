@@ -2,7 +2,7 @@
   <img src="https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/avatar.png" alt="XVSVTsama" width="120" />
 </p>
 
-<h1 align="center">Vialibrex/concord/tun 覆写脚本</h1>
+<h1 align="center">concord-net/concord/tun 覆写脚本</h1>
 
 <p align="center">
   <strong>自用</strong> · 路由配置 · 远程覆写脚本
@@ -30,7 +30,7 @@
 
 ---
 
-本分支面向 [Concord](https://github.com/Vialibrex/concord) 内核（FlClash 自 v0.9.4-rs.1 起的 `-rs` 系列使用），沿用 `main` 的经典顶层 `tun` 形态。配置与脚本以 `main` 为底本，只删除 Concord 不支持的字段，其余内容与 `main` 一致；功能与开关说明见下文各节。
+本分支面向 [Concord](https://github.com/concord-net/concord) 内核（FlClash 自 v0.9.4-rs.1 起的 `-rs` 系列使用），沿用 `main` 的经典顶层 `tun` 形态。配置与脚本以 `main` 为底本，只删除 Concord 不支持的字段，其余内容与 `main` 一致；功能与开关说明见下文各节。
 
 <a id="usage"></a>
 
@@ -39,13 +39,13 @@
 `script_override.js`
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/Vialibrex%2Fconcord%2Ftun/script_override.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/concord-net%2Fconcord%2Ftun/script_override.js
 ```
 
 `script_override_lite.js`
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/Vialibrex%2Fconcord%2Ftun/script_override_lite.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/concord-net%2Fconcord%2Ftun/script_override_lite.js
 ```
 
 <a id="inbound"></a>
@@ -85,7 +85,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/Vialib
 
 ### Concord 与 mihomo 的已知差异
 
-以下取自 Concord 官方兼容性文档（[docs/compatibility.md](https://github.com/Vialibrex/concord/blob/main/docs/compatibility.md)）：
+以下取自 Concord 官方兼容性文档（[docs/compatibility.md](https://github.com/concord-net/concord/blob/main/docs/compatibility.md)）：
 
 | 项目 | 差异 |
 |---|---|
@@ -398,7 +398,7 @@ venn-beta
 - [ClashFest](https://github.com/Nemu-x/ClashFest)
 - [SlothClash](https://github.com/Nemu-x/SlothClash)
 - [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev)
-- [Concord](https://github.com/Vialibrex/concord)
+- [Concord](https://github.com/concord-net/concord)
 - [Stash](https://stash.ws)
 
 ### 安卓 root 模块
