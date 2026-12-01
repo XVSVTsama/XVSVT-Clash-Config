@@ -404,15 +404,6 @@ venn-beta
 
 
 
-### 图标作者与原项目
-
-- [Koolson/Qure](https://github.com/Koolson/Qure)
-- [aaANDkk/Qure_Style_SVG](https://github.com/aaANDkk/Qure_Style_SVG)
-- [DustinWin/ruleset_geodata](https://github.com/DustinWin/ruleset_geodata)
-- [AIsouler/MyClash](https://github.com/AIsouler/MyClash)
-- [Clash Verge](https://www.clashverge.dev/)
-- [Simple Icons](https://github.com/simple-icons/simple-icons)
-
 ### 脚本与配置参考
 
 - [AIsouler/MyClash](https://github.com/AIsouler/MyClash)
