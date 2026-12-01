@@ -196,7 +196,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/concor
   - 四种剔除（`剔除≥2x`、`剔除≤0.5x`、`剔除免费`、`实验剔除指定类型`）执行前预扫 `dialer-proxy`：被指向的节点与自带 `dialer-proxy` 的节点一律不剔除
 - **DNS**：动态合并出 `dns.proxy-server-nameserver-policy`（模板不预置该键，以脚本计算结果为准），细节见下方流程图。
 
-- **开关**：**开关声明**：脚本首行的 `Compatible_With_Bettbox` 兼容声明必须置顶——Bettbox 只在脚本开头识别该声明，删除或下移会导致"自定义规则开关"入口不显示；声明中的 `policyGroupOptions` 列出归入图形化开关分类的 23 个策略组，`ruleOptionsEnable` 则是实际生效的开关表，键名需与声明保持一致。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
+- **开关**：全部开关统一在脚本顶部的 `SWITCHES` 表中编辑，共 44 个，与 `main` 的 44 个相同（23 个策略组开关与 21 个功能开关），只是改值位置不同。本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs`。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
 
 <a id="provider-scope"></a>
 
@@ -214,15 +214,15 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/concor
 
 [<kbd>在线查看：hosts / DNS 三种处理流程</kbd>](https://XVSVTsama.github.io/XVSVT-Clash-Config/hosts-dns-processing-flow.html)
 
-### 🗂 代理组与图形化开关（脚本合并后）
+### 🗂 代理组与开关（脚本合并后）
 
-脚本开头的 `Compatible_With_Bettbox` 声明用 `policyGroupOptions` 划定了"策略组开关"分类：只列进去的组出现在该分类下，没列进去的组不受它控制，改由脚本的 `ruleOptionsEnable` 决定存在形态（两者都在脚本顶部可查）。
+本分支的开关与 `main` 完全相同：23 个策略组开关、由功能开关控制存在形态的组、16 个纯功能开关，名称与默认值均与 `main` 一致，只是改值位置从 `ruleOptionsEnable` 换成 `SWITCHES` 表。
 
-**列入 `policyGroupOptions` 的策略组（23 个）**
+**策略组开关（23 个）**
 
 <table width="100%">
 <thead>
-<tr><th width="42%">策略组名称</th><th width="43%">图形化开关</th><th width="15%">默认</th></tr>
+<tr><th width="42%">策略组名称</th><th width="43%">开关</th><th width="15%">默认</th></tr>
 </thead>
 <tbody>
 <tr><td><strong>👉 手动选择</strong></td><td><code>👉 手动选择</code></td><td>开启</td></tr>
@@ -253,7 +253,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/concor
 
 表格即当前默认值，可按需改动：默认只有 `👉 手动选择` 开启，因此生成的配置只含 `👉 手动选择`、`🌍 PROXY`、`FCM` 三个组。关闭业务组会移除该组并删除其路由规则；`🌍 PROXY` 始终保留为兜底。
 
-**未列入 `policyGroupOptions` 的组**
+**由功能开关控制存在形态的组**
 
 <table width="100%">
 <thead>
@@ -271,7 +271,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/concor
 </tbody>
 </table>
 
-**同样不在 `policyGroupOptions`、也不对应任何策略组的开关（16 个）**
+**不对应任何策略组的纯功能开关（16 个）**
 
 <table width="100%">
 <thead>
@@ -297,10 +297,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/concor
 </tbody>
 </table>
 
-> **关于客户端**：这套图形化开关由 Bettbox 原生支持——脚本开头的 `Compatible_With_Bettbox` 声明就是给 Bettbox 识别用的。换到其他客户端分两种情况：
->
-> - 支持 JS 覆写脚本、但没有开关面板的客户端（例如 FlClash）：需要自行打开 `script_override.js`，把 `ruleOptionsEnable` 里对应开关的值改成 `true` 或 `false`，保存后重新加载订阅即可生效；
-> - 不支持 JS 覆写脚本的客户端：没有这个入口，只能改用 `mihomo.yaml` 模板自行维护策略组。
+本分支脚本不生成开关面板与 `serviceConfigs`，上表开关均在 `SWITCHES` 表中直接改值生效。
 
 <a id="dns-model"></a>
 
