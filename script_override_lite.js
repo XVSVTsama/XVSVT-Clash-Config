@@ -158,7 +158,7 @@ const TEMPLATE = {
   ],
   "ipv6": true,
   "log-level": "info",
-  // 安全警告：管理 API 绑定所有网络接口，且 CORS 允许任意来源；请仅在可信网络使用，并通过防火墙限制访问。
+  
   "external-controller": "0.0.0.0:9090",
   "external-controller-cors": {
     "allow-origins": [
@@ -166,7 +166,7 @@ const TEMPLATE = {
     ],
     "allow-private-network": true
   },
-  // 安全警告：此固定值随公开模板发布；部署前请替换为自己的独有强随机密钥。
+  
   "secret": "318a2fbc9f4836b114c0ada7e6d5f36e",
   "external-ui": "dashboard",
   "external-ui-name": "metacubexd",
@@ -229,9 +229,9 @@ const TEMPLATE = {
         "180.184.1.1",
         "180.184.2.2"
       ],
-      // meow 内核不提供 system / dhcp:// 上游，私有域在这里没有可用解析器：
-      // 需要时补一条自己路由器或局域网 DNS 的地址，例如 "rule-set:private": ["<路由器 IP>"]；
-      // 或在 hosts 中写死映射；也可改用能提供 hosts / 系统 DNS 等能力的 meow 客户端来协助。
+      
+      
+      
       "rule-set:geolocation-cn,cn-additional,apple-cn,microsoft-cn,games-cn": [
         "https://dns.alidns.com/dns-query",
         "https://doh.pub/dns-query",
@@ -1210,8 +1210,8 @@ const TEMPLATE = {
     "RULE-SET,games,🎮 Games-Global",
     "RULE-SET,TikTok,🎵 TikTok",
     "MATCH,🌍 PROXY",
-    // 如请求为 udp，而代理节点没有 udp 支持 (例如ss节点没写udp: true),则会继续向下匹配
-    // 为防止泄露故reject
+    
+    
     "NETWORK,UDP,REJECT"
   ]
 };
@@ -1388,76 +1388,76 @@ function compressExactDnsPolicyKeys(policy) {
 }
 
 const publicDnsList = [
-  // 阿里云 AliDNS
+  
   '223.5.5.5', '223.6.6.6', '2400:3200::1', '2400:3200:baba::1',
   'dns.alidns.com',
-  // DNSPod 公共 DNS（腾讯）
+  
   '1.12.12.12', '120.53.53.53', '119.29.29.29', '119.28.28.28',
   '182.254.116.116', '182.254.118.118', 'doh.pub', 'dot.pub',
   'dns.pub', 'dnspod.cn', 'dnspod.net',
-  // 腾讯云 Public DNS
+  
   '2402:4e00::', '2402:4e00:1::',
-  // 火山引擎 Public DNS（字节跳动）
+  
   '180.184.1.1', '180.184.2.2',
-  // 114DNS
+  
   '114.114.114.114', '114.114.115.115', '114.114.114.119', '114.114.115.119',
   '114.114.114.110', '114.114.115.110',
-  // CNNIC SDNS
+  
   '1.2.4.8', '210.2.4.8', '2001:dc7:1000::1', 'dns.cnnic.cn',
-  // 360 安全 DNS
+  
   '101.226.4.6', '123.125.81.6', '218.30.118.6', '140.207.198.6',
   'doh.360.cn', 'dot.360.cn', 'dns.360.cn',
-  // 百度公共 DNS
+  
   '180.76.76.76', '2400:da00::6666', 'dns.baidu.com',
-  // OneDNS
+  
   '117.50.11.11', '117.50.22.22', '117.50.10.10', '117.50.60.30',
   '52.80.66.66', '52.80.52.52', '52.80.60.30', '2400:7fc0:849e:200::4',
   '2400:7fc0:849e:200::8', '2404:c2c0:85d8:901::4', '2404:c2c0:85d8:901::8', 'onedns.net',
-  // 清华 TUNA DNS666
+  
   '101.6.6.6', '2001:da8::666', '2402:f000:1:416:101:6:6:6',
-  // BII IPv6 Public DNS
+  
   '240c::6666', '240c::6644',
-  // 中国科学技术大学 LUG DNS
+  
   '202.141.162.123', '202.141.178.13',
-  // Cloudflare Public DNS
+  
   '1.1.1.1', '1.0.0.1', '2606:4700:4700::1111', '2606:4700:4700::1001',
   '1.1.1.2', '1.0.0.2', '2606:4700:4700::1112', '2606:4700:4700::1002',
   '1.1.1.3', '1.0.0.3', '2606:4700:4700::1113', '2606:4700:4700::1003',
   'dns.cloudflare.com', 'cloudflare-dns.com', 'one.one.one.one',
-  // Google Public DNS
+  
   '8.8.8.8', '8.8.4.4', '2001:4860:4860::8888', '2001:4860:4860::8844',
   '2001:4860:4860::6464', '2001:4860:4860::64', 'dns.google',
-  // Quad9
+  
   '9.9.9.9', '149.112.112.112', '2620:fe::fe', '2620:fe::9',
   '9.9.9.10', '149.112.112.10', '2620:fe::10', '2620:fe::fe:10',
   '9.9.9.11', '149.112.112.11', '2620:fe::11', '2620:fe::fe:11',
   '149.112.112.9', 'dns.quad9.net',
-  // Cisco OpenDNS / Umbrella
+  
   '208.67.222.222', '208.67.220.220', '2620:119:35::35', '2620:119:53::53',
   '208.67.222.123', '208.67.220.123', '2620:119:35::123', '2620:119:53::123',
   '2620:119:fc::2', '2620:119:fc::3', '2620:119:fc::4', '2620:0:ccc::2',
   '2620:0:ccd::2', 'doh.opendns.com', 'resolver1.opendns.com', 'resolver2.opendns.com',
-  // AdGuard DNS
+  
   '94.140.14.14', '94.140.15.15', '2a10:50c0::ad1:ff', '2a10:50c0::ad2:ff',
   '94.140.14.15', '94.140.15.16', '2a10:50c0::bad1:ff', '2a10:50c0::bad2:ff',
   '94.140.14.140', '94.140.14.141', '2a10:50c0::1:ff', '2a10:50c0::2:ff',
   'dns.adguard-dns.com', 'family.adguard-dns.com', 'unfiltered.adguard-dns.com',
-  // CleanBrowsing
+  
   '185.228.168.9', '185.228.169.9', '2a0d:2a00:1::2', '2a0d:2a00:2::2',
   '185.228.168.10', '185.228.169.11', '2a0d:2a00:1::1', '2a0d:2a00:2::1',
   '185.228.168.168', '185.228.169.168', '2a0d:2a00:1::', '2a0d:2a00:2::',
-  // Yandex DNS
+  
   '77.88.8.8', '77.88.8.1', '2a02:6b8::feed:0ff', '2a02:6b8:0:1::feed:0ff',
   '77.88.8.88', '77.88.8.2', '2a02:6b8::feed:bad', '2a02:6b8:0:1::feed:bad',
   '77.88.8.7', '77.88.8.3', '2a02:6b8::feed:a11', '2a02:6b8:0:1::feed:a11',
-  // Control D
+  
   '76.76.2.0', '76.76.10.0', '2606:1a40::', '2606:1a40:1::',
   '76.76.2.11', '2606:1a40::11',
-  // Mullvad DNS（历史端点）
+  
   '194.242.2.2', '2a07:e340::2', '194.242.2.3', '2a07:e340::3',
   '194.242.2.4', '2a07:e340::4', '194.242.2.5', '2a07:e340::5',
   '194.242.2.6', '2a07:e340::6', '194.242.2.9', '2a07:e340::9',
-  // DNS4EU
+  
   '86.54.11.1', '86.54.11.201', '2a13:1001::86:54:11:1', '2a13:1001::86:54:11:201',
   'protective.joindns4.eu', '86.54.11.12', '86.54.11.212', '2a13:1001::86:54:11:12',
   '2a13:1001::86:54:11:212', 'child.joindns4.eu', '86.54.11.13', '86.54.11.213',
@@ -1465,61 +1465,61 @@ const publicDnsList = [
   '86.54.11.211', '2a13:1001::86:54:11:11', '2a13:1001::86:54:11:211', 'child-noads.joindns4.eu',
   '86.54.11.100', '86.54.11.200', '2a13:1001::86:54:11:100', '2a13:1001::86:54:11:200',
   'unfiltered.joindns4.eu',
-  // DNS.WATCH
+  
   '84.200.69.80', '84.200.70.40', '2001:1608:10:25::1c04:b12f', '2001:1608:10:25::9249:d69b',
   'resolver1.dns.watch', 'resolver2.dns.watch', 'resolver1v6.dns.watch', 'resolver2v6.dns.watch',
-  // DNS.SB
+  
   '45.11.45.11', '185.222.222.222', '2a09::', '2a11::',
   'dns.sb', 'doh.sb', 'dot.sb',
-  // LibreDNS
+  
   '116.202.176.26', '2a01:4f8:1c0c:8274::1', 'doh.libredns.gr', 'dot.libredns.gr',
   'noads.libredns.gr',
-  // UncensoredDNS
+  
   '91.239.100.100', '2001:67c:28a4::', '89.233.43.71', '2a01:3a0:53:53::',
   'anycast.uncensoreddns.org', 'unicast.uncensoreddns.org',
-  // FDN
+  
   'ns0.fdn.fr', 'ns1.fdn.fr',
-  // CZ.NIC ODVR
+  
   '193.17.47.1', '185.43.135.1', '2001:148f:ffff::1', '2001:148f:fffe::1',
   'odvr.nic.cz',
-  // Lumen（原 Level 3）
+  
   '4.2.2.1', '4.2.2.2', '4.2.2.3', '4.2.2.4',
   '4.2.2.5', '4.2.2.6',
-  // Comodo Secure DNS
+  
   '8.20.247.20', '8.26.56.26',
-  // Verisign Public DNS
+  
   '64.6.64.6', '64.6.65.6',
-  // Oracle Dyn Internet Guide
+  
   '216.146.35.35', '216.146.36.36',
-  // Hurricane Electric
+  
   '74.82.42.42', '2001:470:20::2',
-  // Neustar UltraDNS
+  
   '156.154.70.1', '156.154.71.1', '156.154.70.2', '156.154.71.2',
   '2610:a1:1018::1', '2610:a1:1019::1',
-  // TWNIC Quad101
+  
   '101.101.101.101', '101.102.103.104', '2001:de4::101', '2001:de4::102',
-  // NextDNS
+  
   'dns.nextdns.io',
-  // Apple DNS 相关主机名
+  
   'dns.apple.com',
-  // 运营归属待确认的既有地址
+  
   '116.116.116.116', '2400:8800:1::6', '2400:8800:2::6',
   '76.76.19.19', '76.223.122.150',
 ];
 const publicDnsHostnameKeywords = [
-  // Yandex DNS
+  
   'yandex',
-  // Mullvad DNS
+  
   'mullvad',
-  // 清华 TUNA 相关关键词
+  
   'tuna.tsinghua',
-  // TWNIC Quad101
+  
   'twnic',
-  // DNS.SB
+  
   'dns.sb',
-  // Control D
+  
   'controld',
-  // CleanBrowsing
+  
   'cleanbrowsing',
 ];
 
@@ -1564,7 +1564,7 @@ function normalizeDnsIpAddress(value) {
   return parts.map((part) => parseInt(part, 16).toString(16).padStart(4, '0')).join(':');
 }
 
-// 仅按完整 DNS 标签序列匹配，不检查 URL 路径或任意子串。
+
 function matchesDnsHostnameKeyword(hostname, keyword) {
   const hostnameLabels = hostname.split('.');
   const keywordLabels = keyword.split('.');
@@ -1639,8 +1639,8 @@ function dnsServerHostname(value) {
   return hostname.replace(/\.$/, '');
 }
 
-// 纯 JS 只能对可静态证明的 IP literal 关系给出确定结论。
-// hostname、本地非回环地址和双栈覆盖均返回 unknown，避免把猜测当成覆盖。
+
+
 function parseDnsEndpointParts(value) {
   const address = dnsServerAddress(value).trim();
   if (!address) {
@@ -1750,8 +1750,8 @@ function getDnsListenCoverage(listen, resolver) {
         : 'not-covered';
   }
 
-  // IPv6 wildcard may be dual-stack on some platforms. Cross-family coverage is
-  // intentionally not treated as proven.
+  
+  
   return listenIsIpv4Wildcard || listenIsIpv6Wildcard
     ? 'unknown'
     : 'not-covered';
@@ -1893,8 +1893,8 @@ function isExactDnsDomainRule(rule) {
     !/[*,:+]/.test(trimmed);
 }
 
-// 只移除已经由 hosts 假域名入口和本地 DNS 监听共同证明的 policy。
-// 无 hosts 映射、混合 resolver、循环映射和其他私有 policy 均保持不变。
+
+
 function removeHostsEntryLoopProxyPolicies(config, rules) {
   const dns = config && config.dns;
   if (!dns || dns["use-hosts"] !== true ||
@@ -3176,7 +3176,7 @@ function removeUnusedRuleProviders(result) {
   });
 }
 
-// ---- 国内 DNS 改用明文：默认关闭；开启后把国内公共加密 DNS 逐条换成对应的明文 IP ----
+
 const CN_PLAINTEXT_DNS = {
   'tls://223.5.5.5': '223.5.5.5',
   'https://dns.alidns.com/dns-query': '223.5.5.5',
@@ -3185,7 +3185,7 @@ const CN_PLAINTEXT_DNS = {
   'https://1.12.12.12/dns-query': '1.12.12.12',
 };
 
-// 拆分 tcp:// 前缀与 #后缀 / ?proxy= 尾部：只在地址部分匹配。
+
 function splitDnsEntry(entry) {
   let rest = entry;
   let prefix = '';
@@ -3209,11 +3209,11 @@ function rewriteCnEncryptedDns(servers) {
     if (!Object.prototype.hasOwnProperty.call(CN_PLAINTEXT_DNS, address)) return server;
     const plain = CN_PLAINTEXT_DNS[address];
     if (!tail) return plain;
-    // meow 的加密条目用 ?proxy=组名，换成明文后要写成 #组名。
+    
     const group = tail.match(/^[?#](?:proxy=)?([^&]+)/);
     return group ? plain + '#' + group[1] : plain;
   });
-  // 映射后可能撞车（tls://223.5.5.5 与 alidns 同为 223.5.5.5），按出现顺序去重。
+  
   return mapped.filter((value, index) => mapped.indexOf(value) === index);
 }
 
@@ -3417,7 +3417,7 @@ function main(config, profileName) {
   removeUnusedRuleProviders(result);
 
 
-  // ---- 12. 国内 DNS 改用明文：默认关闭，开启后逐条替换国内公共加密 DNS ----
+  
   applyDnsSwitch(result);
 
   return result;
