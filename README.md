@@ -79,7 +79,7 @@ lite 版不含以下 7 个开关：`🔄 负载均衡`、`实验剔除指定类�
 
 `mihomo.yaml` 是本分支的基准配置模板，不含任何节点，不可直接使用。与 `main` 的差异只有删除字段：
 
-- 规则集 provider 的 `path-in-bundle`（39 处）；
+- 规则集 provider 的 `path-in-bundle`（41 处）；
 - 顶层 `external-ui`、`external-ui-name`、`external-ui-url` 与 `etag-support`；
 - `tun` 的 `inet4-address`、`inet6-address`、`endpoint-independent-nat`、`auto-redirect`、`dns-mode`、`stack`。
 
