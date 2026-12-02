@@ -1253,8 +1253,19 @@ const TEMPLATE = {
       "type": "http",
       "interval": 86400,
       "behavior": "domain",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/private.txt",
-      "path": "./ruleset/private.yaml"
+      "format": "mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/private.mrs",
+      "path": "./ruleset/private.mrs",
+      "path-in-bundle": "geo/geosite/private.mrs"
+    },
+    "private_ip": {
+      "type": "http",
+      "interval": 86400,
+      "behavior": "ipcidr",
+      "format": "mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geoip/private.mrs",
+      "path": "./ruleset/private_ip.mrs",
+      "path-in-bundle": "geo/geoip/private.mrs"
     },
     "proxy@direct": {
       "type": "http",
@@ -1440,7 +1451,8 @@ const TEMPLATE = {
     "DOMAIN,clash.razord.top,DIRECT",
     "DOMAIN,yacd.haishan.me,DIRECT",
     "PROCESS-NAME,svchost.exe,DIRECT",
-    "RULE-SET,private,DIRECT,no-resolve",
+    "RULE-SET,private,DIRECT",
+    "RULE-SET,private_ip,DIRECT,no-resolve",
     "DOMAIN-WILDCARD,*.deepseek.com,DIRECT",
     "DOMAIN-WILDCARD,*.portal101.cn,DIRECT",
     "DOMAIN-SUFFIX,edgekey.net,DIRECT",
@@ -1586,6 +1598,7 @@ const TEMPLATE = {
     "PROCESS-NAME,bf6.exe,🎮 Games-Global",
     "RULE-SET,games,🎮 Games-Global",
     "RULE-SET,TikTok,🎵 TikTok",
+    "RULE-SET,private_ip,DIRECT",
     "MATCH,🌍 PROXY",
     // 如请求为 udp，而代理节点没有 udp 支持 (例如ss节点没写udp: true),则会继续向下匹配
     // 为防止泄露故reject
