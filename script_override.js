@@ -48,7 +48,7 @@
  *
  *  节点处理与 proxy-providers（重要）：
  *    节点级处理分三类：
- *      1) 筛选：剔除≥2x、剔除≤0.5x、剔除免费、实验剔除指定类型、国家/地区分组、TGDC 候选；
+ *      1) 筛选：降权或剔除≥2x、降权或剔除≤0.5x、降权或剔除免费、实验剔除指定类型、国家/地区分组、TGDC 候选；
  *      2) 注入：入口解析（注入入口节点，并用 exclude-filter 排除同名节点）；
  *      3) 修正字段：强制证书验证、Reality 增强、试开启节点UDP、
  *         IPv6优先、hosts 改写节点 server。
@@ -134,9 +134,9 @@ const SWITCHES = {
   '使用SKK广告拦截': false,
   '使用AIsouler直连规则': false,
   '国家/地区分组': false,
-  '剔除≥2x': false,
-  '剔除≤0.5x': false,
-  '剔除免费': false,
+  '降权或剔除≥2x': false,
+  '降权或剔除≤0.5x': false,
+  '降权或剔除免费': false,
   '实验剔除指定类型': false,
   '入口解析': false,
   '代理节点 DNS 使用 TCP': false,
@@ -148,6 +148,7 @@ const SWITCHES = {
   '禁用端口入站': false,
   '代理组interval改为5': false,
   '国内DNS改用系统': false,
+  '自动选择改用Smart': false,
 };
 
 // 关闭这些业务组时删除指向它们的路由规则，而不是把规则改写到全局兜底。
@@ -3312,8 +3313,8 @@ function collectDialerProxyProtectedNames(proxies) {
 
 function applyProxyMultiplierFilters(result, protectedNames) {
   const removedProxyNames = new Set();
-  const filterHigh = SWITCHES['剔除≥2x'] === true;
-  const filterLow = SWITCHES['剔除≤0.5x'] === true;
+  const filterHigh = SWITCHES['降权或剔除≥2x'] === true;
+  const filterLow = SWITCHES['降权或剔除≤0.5x'] === true;
   if (!filterHigh && !filterLow) return removedProxyNames;
   if (!Array.isArray(result.proxies)) return removedProxyNames;
 
@@ -3360,7 +3361,7 @@ const FREE_NODE_FILTER_REGEX = /免费|体验|试用|公益|白嫖|0元|\bfree\b
 // 返回被剔除的节点名集合，供地区分组判定候选。provider 节点不受影响。
 function applyFreeNodeFilter(result, protectedNames) {
   const removedProxyNames = new Set();
-  if (SWITCHES['剔除免费'] !== true) return removedProxyNames;
+  if (SWITCHES['降权或剔除免费'] !== true) return removedProxyNames;
   if (!Array.isArray(result.proxies)) return removedProxyNames;
 
   result.proxies = result.proxies.filter((proxy) => {
@@ -4483,6 +4484,81 @@ function applyDnsSwitch(result) {
   }
 }
 
+// ============================================================================
+// 自动选择改用 Smart（仅在 SWITCHES['自动选择改用Smart'] 为 true 时生效）
+// 筛选类开关（降权或剔除≥2x、降权或剔除≤0.5x、降权或剔除免费）在本开关开启时
+// 不剔除任何节点，只把命中结果转成 smart 组的 policy-priority：命中已开启项
+// 判据的节点降权（0.5），命中未开启项判据的节点升权（1.5）；三项全关时不生成
+// policy-priority，全开时只有降权。命中判定原地复用倍率提取与免费过滤词，
+// 判据与筛选词的归属关系不变；dialer-proxy 保护名单不进入降权/升权集合。
+// 节点名含 ';' 时无法在 policy-priority 中表达，跳过该节点。
+// ============================================================================
+
+function buildSmartPolicyPriority(result, protectedNames) {
+  const criteria = [
+    {
+      enabled: SWITCHES['降权或剔除≥2x'] === true,
+      test: (name) => getExplicitProxyMultipliers(name).some((multiplier) => multiplier >= 2),
+    },
+    {
+      enabled: SWITCHES['降权或剔除≤0.5x'] === true,
+      test: (name) => getExplicitProxyMultipliers(name).some((multiplier) => multiplier <= 0.5),
+    },
+    {
+      enabled: SWITCHES['降权或剔除免费'] === true,
+      test: (name) => FREE_NODE_FILTER_REGEX.test(normalizeNameForJsMatching(name)),
+    },
+  ];
+  if (!criteria.some((criterion) => criterion.enabled)) return '';
+  if (!Array.isArray(result.proxies)) return '';
+  const downgradeNames = [];
+  const upgradeNames = [];
+  result.proxies.forEach((proxy) => {
+    if (!proxy || typeof proxy !== 'object' || typeof proxy.name !== 'string') return;
+    if (protectedNames && protectedNames.has(proxy.name)) return;
+    if (proxy.name.includes(';')) return;
+    let hitsEnabled = false;
+    let hitsDisabled = false;
+    criteria.forEach((criterion) => {
+      if (!criterion.test(proxy.name)) return;
+      if (criterion.enabled) {
+        hitsEnabled = true;
+      } else {
+        hitsDisabled = true;
+      }
+    });
+    if (hitsEnabled) {
+      downgradeNames.push(proxy.name);
+    } else if (hitsDisabled) {
+      upgradeNames.push(proxy.name);
+    }
+  });
+  const encodePattern = (names) => {
+    const regex = '^(?:' + names.map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')$';
+    return regex.replace(/\\/g, '\\\\').replace(/:/g, '\\:');
+  };
+  const parts = [];
+  if (downgradeNames.length > 0) parts.push(encodePattern(downgradeNames) + ':0.5');
+  if (upgradeNames.length > 0) parts.push(encodePattern(upgradeNames) + ':1.5');
+  return parts.join(';');
+}
+
+function applySmartGroupConversion(result, policyPriority) {
+  if (SWITCHES['自动选择改用Smart'] !== true) return;
+  if (!Array.isArray(result['proxy-groups'])) return;
+  result['proxy-groups'].forEach((group) => {
+    if (!group || group.type !== 'url-test') return;
+    group.type = 'smart';
+    group['prefer-asn'] = true;
+    group.uselightgbm = true;
+    group.collectdata = true;
+    group['sample-rate'] = 0.8;
+    if (SWITCHES['IPv6优先'] === true) group['prefer-ipv6'] = true;
+    if (SWITCHES['试开启节点UDP'] === true) group['prefer-udp'] = true;
+    if (policyPriority) group['policy-priority'] = policyPriority;
+  });
+}
+
 function main(config, profileName) {
   config = config || {};
 
@@ -4723,11 +4799,19 @@ function main(config, profileName) {
 
   // ---- 8. 倍率筛选：先剔除订阅顶层节点，仅处理顶层 proxies ----
   // 四种剔除前预扫 dialer-proxy：被指向的节点与自带 dialer-proxy 的节点不参与剔除。
+  // 自动选择改用Smart 开启时，筛选类开关不剔除节点，只生成 smart 组的 policy-priority。
   const dialerProtectedProxyNames = collectDialerProxyProtectedNames(result.proxies);
-  const removedProxyNames = applyProxyMultiplierFilters(result, dialerProtectedProxyNames);
+  const removedProxyNames = new Set();
+  let smartPolicyPriority = '';
+  if (SWITCHES['自动选择改用Smart'] === true) {
+    smartPolicyPriority = buildSmartPolicyPriority(result, dialerProtectedProxyNames);
+  } else {
+    applyProxyMultiplierFilters(result, dialerProtectedProxyNames)
+      .forEach((name) => removedProxyNames.add(name));
 
-  // ---- 8.1 免费节点剔除：紧随倍率筛选，剔除名单合并供地区分组排除 ----
-  applyFreeNodeFilter(result, dialerProtectedProxyNames).forEach((name) => removedProxyNames.add(name));
+    // ---- 8.1 免费节点剔除：紧随倍率筛选，剔除名单合并供地区分组排除 ----
+    applyFreeNodeFilter(result, dialerProtectedProxyNames).forEach((name) => removedProxyNames.add(name));
+  }
 
   // ---- 8.2 指定类型剔除：紧随免费剔除，剔除名单合并供地区分组排除 ----
   applyProxyTypeFilter(result, dialerProtectedProxyNames).forEach((name) => removedProxyNames.add(name));
@@ -4771,6 +4855,9 @@ function main(config, profileName) {
 
   // ---- 12. 国内 DNS 改用系统：默认关闭，开启后只替换国内公共加密 DNS ----
   applyDnsSwitch(result);
+
+  // ---- 13. 自动选择改用 Smart：默认关闭，开启后把最终输出中的 url-test 组转为 smart ----
+  applySmartGroupConversion(result, smartPolicyPriority);
 
   return result;
 }

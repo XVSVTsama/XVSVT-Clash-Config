@@ -191,18 +191,18 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/liuran
 - **节点与代理组**：订阅里的真实节点填入顶层 `proxies`；常规动态节点组通过 Mihomo 原生 `include-all` 引入顶层节点与 provider 节点。固定策略项保留在各组的 `proxies` 列表中。
 - **订阅自带 `proxy-providers`**：定义原样保留，脚本不展开、不筛选、不逐节点改写其中的节点；节点级开关能作用到 provider 的只有 `override` 通道。
 - **国家/地区分组**：`国家/地区分组` 开启后，只从订阅顶层 `proxies` 生成香港、台湾、澳门、日本、新加坡、韩国、马来西亚、美国、加拿大、英国、法国、荷兰、德国、澳大利亚及“其他国家/地区”策略组；不枚举 `proxy-providers`。倍率筛选先于地区分组执行，地区组只用幸存节点生成；某地区节点全部被筛除时不生成该地区的父组与三个隐藏子组。
-- **倍率筛选**：`剔除≥2x` 删除名称中明确标记为 `2x` 或更高的订阅顶层节点；`剔除≤0.5x` 删除明确标记为 `0.5x` 或更低的节点。只识别显式数值倍率（例如 `5x`、`x0.01`），不猜测模糊标签；过滤同步清理代理组 `proxies` 中的节点名称引用，不处理 `proxy-providers`；执行顺序在地区分组与国内入口解析之前。
-- **免费节点剔除**：`剔除免费` 删除名称中含 `免费`、`体验`、`试用`、`公益`、`白嫖`、`0元` 或独立词 `Free` 的订阅顶层节点。过滤词独立维护，与倍率筛选互不影响；过滤同步清理代理组 `proxies` 中的节点名称引用，不处理 `proxy-providers`；执行顺序紧跟倍率筛选，在地区分组与国内入口解析之前。
+- **倍率筛选**：`降权或剔除≥2x` 删除名称中明确标记为 `2x` 或更高的订阅顶层节点；`降权或剔除≤0.5x` 删除明确标记为 `0.5x` 或更低的节点。只识别显式数值倍率（例如 `5x`、`x0.01`），不猜测模糊标签；过滤同步清理代理组 `proxies` 中的节点名称引用，不处理 `proxy-providers`；执行顺序在地区分组与国内入口解析之前。`自动选择改用Smart` 开启时不删除节点，改为生成 smart 组的 `policy-priority`，见下方该开关条目。
+- **免费节点剔除**：`降权或剔除免费` 删除名称中含 `免费`、`体验`、`试用`、`公益`、`白嫖`、`0元` 或独立词 `Free` 的订阅顶层节点。过滤词独立维护，与倍率筛选互不影响；过滤同步清理代理组 `proxies` 中的节点名称引用，不处理 `proxy-providers`；执行顺序紧跟倍率筛选，在地区分组与国内入口解析之前。`自动选择改用Smart` 开启时同样不删除节点，改为参与生成 `policy-priority`。
 - **指定类型剔除**：`实验剔除指定类型` 按 JS 内置协议表删除订阅顶层节点，不处理 `proxy-providers`；同步清理代理组 `proxies` 中的节点名称引用；执行顺序紧跟免费节点剔除，在地区分组与国内入口解析之前。
   - 名单按 `type` 从属嵌套，每个 `type` 的 `mode` 决定排除办法，与下级开关无关：
     - `true` 剔除整类，`false` 不剔除
     - `selection` 用具体表：条目为互斥的具体类型（维度完整组合，如 vless 的 `xhttp+reality`、`tcp+jls`），各自开关、可多选并集排除；复合维度只枚举经典组合
     - `combination` 用结构抉择表：仅七个多维度协议设有（`ssr`、`vmess`、`vless`、`trojan`、`tuic`、`snell`、`hysteria2`），按结构维度组合判定（维度间 AND，维度值为数组多选或是否，全不限时不剔除）；简单协议不设此表，只用具体表
   - 特征取自节点字段（`network`、`flow`、各类 `*-opts`、`plugin`、`obfs`、`protocol` 等）
-  - 四种剔除（`剔除≥2x`、`剔除≤0.5x`、`剔除免费`、`实验剔除指定类型`）执行前预扫 `dialer-proxy`：被指向的节点与自带 `dialer-proxy` 的节点一律不剔除
+  - 四种剔除（`降权或剔除≥2x`、`降权或剔除≤0.5x`、`降权或剔除免费`、`实验剔除指定类型`）执行前预扫 `dialer-proxy`：被指向的节点与自带 `dialer-proxy` 的节点一律不剔除；`自动选择改用Smart` 开启时，前三种的命中判定同样跳过这些受保护节点（不进入降权/升权集合）
 - **DNS**：动态合并出 `dns.proxy-server-nameserver-policy`（模板不预置该键，以脚本计算结果为准），细节见下方流程图。
 
-- **开关**：全部开关统一在脚本顶部的 `SWITCHES` 表中编辑，共 46 个——与 `main` 相同的 45 个（23 个策略组开关与 22 个功能开关）加本分支的 `禁用端口入站`（已并入下方纯功能开关表）。脚本另行处理 eBPF listener（写入共享下联网卡、移除与客户端注入冲突的字段），见[入站配置](#inbound)。本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs` 。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
+- **开关**：全部开关统一在脚本顶部的 `SWITCHES` 表中编辑，共 47 个——与 `main` 相同的 45 个（23 个策略组开关与 22 个功能开关）加本分支的 `禁用端口入站` 与 `自动选择改用Smart`（均已并入下方纯功能开关表）。脚本另行处理 eBPF listener（写入共享下联网卡、移除与客户端注入冲突的字段），见[入站配置](#inbound)。本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs` 。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
 
 <a id="provider-scope"></a>
 
@@ -222,7 +222,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/liuran
 
 ### 🗂 代理组与开关（脚本合并后）
 
-本分支的开关与 `main` 的对应关系如下：23 个策略组开关、由功能开关控制存在形态的组、17 个纯功能开关，名称与默认值均与 `main` 相同，只是改值位置从 `ruleOptionsEnable` 换成 `SWITCHES` 表；余下 1 个入站相关开关 `禁用端口入站` 已并入下方纯功能开关表。
+本分支的开关与 `main` 的对应关系如下：23 个策略组开关、由功能开关控制存在形态的组、18 个纯功能开关（其中 17 个名称与默认值均与 `main` 相同，另加本分支的 `自动选择改用Smart`；三个筛选开关在本分支改名为 `降权或剔除≥2x`、`降权或剔除≤0.5x`、`降权或剔除免费`），只是改值位置从 `ruleOptionsEnable` 换成 `SWITCHES` 表；余下 1 个入站相关开关 `禁用端口入站` 已并入下方纯功能开关表。
 
 **策略组开关（23 个）**
 
@@ -277,7 +277,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/liuran
 </tbody>
 </table>
 
-**不对应任何策略组的纯功能开关（17 个）**
+**不对应任何策略组的纯功能开关（18 个）**
 
 <table width="100%">
 <thead>
@@ -288,9 +288,9 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/liuran
 <tr><td><code>关闭 Reality 增强</code></td><td>关闭</td><td>默认关闭时为带非空 <code>public-key</code> / <code>short-id</code> 的订阅顶层 Reality 节点启用 X25519MLKEM768 后量子密钥协商；打开本开关后不再写入该字段、保留订阅原有值；provider 的 <code>override</code> 只能改固定字段、无法改写嵌套 <code>reality-opts</code>，因此不涉及 provider 节点</td></tr>
 <tr><td><code>试开启节点UDP</code></td><td>关闭</td><td>开启时为订阅顶层节点设置 <code>udp: true</code>，provider 节点经 <code>override.udp</code> 同步生效；关闭时不改动原有设置</td></tr>
 <tr><td><code>IPv6优先</code></td><td>关闭</td><td>关闭时将顶层 <code>ipv6</code> 与 <code>dns.ipv6</code> 置为 <code>false</code>，并删除 <code>dns.fake-ip-range6</code>；开启时改写订阅顶层节点 <code>ip-version</code>：<code>ipv6</code> 保持不变，<code>ipv6-prefer</code> 改为 <code>ipv6</code>，其余设为 <code>ipv6-prefer</code>；provider 节点经 <code>override.ip-version</code> 统一设为 <code>ipv6-prefer</code>，无法按节点区分原值</td></tr>
-<tr><td><code>剔除≥2x</code></td><td>关闭</td><td>在地区分组之前删除名称中显式标记倍率 <code>&gt;=2x</code> 的订阅顶层节点，并从静态代理组节点列表中移除其名称；不处理 provider 运行时节点</td></tr>
-<tr><td><code>剔除≤0.5x</code></td><td>关闭</td><td>在地区分组之前删除名称中显式标记倍率 <code>&lt;=0.5x</code> 的订阅顶层节点，并从静态代理组节点列表中移除其名称；不处理 provider 运行时节点</td></tr>
-<tr><td><code>剔除免费</code></td><td>关闭</td><td>在倍率筛选之后、地区分组之前删除名称中含 <code>免费</code>、<code>体验</code>、<code>试用</code>、<code>公益</code>、<code>白嫖</code>、<code>0元</code> 或独立词 <code>Free</code> 的订阅顶层节点，并从静态代理组节点列表中移除其名称；不处理 provider 运行时节点</td></tr>
+<tr><td><code>降权或剔除≥2x</code></td><td>关闭</td><td>在地区分组之前删除名称中显式标记倍率 <code>&gt;=2x</code> 的订阅顶层节点，并从静态代理组节点列表中移除其名称；不处理 provider 运行时节点；<code>自动选择改用Smart</code> 开启时不删除，改为在 smart 组的 <code>policy-priority</code> 中对命中节点降权</td></tr>
+<tr><td><code>降权或剔除≤0.5x</code></td><td>关闭</td><td>在地区分组之前删除名称中显式标记倍率 <code>&lt;=0.5x</code> 的订阅顶层节点，并从静态代理组节点列表中移除其名称；不处理 provider 运行时节点；<code>自动选择改用Smart</code> 开启时不删除，改为在 smart 组的 <code>policy-priority</code> 中对命中节点降权</td></tr>
+<tr><td><code>降权或剔除免费</code></td><td>关闭</td><td>在倍率筛选之后、地区分组之前删除名称中含 <code>免费</code>、<code>体验</code>、<code>试用</code>、<code>公益</code>、<code>白嫖</code>、<code>0元</code> 或独立词 <code>Free</code> 的订阅顶层节点，并从静态代理组节点列表中移除其名称；不处理 provider 运行时节点；<code>自动选择改用Smart</code> 开启时不删除，改为在 smart 组的 <code>policy-priority</code> 中对命中节点降权</td></tr>
 <tr><td><code>实验剔除指定类型</code></td><td>关闭</td><td>在免费节点剔除之后、地区分组之前，按 JS 内置协议表删除订阅顶层节点（每个 <code>type</code> 的 <code>mode</code> 决定整类、具体表或结构抉择表三种排除办法），并从静态代理组节点列表中移除其名称；不处理 provider 运行时节点</td></tr>
 <tr><td><code>代理节点 DNS 使用 TCP</code></td><td>关闭</td><td>为代理节点解析 DNS 中未标协议的地址启用 TCP；显式协议不变</td></tr>
 <tr><td><code>代理节点 DNS 使用国内</code></td><td>关闭</td><td>关闭时不做任何处理；开启时将 <code>proxy-server-nameserver</code> 由默认的 Cloudflare Gateway DoH 替换为 <code>114.114.114.114</code>、<code>tls://223.5.5.5</code>、<code>https://1.12.12.12/dns-query</code>；后续的兜底比对、入口解析后缀与「代理节点 DNS 使用 TCP」处理同样作用于替换后的值</td></tr>
@@ -302,6 +302,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/liuran
 <tr><td><code>禁用端口入站</code></td><td>关闭</td><td>`禁用端口入站` 默认关闭，此时保留模板中的 HTTP、SOCKS、Mixed 端口与认证配置。开启后删除顶层 `port`、`socks-port`、`mixed-port`、`authentication`、`skip-auth-prefixes`；Mihomo 会把缺失端口按 `0` 处理并跳过对应监听器。`ebpf-in` listener 不受影响。</td></tr>
 <tr><td><code>代理组interval改为5</code></td><td>关闭</td><td>关闭时不做任何处理，代理组 <code>interval</code> 保持 300；开启时将模板代理组（自动选择与 3 个负载均衡组）及国家/地区生成子组（自动选择、自动回退、负载均衡）的 <code>interval</code> 改为 5；不改其他 <code>interval</code></td></tr>
 <tr><td><code>使用AIsouler直连规则</code></td><td>关闭</td><td>关闭时不做任何处理；开启时参照 <a href="https://github.com/AIsouler/MyClash">AIsouler/MyClash</a> 改写国内直连（规则集均取自 bett-rules）：直连段最前为 <code>private</code>（bett <code>geosite/private</code>），国内域名改用 <code>geolocation-cn</code>、<code>games_cn</code>、<code>synology</code>、<code>nvidia_cn</code>、<code>apple_cn</code>、<code>microsoft_cn</code> 及 3 条 MyClash 字面直连；<code>cn_ip</code>、<code>private_ip</code> 不加 <code>no-resolve</code>，放在 <code>MATCH</code> 之前兜底；删除 echs、cn-additional、DustinWin 国内集及部分字面直连；DNS 服务器不变，<code>fake-ip-filter</code>、<code>skip-domain</code> 与 <code>nameserver-policy</code> 的国内部分改为 <code>cn</code>（<code>geosite/cn</code>）；UDP 阻断规则（含 <code>QUIC阻断</code>）的国内排除改为 <code>NOT(OR(cn, cn_ip))</code>，保留 <code>NOT games</code></td></tr>
+<tr><td><code>自动选择改用Smart</code></td><td>关闭</td><td>关闭时不做任何处理；开启时把最终输出中所有 <code>type: url-test</code> 的代理组（模板的 <code>♻️ 自动选择</code> 与国家/地区子组 <code>· 自动选择</code>）改为 <code>type: smart</code>，并写入 <code>prefer-asn: true</code>、<code>uselightgbm: true</code>、<code>collectdata: true</code>、<code>sample-rate: 0.8</code>；<code>prefer-ipv6</code> 随 <code>IPv6优先</code> 开关、<code>prefer-udp</code> 随 <code>试开启节点UDP</code> 开关决定是否写入；<code>tolerance</code> 等原有字段原样保留。同时三个筛选开关（<code>降权或剔除≥2x</code>、<code>降权或剔除≤0.5x</code>、<code>降权或剔除免费</code>）不再删除节点，改为生成 smart 组的 <code>policy-priority</code>：命中已开启项判据的节点降权（系数 0.5），命中未开启项判据的节点升权（系数 1.5），三项全关时不生成、全开时只有降权；<code>实验剔除指定类型</code> 不受本开关影响，照旧删除节点。本开关仅适用于本分支的 liuran001 smart 内核，其他内核不支持 <code>smart</code> 类型</td></tr>
 </tbody>
 </table>
 

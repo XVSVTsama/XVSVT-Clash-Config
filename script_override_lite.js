@@ -30,13 +30,14 @@ const SWITCHES = {
   'TGDC实验分流': false,
   '使用SKK广告拦截': false,
   '国家/地区分组': false,
-  '剔除≥2x': false,
-  '剔除≤0.5x': false,
-  '剔除免费': false,
+  '降权或剔除≥2x': false,
+  '降权或剔除≤0.5x': false,
+  '降权或剔除免费': false,
   '入口解析': false,
   '关闭WebRTC阻断': false,
   'QUIC阻断': false,
   '国内DNS改用系统': false,
+  '自动选择改用Smart': false,
 };
 
 const REMOVE_ROUTING_RULES_FOR_DISABLED_GROUPS = new Set([
@@ -2707,8 +2708,8 @@ function collectDialerProxyProtectedNames(proxies) {
 
 function applyProxyMultiplierFilters(result, protectedNames) {
   const removedProxyNames = new Set();
-  const filterHigh = SWITCHES['剔除≥2x'] === true;
-  const filterLow = SWITCHES['剔除≤0.5x'] === true;
+  const filterHigh = SWITCHES['降权或剔除≥2x'] === true;
+  const filterLow = SWITCHES['降权或剔除≤0.5x'] === true;
   if (!filterHigh && !filterLow) return removedProxyNames;
   if (!Array.isArray(result.proxies)) return removedProxyNames;
 
@@ -2750,7 +2751,7 @@ const FREE_NODE_FILTER_REGEX = /免费|体验|试用|公益|白嫖|0元|\bfree\b
 
 function applyFreeNodeFilter(result, protectedNames) {
   const removedProxyNames = new Set();
-  if (SWITCHES['剔除免费'] !== true) return removedProxyNames;
+  if (SWITCHES['降权或剔除免费'] !== true) return removedProxyNames;
   if (!Array.isArray(result.proxies)) return removedProxyNames;
 
   result.proxies = result.proxies.filter((proxy) => {
@@ -3311,6 +3312,71 @@ function applyDnsSwitch(result) {
   }
 }
 
+function buildSmartPolicyPriority(result, protectedNames) {
+  const criteria = [
+    {
+      enabled: SWITCHES['降权或剔除≥2x'] === true,
+      test: (name) => getExplicitProxyMultipliers(name).some((multiplier) => multiplier >= 2),
+    },
+    {
+      enabled: SWITCHES['降权或剔除≤0.5x'] === true,
+      test: (name) => getExplicitProxyMultipliers(name).some((multiplier) => multiplier <= 0.5),
+    },
+    {
+      enabled: SWITCHES['降权或剔除免费'] === true,
+      test: (name) => FREE_NODE_FILTER_REGEX.test(normalizeNameForJsMatching(name)),
+    },
+  ];
+  if (!criteria.some((criterion) => criterion.enabled)) return '';
+  if (!Array.isArray(result.proxies)) return '';
+  const downgradeNames = [];
+  const upgradeNames = [];
+  result.proxies.forEach((proxy) => {
+    if (!proxy || typeof proxy !== 'object' || typeof proxy.name !== 'string') return;
+    if (protectedNames && protectedNames.has(proxy.name)) return;
+    if (proxy.name.includes(';')) return;
+    let hitsEnabled = false;
+    let hitsDisabled = false;
+    criteria.forEach((criterion) => {
+      if (!criterion.test(proxy.name)) return;
+      if (criterion.enabled) {
+        hitsEnabled = true;
+      } else {
+        hitsDisabled = true;
+      }
+    });
+    if (hitsEnabled) {
+      downgradeNames.push(proxy.name);
+    } else if (hitsDisabled) {
+      upgradeNames.push(proxy.name);
+    }
+  });
+  const encodePattern = (names) => {
+    const regex = '^(?:' + names.map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')$';
+    return regex.replace(/\\/g, '\\\\').replace(/:/g, '\\:');
+  };
+  const parts = [];
+  if (downgradeNames.length > 0) parts.push(encodePattern(downgradeNames) + ':0.5');
+  if (upgradeNames.length > 0) parts.push(encodePattern(upgradeNames) + ':1.5');
+  return parts.join(';');
+}
+
+function applySmartGroupConversion(result, policyPriority) {
+  if (SWITCHES['自动选择改用Smart'] !== true) return;
+  if (!Array.isArray(result['proxy-groups'])) return;
+  result['proxy-groups'].forEach((group) => {
+    if (!group || group.type !== 'url-test') return;
+    group.type = 'smart';
+    group['prefer-asn'] = true;
+    group.uselightgbm = true;
+    group.collectdata = true;
+    group['sample-rate'] = 0.8;
+    if (SWITCHES['IPv6优先'] === true) group['prefer-ipv6'] = true;
+    if (SWITCHES['试开启节点UDP'] === true) group['prefer-udp'] = true;
+    if (policyPriority) group['policy-priority'] = policyPriority;
+  });
+}
+
 function main(config, profileName) {
   config = config || {};
 
@@ -3492,9 +3558,16 @@ function main(config, profileName) {
   );
 
   const dialerProtectedProxyNames = collectDialerProxyProtectedNames(result.proxies);
-  const removedProxyNames = applyProxyMultiplierFilters(result, dialerProtectedProxyNames);
+  const removedProxyNames = new Set();
+  let smartPolicyPriority = '';
+  if (SWITCHES['自动选择改用Smart'] === true) {
+    smartPolicyPriority = buildSmartPolicyPriority(result, dialerProtectedProxyNames);
+  } else {
+    applyProxyMultiplierFilters(result, dialerProtectedProxyNames)
+      .forEach((name) => removedProxyNames.add(name));
 
-  applyFreeNodeFilter(result, dialerProtectedProxyNames).forEach((name) => removedProxyNames.add(name));
+    applyFreeNodeFilter(result, dialerProtectedProxyNames).forEach((name) => removedProxyNames.add(name));
+  }
 
   applyCountryRegionGrouping(
     result,
@@ -3510,6 +3583,8 @@ function main(config, profileName) {
 
   
   applyDnsSwitch(result);
+
+  applySmartGroupConversion(result, smartPolicyPriority);
 
   return result;
 }
