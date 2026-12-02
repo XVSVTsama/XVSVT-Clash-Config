@@ -48,6 +48,8 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/concor
 https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/concord-net%2Fconcord%2Ftun/script_override_lite.js
 ```
 
+lite 版不含以下 8 个开关：`🔄 负载均衡`、`使用AIsouler直连规则`、`实验剔除指定类型`、`代理节点 DNS 使用 TCP`、`代理节点 DNS 使用国内`、`UDP节点平铺`、`开启Sniffer`、`代理组interval改为5`；需要这些开关时用 full 版。
+
 <a id="inbound"></a>
 
 <br>
@@ -465,6 +467,7 @@ venn-beta
 - 本分支的内核侧结论已用 Concord 自带检查器校验（见「维护」）；FlClash 客户端侧的 JS 覆写执行与 TUN 托管没有实机验证。
 - 管理 API 默认绑定所有网络接口，部署前请限制访问范围并更换强随机密钥。
 - `实验剔除指定类型` 的协议表默认取值全为 false，等效于不生效，需用户手动调整相关取值才起作用；若已实际使用该功能，后续更新脚本前请先自行记录当前取值，获取新版脚本后再改回。
+- 本仓库没有计划安排链式代理，需要链式代理的用户请自行安排。
 
 <a id="disclaimer"></a>
 
