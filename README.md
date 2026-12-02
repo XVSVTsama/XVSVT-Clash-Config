@@ -48,7 +48,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-rs%2Fmeow%2Ftun/script_override_lite.js
 ```
 
-lite 版不含以下 8 个开关：`🔄 负载均衡`、`使用AIsouler直连规则`、`实验剔除指定类型`、`代理节点 DNS 使用 TCP`、`代理节点 DNS 使用国内`、`UDP节点平铺`、`开启Sniffer`、`代理组interval改为5`；需要这些开关时用 full 版。
+lite 版不含以下 7 个开关：`🔄 负载均衡`、`实验剔除指定类型`、`代理节点 DNS 使用 TCP`、`代理节点 DNS 使用国内`、`UDP节点平铺`、`开启Sniffer`、`代理组interval改为5`；需要这些开关时用 full 版。
 
 <a id="inbound"></a>
 
@@ -81,7 +81,7 @@ lite 版不含以下 8 个开关：`🔄 负载均衡`、`使用AIsouler直连�
 `mihomo.yaml` 是本分支的基准配置模板，不含任何节点，不可直接使用。与 `main` 的差异：
 
 - DNS 条目按 meow 形式改写（见下「meow 适配差异」）；
-- 规则集 provider 的 `path-in-bundle`（39 处），含 AIsouler 直连规则的 provider 工厂函数生成的那一处；
+- 规则集 provider 的 `path-in-bundle`（39 处）；
 - 顶层 `etag-support`；
 - DNS 的 `cache-algorithm` 与 `respect-rules`；
 - 代理组的 `default-selected` 与 `max-failed-times`；
@@ -204,7 +204,7 @@ lite 版不含以下 8 个开关：`🔄 负载均衡`、`使用AIsouler直连�
   - 四种剔除（`剔除≥2x`、`剔除≤0.5x`、`剔除免费`、`实验剔除指定类型`）执行前预扫 `dialer-proxy`：被指向的节点与自带 `dialer-proxy` 的节点一律不剔除
 - **DNS**：动态合并出 `dns.proxy-server-nameserver-policy`（模板不预置该键，以脚本计算结果为准），细节见下方流程图。
 
-- **开关**：全部开关统一在脚本顶部的 `SWITCHES` 表中编辑，共 45 个，与 `main` 的 45 个对应（23 个策略组开关与 22 个功能开关，其中 `国内DNS改用明文` 对应 `main` 的 `国内DNS改用系统`），只是改值位置不同。本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs`。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
+- **开关**：全部开关统一在脚本顶部的 `SWITCHES` 表中编辑，共 44 个，与 `main` 的 44 个对应（23 个策略组开关与 21 个功能开关，其中 `国内DNS改用明文` 对应 `main` 的 `国内DNS改用系统`），只是改值位置不同。本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs`。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
 
 <a id="provider-scope"></a>
 
@@ -224,7 +224,7 @@ lite 版不含以下 8 个开关：`🔄 负载均衡`、`使用AIsouler直连�
 
 ### 🗂 代理组与开关（脚本合并后）
 
-本分支的开关与 `main` 对应：23 个策略组开关、由功能开关控制存在形态的组、17 个纯功能开关，名称与默认值均与 `main` 一致，唯一例外是 `国内DNS改用明文`（对应 `main` 的 `国内DNS改用系统`，因 meow 没有 system 解析器而单独命名，见下方开关表），只是改值位置从 `ruleOptionsEnable` 换成 `SWITCHES` 表。
+本分支的开关与 `main` 对应：23 个策略组开关、由功能开关控制存在形态的组、16 个纯功能开关，名称与默认值均与 `main` 一致，唯一例外是 `国内DNS改用明文`（对应 `main` 的 `国内DNS改用系统`，因 meow 没有 system 解析器而单独命名，见下方开关表），只是改值位置从 `ruleOptionsEnable` 换成 `SWITCHES` 表。
 
 **策略组开关（23 个）**
 
@@ -279,7 +279,7 @@ lite 版不含以下 8 个开关：`🔄 负载均衡`、`使用AIsouler直连�
 </tbody>
 </table>
 
-**不对应任何策略组的纯功能开关（16 个）**
+**不对应任何策略组的纯功能开关（15 个）**
 
 <table width="100%">
 <thead>
@@ -302,7 +302,6 @@ lite 版不含以下 8 个开关：`🔄 负载均衡`、`使用AIsouler直连�
 <tr><td><code>UDP节点平铺</code></td><td>关闭</td><td>关闭时不做任何处理；开启时在 <code>MATCH,🌍 PROXY</code> 之后平铺订阅顶层节点中明确写了 <code>udp: true</code> 的节点，各生成一条 <code>MATCH,&lt;节点名&gt;</code>，供 UDP 请求在 🌍 PROXY 当前节点不支持 UDP 时继续向下命中；仍无可用节点时由其后的 <code>NETWORK,UDP,REJECT</code> 拒绝</td></tr>
 <tr><td><code>开启Sniffer</code></td><td>关闭</td><td>关闭时直接从输出配置中删除整个 <code>sniffer</code> 字段（不是改为 <code>enable: false</code>），嗅探行为交由内核或客户端默认值决定；开启时保留模板中的 <code>sniffer</code> 配置</td></tr>
 <tr><td><code>代理组interval改为5</code></td><td>关闭</td><td>关闭时不做任何处理，代理组 <code>interval</code> 保持 300；开启时将模板代理组（自动选择与 3 个负载均衡组）及国家/地区生成子组（自动选择、自动回退、负载均衡）的 <code>interval</code> 改为 5；不改其他 <code>interval</code></td></tr>
-<tr><td><code>使用AIsouler直连规则</code></td><td>关闭</td><td>关闭时不做任何处理；开启时参照 <a href="https://github.com/AIsouler/MyClash">AIsouler/MyClash</a> 改写国内直连（规则集均取自 bett-rules）：直连段最前为 <code>private</code>（bett <code>geosite/private</code>），国内域名改用 <code>geolocation-cn</code>、<code>games_cn</code>、<code>synology</code>、<code>nvidia_cn</code>、<code>apple_cn</code>、<code>microsoft_cn</code> 及 3 条 MyClash 字面直连；<code>cn_ip</code>、<code>private_ip</code> 不加 <code>no-resolve</code>，放在 <code>MATCH</code> 之前兜底；删除 echs、cn-additional、DustinWin 国内集及部分字面直连；DNS 服务器不变，<code>fake-ip-filter</code>、<code>skip-domain</code> 与 <code>nameserver-policy</code> 的国内部分改为 <code>cn</code>（<code>geosite/cn</code>）；UDP 阻断规则（含 <code>QUIC阻断</code>）的国内排除改为 <code>NOT(OR(cn, cn_ip))</code>，保留 <code>NOT games</code></td></tr>
 </tbody>
 </table>
 
