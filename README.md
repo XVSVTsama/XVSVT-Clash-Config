@@ -48,6 +48,8 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-rs%2Fmeow%2Ftun/script_override_lite.js
 ```
 
+lite 版不含以下 8 个开关：`🔄 负载均衡`、`使用AIsouler直连规则`、`实验剔除指定类型`、`代理节点 DNS 使用 TCP`、`代理节点 DNS 使用国内`、`UDP节点平铺`、`开启Sniffer`、`代理组interval改为5`；需要这些开关时用 full 版。
+
 <a id="inbound"></a>
 
 <br>
@@ -202,7 +204,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
   - 四种剔除（`剔除≥2x`、`剔除≤0.5x`、`剔除免费`、`实验剔除指定类型`）执行前预扫 `dialer-proxy`：被指向的节点与自带 `dialer-proxy` 的节点一律不剔除
 - **DNS**：动态合并出 `dns.proxy-server-nameserver-policy`（模板不预置该键，以脚本计算结果为准），细节见下方流程图。
 
-- **开关**：全部开关统一在脚本顶部的 `SWITCHES` 表中编辑，共 45 个，与 `main` 的 45 个相同（23 个策略组开关与 22 个功能开关），只是改值位置不同。本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs`。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
+- **开关**：全部开关统一在脚本顶部的 `SWITCHES` 表中编辑，共 45 个，与 `main` 的 45 个对应（23 个策略组开关与 22 个功能开关，其中 `国内DNS改用明文` 对应 `main` 的 `国内DNS改用系统`），只是改值位置不同。本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs`。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
 
 <a id="provider-scope"></a>
 
@@ -222,7 +224,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 
 ### 🗂 代理组与开关（脚本合并后）
 
-本分支的开关与 `main` 完全相同：23 个策略组开关、由功能开关控制存在形态的组、17 个纯功能开关，名称与默认值均与 `main` 一致，只是改值位置从 `ruleOptionsEnable` 换成 `SWITCHES` 表。
+本分支的开关与 `main` 对应：23 个策略组开关、由功能开关控制存在形态的组、17 个纯功能开关，名称与默认值均与 `main` 一致，唯一例外是 `国内DNS改用明文`（对应 `main` 的 `国内DNS改用系统`，因 meow 没有 system 解析器而单独命名，见下方开关表），只是改值位置从 `ruleOptionsEnable` 换成 `SWITCHES` 表。
 
 **策略组开关（23 个）**
 
@@ -472,6 +474,7 @@ venn-beta
 - 本分支的内核侧结论已用 meow 官方 v0.30.0 二进制的 `-t` 校验（YAML 与脚本两种生成物）；客户端与模块侧的实际运行没有实机验证。
 - 管理 API 默认绑定所有网络接口，部署前请限制访问范围并更换强随机密钥。
 - `实验剔除指定类型` 的协议表默认取值全为 false，等效于不生效，需用户手动调整相关取值才起作用；若已实际使用该功能，后续更新脚本前请先自行记录当前取值，获取新版脚本后再改回。
+- 本仓库没有计划安排链式代理，需要链式代理的用户请自行安排。
 
 <a id="disclaimer"></a>
 
