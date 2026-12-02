@@ -79,7 +79,7 @@ lite 版不含以下 7 个开关：`🔄 负载均衡`、`实验剔除指定类�
 
 <br>
 
-`mihomo.yaml` 是本分支的基准配置模板，不含任何节点，不可直接使用。与 `main` 的差异：入站方面，没有顶层 `tun`、不设 `listeners`，也不定义端口入站五项（`port`、`socks-port`、`mixed-port`、`authentication`、`skip-auth-prefixes`）；另按 Concord 的支持面删除字段：规则集 provider 的 `path-in-bundle`（39 处）、顶层 `external-ui`、`external-ui-name`、`external-ui-url` 与 `etag-support`。其余分流组、规则、规则集与 DNS 与 `main` 逐项相同。
+`mihomo.yaml` 是本分支的基准配置模板，不含任何节点，不可直接使用。与 `main` 的差异：入站方面，没有顶层 `tun`、不设 `listeners`，也不定义端口入站五项（`port`、`socks-port`、`mixed-port`、`authentication`、`skip-auth-prefixes`）；另按 Concord 的支持面删除字段：规则集 provider 的 `path-in-bundle`（41 处）、顶层 `external-ui`、`external-ui-name`、`external-ui-url` 与 `etag-support`。其余分流组、规则、规则集与 DNS 与 `main` 逐项相同。
 
 ### Concord 与 mihomo 的已知差异
 
