@@ -138,7 +138,6 @@ const QUIC_REMOVED_NAMESERVER_POLICY_KEYS = new Set([
   'rule-set:TikTok',
 ]);
 
-const EBPF_SHARED_IFACE_SPEC = "boxebpf0";
 const TEMPLATE = {
   "mode": "rule",
   "find-process-mode": "strict",
@@ -201,13 +200,6 @@ const TEMPLATE = {
       "local": {
         "data-plane": "cgroup",
         "dns-mode": "respect_policy",
-        "ipv6": true,
-        "bypass-private-address": true
-      },
-      "shared": {
-        "data-plane": "packet_rewrite",
-        "dns-mode": "respect_policy",
-        "interface": [],
         "ipv6": true,
         "bypass-private-address": true
       }
@@ -3238,33 +3230,18 @@ function removeUnusedRuleProviders(result) {
   });
 }
 
-function splitEbpfSharedIfaces(spec) {
-  return String(spec).split(',').map((name) => name.trim()).filter(Boolean);
-}
 function applyEbpfListener(result) {
-  const sharedIfaces = splitEbpfSharedIfaces(EBPF_SHARED_IFACE_SPEC);
-  const ifaces = sharedIfaces.length > 0 ? sharedIfaces : ['boxebpf0'];
   (result.listeners || []).forEach((listener) => {
     if (!listener || listener.type !== 'ebpf') return;
     delete listener.mode;
-    const previous = listener.shared || {};
     listener.local = Object.assign({}, listener.local, {
       'data-plane': listener.local && listener.local['data-plane'] === 'tc' ? 'tc' : 'cgroup',
       'dns-mode': (listener.local && listener.local['dns-mode']) || 'respect_policy',
       ipv6: !(listener.local && listener.local.ipv6 === false),
       'bypass-private-address': !(listener.local && listener.local['bypass-private-address'] === false)
     });
-    listener.shared = {
-      'data-plane': previous['data-plane'] === 'socket_assign' ? 'socket_assign' : 'packet_rewrite',
-      'dns-mode': previous['dns-mode'] || 'respect_policy',
-      interface: ifaces,
-      ipv6: previous.ipv6 !== false,
-      'bypass-private-address': previous['bypass-private-address'] !== false
-    };
-    [listener.local, listener.shared].forEach((role) => {
-      delete role.enable;
-      delete role.enabled;
-    });
+    delete listener.local.enable;
+    delete listener.local.enabled;
   });
 }
 
@@ -3433,7 +3410,7 @@ function main(config, profileName) {
   if (Array.isArray(result.listeners)) {
     result.listeners.forEach((listener) => {
       if (!listener || listener.type !== 'ebpf') return;
-      ['local', 'shared'].forEach((role) => {
+      ['local'].forEach((role) => {
         if (listener[role] && typeof listener[role] === 'object') {
           listener[role].ipv6 = keepIPv6;
         }

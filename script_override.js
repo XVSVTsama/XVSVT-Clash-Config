@@ -16,7 +16,7 @@
  *
  *  eBPF 入站：
  *    tun 收敛为 { enable: false }，其余 TUN 字段全部删除；入站由 listeners 的 ebpf 项提供
- *    （local 走 cgroup，shared 走 packet_rewrite）。字段 schema 以 liuran001/mihomo 的
+ *    （本机流量走 cgroup）。字段 schema 以 liuran001/mihomo 的
  *    docs/ebpf-inbound.md 为准，内核同样用该仓库的 -ebpf 构建；实现上游是 TanakaLun/mihomo
  *    的 ebpf-inbound 分支，数据面库为 CHIZI-0618/sing-ebpf。
  *    enable 与 exclude-uid 由客户端注入，脚本只写角色参数；预留段由内核内置强制放行，
@@ -252,11 +252,6 @@ const QUIC_REMOVED_NAMESERVER_POLICY_KEYS = new Set([
 // 标准模板配置（mihomo.yaml 的 JSON 表示），及其派生的开关辅助常量
 // ============================================================================
 
-// eBPF 共享接管：下联接口由客户端的生命周期脚本在每次启动前自动写入，
-// 支持 "wlan0"、"wlan0,ap_br_wlan0" 这类逗号分隔写法；没有下联时用空转 dummy 网卡占位。
-// 字段语义见 https://github.com/liuran001/mihomo 的 docs/ebpf-inbound.md 的 shared.interface。
-const EBPF_SHARED_IFACE_SPEC = "boxebpf0";
-
 const TEMPLATE = {
   "mode": "rule",
   "find-process-mode": "strict",
@@ -324,13 +319,6 @@ const TEMPLATE = {
       "local": {
         "data-plane": "cgroup",
         "dns-mode": "respect_policy",
-        "ipv6": true,
-        "bypass-private-address": true
-      },
-      "shared": {
-        "data-plane": "packet_rewrite",
-        "dns-mode": "respect_policy",
-        "interface": [],
         "ipv6": true,
         "bypass-private-address": true
       }
@@ -4224,47 +4212,24 @@ function removeUnusedRuleProviders(result) {
 // ============================================================================
 
 // ============================================================================
-// eBPF 入站：下联接口由 iface-auto.sh 自动识别后写入 EBPF_SHARED_IFACE_SPEC
+// eBPF 入站：只声明 local 角色（本机流量走 cgroup）
 // ----------------------------------------------------------------------------
-// mihomo 的校验（listener/config/ebpf.go + sing_ebpf/config.go）要求：
-//   - shared 启用时 interface 必须非空、不能含 lo；
-//   - shared 关闭时不能残留 dns-mode / ipv6 / bypass-private-address / interface。
-// 但 boxctl 在 ebpf 模式下总会给 shared 补 ipv6，关闭 shared 就会撞上第二条校验。
-// 所以这里始终开启 shared：没有下联时由 iface-auto.sh 创建一个空转的 dummy 网卡
-// （boxebpf0）挂上去，既满足校验，又不会真的接管任何流量。
+// 角色参数写在这里；enable 与 exclude-uid 由客户端按实际应用名单注入。
 // ============================================================================
-function splitEbpfSharedIfaces(spec) {
-  return String(spec).split(',').map((name) => name.trim()).filter(Boolean);
-}
-
 function applyEbpfListener(result) {
-  const sharedIfaces = splitEbpfSharedIfaces(EBPF_SHARED_IFACE_SPEC);
-  const ifaces = sharedIfaces.length > 0 ? sharedIfaces : ['boxebpf0'];
   result.listeners.forEach((listener) => {
     if (listener.type !== 'ebpf') {
       return;
     }
-    // mode 与 local.enable / shared.enable 互斥：只给角色参数，
-    // enable 与 exclude-uid 由 boxctl 按 App 设置注入。
     delete listener.mode;
-    const previous = listener.shared || {};
     listener.local = Object.assign({}, listener.local, {
       'data-plane': listener.local && listener.local['data-plane'] === 'tc' ? 'tc' : 'cgroup',
       'dns-mode': (listener.local && listener.local['dns-mode']) || 'respect_policy',
       ipv6: !(listener.local && listener.local.ipv6 === false),
       'bypass-private-address': !(listener.local && listener.local['bypass-private-address'] === false)
     });
-    listener.shared = {
-      'data-plane': previous['data-plane'] === 'socket_assign' ? 'socket_assign' : 'packet_rewrite',
-      'dns-mode': previous['dns-mode'] || 'respect_policy',
-      interface: ifaces,
-      ipv6: previous.ipv6 !== false,
-      'bypass-private-address': previous['bypass-private-address'] !== false
-    };
-    [listener.local, listener.shared].forEach((role) => {
-      delete role.enable;
-      delete role.enabled;
-    });
+    delete listener.local.enable;
+    delete listener.local.enabled;
   });
 }
 
@@ -4478,7 +4443,7 @@ function main(config, profileName) {
       if (!listener || listener.type !== 'ebpf') {
         return;
       }
-      ['local', 'shared'].forEach((role) => {
+      ['local'].forEach((role) => {
         if (listener[role] && typeof listener[role] === 'object') {
           listener[role].ipv6 = keepIPv6;
         }
