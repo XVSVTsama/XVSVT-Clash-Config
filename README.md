@@ -189,9 +189,9 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 <tr><td><strong>main</strong></td><td>顶层 <code>tun</code></td><td>MetaCubeX/<br>mihomo</td><td><a href="https://github.com/appshubcc/Bettbox">Bettbox</a></td></tr>
 <tr><td><strong>not-any-listener</strong></td><td>无内置入站</td><td>MetaCubeX/<br>mihomo</td><td><a href="https://github.com/appshubcc/Bettbox">Bettbox</a></td></tr>
 <tr><td><strong>not-any-listener<br>(Flclash/concord)</strong></td><td>无内置入站</td><td>concord-net/<br>concord</td><td><a href="https://github.com/chen08209/FlClash">FlClash</a></td></tr>
-<tr><td><strong>MetaCubeX/mihomo/<br>listener(TUN)</strong></td><td><code>listeners.tun-in</code></td><td>MetaCubeX/<br>mihomo</td><td><a href="https://t.me/zero_o0">BoxProxy</a></td></tr>
-<tr><td><strong>MetaCubeX/mihomo/<br>listener(Tproxy)</strong></td><td><code>listeners.tproxy-in</code></td><td>MetaCubeX/<br>mihomo</td><td><a href="https://t.me/zero_o0">BoxProxy</a></td></tr>
-<tr><td><strong>liuran001/mihomo/<br>listener(eBPF)</strong></td><td><code>listeners.ebpf-in</code></td><td>liuran001/<br>mihomo</td><td><a href="https://t.me/zero_o0">BoxProxy</a></td></tr>
+<tr><td><strong>MetaCubeX/mihomo/<br>listener(TUN)</strong></td><td><code>listeners.tun-in</code></td><td>MetaCubeX/<br>mihomo</td><td>—</td></tr>
+<tr><td><strong>MetaCubeX/mihomo/<br>listener(Tproxy)</strong></td><td><code>listeners.tproxy-in</code></td><td>MetaCubeX/<br>mihomo</td><td>—</td></tr>
+<tr><td><strong>liuran001/mihomo/<br>listener(eBPF)</strong></td><td><code>listeners.ebpf-in</code></td><td>liuran001/<br>mihomo</td><td>—</td></tr>
 <tr><td><strong>concord-net/<br>concord/tun</strong></td><td>顶层 <code>tun</code></td><td>concord-net/<br>concord</td><td><a href="https://github.com/chen08209/FlClash">FlClash</a></td></tr>
 <tr><td><strong>meow-rs/meow/<br>listener(TUN)</strong></td><td><code>listeners.tun-in</code></td><td>meow-rs/<br>meow</td><td><a href="https://github.com/meow-rs/meow-android">Meow</a></td></tr>
 <tr><td><strong>meow-rs/meow/<br>listener(Tproxy)</strong></td><td><code>listeners.tproxy-in</code></td><td>meow-rs/<br>meow</td><td><a href="https://github.com/meow-rs/meow-android">Meow</a></td></tr>
@@ -531,7 +531,6 @@ venn-beta
 
 ### 安卓 root 模块
 
-- [BoxProxy / Box for Root](https://t.me/zero_o0)
 - [CHIZI-0618/box4magisk](https://github.com/CHIZI-0618/box4magisk)
 - [CHIZI-0618/AndroidTProxyShell](https://github.com/CHIZI-0618/AndroidTProxyShell)
 - [taamarin/box_for_magisk](https://github.com/taamarin/box_for_magisk)
