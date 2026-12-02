@@ -381,7 +381,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 </tbody>
 </table>
 
-**同样不在 `policyGroupOptions`、也不对应任何策略组的开关（16 个）**
+**同样不在 `policyGroupOptions`、也不对应任何策略组的开关（17 个）**
 
 <table width="100%">
 <thead>
@@ -419,11 +419,11 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 <tr><td><strong>A2</strong> 模板内无开关的组（🌍 PROXY）</td><td>0</td><td>1</td><td>有，JS 内模板的 🌍 PROXY 组自带</td><td>❌</td><td>否</td></tr>
 <tr><td><strong>B1</strong> 注入整组、开关图标＝组图标（SKK、国家/地区、入口解析）</td><td>3</td><td>6</td><td>有，写在各注入组的定义处（SKK 段、国家/地区段、入口解析处）</td><td>有，开关项里内联同一张图</td><td>是，三对</td></tr>
 <tr><td><strong>B2</strong> 注入整组、开关图标≠组图标（TGDC）</td><td>1</td><td>4</td><td>有，写在 TGDC 组的定义处（三个 DC 组各一张国旗，兜底沿用 Telegram 组图标）</td><td>有，开关项里用 Telegram 标</td><td>否</td></tr>
-<tr><td><strong>C</strong> 纯功能开关（只在开关面板）</td><td>16</td><td>16</td><td>❌</td><td>有，集中在功能开关图标表，开关项引用</td><td>是，三对</td></tr>
+<tr><td><strong>C</strong> 纯功能开关（只在开关面板）</td><td>17</td><td>17</td><td>❌</td><td>有，集中在功能开关图标表，开关项引用</td><td>是，三对</td></tr>
 </tbody>
 </table>
 
-> 代码内图标处数 51 ｜ 图标数 45 ｜ 重复对数 6
+> 代码内图标处数 52 ｜ 图标数 46 ｜ 重复对数 6
 
 > **关于客户端**：这套图形化开关由 Bettbox 原生支持——脚本开头的 `Compatible_With_Bettbox` 声明就是给 Bettbox 识别用的。换到其他客户端分两种情况：
 >

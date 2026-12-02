@@ -1841,6 +1841,10 @@ const serviceConfigs = TEMPLATE['proxy-groups']
     {
       name: '代理组interval改为5',
       icon: FEATURE_SWITCH_ICONS['代理组interval改为5']
+    },
+    {
+      name: '国内DNS改用系统',
+      icon: FEATURE_SWITCH_ICONS['国内DNS改用系统']
     }
   ]);
 
