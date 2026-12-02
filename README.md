@@ -81,7 +81,7 @@ lite 版不含以下 7 个开关：`🔄 负载均衡`、`实验剔除指定类�
 `mihomo.yaml` 是本分支的基准配置模板，不含任何节点，不可直接使用。与 `main` 的差异：
 
 - DNS 条目按 meow 形式改写（见下「meow 适配差异」）；
-- 规则集 provider 的 `path-in-bundle`（39 处）；
+- 规则集 provider 的 `path-in-bundle`（41 处）；
 - 顶层 `etag-support`；
 - DNS 的 `cache-algorithm` 与 `respect-rules`；
 - 代理组的 `default-selected` 与 `max-failed-times`；
