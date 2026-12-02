@@ -122,7 +122,6 @@ const SWITCHES = {
   '关闭FCM直连': false,
   'TGDC实验分流': false,
   '使用SKK广告拦截': false,
-  '使用AIsouler直连规则': false,
   '国家/地区分组': false,
   '剔除≥2x': false,
   '剔除≤0.5x': false,
@@ -2947,165 +2946,6 @@ function applySkkAdBlock(result) {
   result.rules.splice(insertRuleIndex, 0, ...SKK_RULES);
 }
 
-// ============================================================================
-// AIsouler 直连规则（仅在 SWITCHES['使用AIsouler直连规则'] 为 true 时生效）
-// 参照 AIsouler/MyClash 的国内直连写法，规则集均取自 appshubcc/bett-rules。
-// 只按模板中的原字符串定位与替换；模板改动后需同步修改这里的常量。
-// ============================================================================
-const AISOULER_BETT_BASE = 'https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo';
-
-function buildAisoulerProvider(name, behavior, geoPath) {
-  return {
-    type: 'http',
-    interval: 86400,
-    behavior,
-    format: 'mrs',
-    url: `${AISOULER_BETT_BASE}/${geoPath}`,
-    path: `./ruleset/${name}.mrs`,
-  };
-}
-
-// 这些规则集插在 geolocation-cn 之后；private 直接替换原 Loyalsoldier 定义。
-const AISOULER_RULE_PROVIDERS = {
-  games_cn: buildAisoulerProvider('games_cn', 'domain', 'geosite/category-games@cn.mrs'),
-  synology: buildAisoulerProvider('synology', 'domain', 'geosite/synology.mrs'),
-  nvidia_cn: buildAisoulerProvider('nvidia_cn', 'domain', 'geosite/nvidia@cn.mrs'),
-  apple_cn: buildAisoulerProvider('apple_cn', 'domain', 'geosite/apple@cn.mrs'),
-  microsoft_cn: buildAisoulerProvider('microsoft_cn', 'domain', 'geosite/microsoft@cn.mrs'),
-  cn: buildAisoulerProvider('cn', 'domain', 'geosite/cn.mrs'),
-  cn_ip: buildAisoulerProvider('cn_ip', 'ipcidr', 'geoip/cn.mrs'),
-  private_ip: buildAisoulerProvider('private_ip', 'ipcidr', 'geoip/private.mrs')
-};
-const AISOULER_PRIVATE_PROVIDER = buildAisoulerProvider('private', 'domain', 'geosite/private.mrs');
-
-// UDP 阻断规则（WebRTC，以及 QUIC阻断 生成的 443 规则）中的国内排除。
-// 保留 NETWORK,UDP 与 DST-PORT 子串，关闭WebRTC阻断 的识别不受影响。
-const AISOULER_OLD_UDP_EXCLUSION =
-  '(NOT,((RULE-SET,geolocation-cn))),' +
-  '(NOT,((RULE-SET,cn-additional))),' +
-  '(NOT,((RULE-SET,apple-cn))),' +
-  '(NOT,((RULE-SET,microsoft-cn))),' +
-  '(NOT,((RULE-SET,games-cn))),';
-const AISOULER_NEW_UDP_EXCLUSION =
-  '(NOT,((OR,((RULE-SET,cn),(RULE-SET,cn_ip,no-resolve))))),';
-
-// 从直连段删除的规则（被新规则集取代，或按用户决定删除的字面直连）。
-const AISOULER_REMOVED_RULES = new Set([
-  'DOMAIN-SUFFIX,alipayeshop.com,DIRECT',
-  'RULE-SET,echs_direct_ip,DIRECT,no-resolve',
-  'RULE-SET,cn-additional,DIRECT',
-  'RULE-SET,apple-cn,DIRECT',
-  'RULE-SET,microsoft-cn,DIRECT',
-  'RULE-SET,games-cn,DIRECT',
-  'DOMAIN-SUFFIX,ac.cn,DIRECT',
-  'DOMAIN-SUFFIX,xdf.cn,DIRECT',
-  'RULE-SET,private,DIRECT,no-resolve',
-  'DOMAIN-WILDCARD,*.deepseek.com,DIRECT',
-  'DOMAIN-WILDCARD,*.portal101.cn,DIRECT'
-]);
-// 替换原 geolocation-cn 直连规则所在位置。
-const AISOULER_DIRECT_RULES = [
-  'RULE-SET,geolocation-cn,DIRECT',
-  'RULE-SET,games_cn,DIRECT',
-  'RULE-SET,synology,DIRECT',
-  'RULE-SET,nvidia_cn,DIRECT',
-  'RULE-SET,apple_cn,DIRECT',
-  'RULE-SET,microsoft_cn,DIRECT',
-  'DOMAIN,fsend.cn,DIRECT',
-  'DOMAIN,international-gfe.download.nvidia.com,DIRECT',
-  'DOMAIN-SUFFIX,ctaiot.com,DIRECT'
-];
-// 直连段最前（各类 reject 之后）。
-const AISOULER_PRIVATE_RULE = 'RULE-SET,private,DIRECT';
-// MATCH 之前兜底；不加 no-resolve，未命中的域名会解析一次后按 IP 匹配。
-const AISOULER_FALLBACK_IP_RULES = [
-  'RULE-SET,cn_ip,DIRECT',
-  'RULE-SET,private_ip,DIRECT'
-];
-
-// fake-ip-filter 与 sniffer.skip-domain 中被 cn 取代或删除的条目。
-const AISOULER_REMOVED_DOMAIN_FILTERS = new Set([
-  'rule-set:cn-additional',
-  'rule-set:apple-cn',
-  'rule-set:microsoft-cn',
-  'rule-set:games-cn',
-  '+.alipayeshop.com'
-]);
-const AISOULER_OLD_CN_POLICY = 'rule-set:geolocation-cn,cn-additional,apple-cn,microsoft-cn,games-cn';
-
-function replaceAisoulerDomainFilters(list) {
-  if (!Array.isArray(list)) return list;
-  return list
-    .filter((entry) => !AISOULER_REMOVED_DOMAIN_FILTERS.has(entry))
-    .map((entry) => (entry === 'rule-set:geolocation-cn' ? 'rule-set:cn' : entry));
-}
-
-function applyAisoulerDirectRules(result) {
-  if (SWITCHES['使用AIsouler直连规则'] !== true) {
-    return;
-  }
-
-  // 规则集：private 原位替换定义，新规则集插在 geolocation-cn 之后；
-  // 不再被引用的旧规则集由 removeUnusedRuleProviders 清理。
-  const originalProviders = result['rule-providers'] || {};
-  const providers = {};
-  Object.keys(originalProviders).forEach((name) => {
-    providers[name] = name === 'private' ? deepClone(AISOULER_PRIVATE_PROVIDER) : originalProviders[name];
-    if (name === 'geolocation-cn') {
-      Object.assign(providers, deepClone(AISOULER_RULE_PROVIDERS));
-    }
-  });
-  result['rule-providers'] = providers;
-
-  // 规则：先改 UDP 阻断的国内排除，再删旧直连，最后插入新直连与兜底。
-  if (Array.isArray(result.rules)) {
-    let rules = result.rules
-      .map((rule) =>
-        typeof rule === 'string' ? rule.replace(AISOULER_OLD_UDP_EXCLUSION, AISOULER_NEW_UDP_EXCLUSION) : rule
-      )
-      .filter((rule) => !AISOULER_REMOVED_RULES.has(rule));
-
-    const cnIndex = rules.indexOf('RULE-SET,geolocation-cn,DIRECT');
-    if (cnIndex >= 0) {
-      rules.splice(cnIndex, 1, ...AISOULER_DIRECT_RULES);
-    }
-    const ghProxyIndex = rules.indexOf('DOMAIN,gh-proxy.com,DIRECT');
-    if (ghProxyIndex >= 0) {
-      rules.splice(ghProxyIndex, 0, AISOULER_PRIVATE_RULE);
-    }
-    const matchIndex = rules.findIndex((rule) => typeof rule === 'string' && rule.startsWith('MATCH,'));
-    if (matchIndex >= 0) {
-      rules.splice(matchIndex, 0, ...AISOULER_FALLBACK_IP_RULES);
-    }
-    result.rules = rules;
-  }
-
-  // DNS：fake-ip-filter 与 nameserver-policy 的国内部分改用 cn，DNS 服务器不变。
-  const dns = result.dns;
-  if (dns && typeof dns === 'object') {
-    dns['fake-ip-filter'] = replaceAisoulerDomainFilters(dns['fake-ip-filter']);
-    const policy = dns['nameserver-policy'];
-    if (policy && typeof policy === 'object' && Object.prototype.hasOwnProperty.call(policy, AISOULER_OLD_CN_POLICY)) {
-      const renamedPolicy = {};
-      Object.keys(policy).forEach((key) => {
-        renamedPolicy[key === AISOULER_OLD_CN_POLICY ? 'rule-set:cn' : key] = policy[key];
-      });
-      dns['nameserver-policy'] = renamedPolicy;
-    }
-  }
-
-  // Sniffer：开启Sniffer 关闭时 sniffer 已被删除，这里不再处理。
-  const sniffer = result.sniffer;
-  if (sniffer && typeof sniffer === 'object') {
-    sniffer['skip-domain'] = replaceAisoulerDomainFilters(sniffer['skip-domain']);
-    if (Array.isArray(sniffer['skip-dst-address'])) {
-      sniffer['skip-dst-address'] = sniffer['skip-dst-address'].flatMap((entry) =>
-        entry === 'rule-set:echs_direct_ip' ? ['rule-set:cn_ip', 'rule-set:private_ip'] : [entry]
-      );
-    }
-  }
-}
-
 // 只识别节点名称中明确标记的数值倍率（如 0.5x、2x、5×、x0.01、×0.5），不推断“高倍”等模糊标签；前缀式整数部分限两位数，避免 x264 一类编号被误读为倍率。
 function getExplicitProxyMultipliers(name) {
   if (typeof name !== 'string') return [];
@@ -4537,9 +4377,6 @@ function main(config, profileName) {
 
   // ---- 9.5 广告屏蔽组：在入口组之后，按共享优先级定位。 ----
   applySkkAdBlock(result);
-
-  // ---- 9.6 AIsouler 直连规则：在 SKK 之后执行，覆盖 QUIC阻断 生成的 UDP 规则。 ----
-  applyAisoulerDirectRules(result);
 
   // ---- 10. 代理节点 DNS 使用 TCP：最后补协议，保留前序合并、hosts 与出口选择结果。 ----
   applyProxyDnsTcp(result);
