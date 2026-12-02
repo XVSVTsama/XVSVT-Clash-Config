@@ -2690,6 +2690,10 @@ function getExplicitProxyMultipliers(name) {
   for (const match of suffixMatches) multipliers.push(Number(match[1]));
   const prefixMatches = name.matchAll(/(?:^|[^A-Za-z0-9_.])[x×]\s*(\d{1,2}(?:\.\d+)?|\d+\.\d+)(?!\d)(?!\.\d)(?![A-Za-z_])/giu);
   for (const match of prefixMatches) multipliers.push(Number(match[1]));
+  const chineseSuffixMatches = name.matchAll(/(?:^|[^A-Za-z0-9_.])(\d+(?:\.\d+)?)\s*(?:倍率|倍数|倍)(?![A-Za-z0-9_速])/giu);
+  for (const match of chineseSuffixMatches) multipliers.push(Number(match[1]));
+  const chinesePrefixMatches = name.matchAll(/(?:倍率|倍数)[：:=]?\s*(\d+(?:\.\d+)?)(%|％)?(?!\d)(?!\.\d)/gu);
+  for (const match of chinesePrefixMatches) multipliers.push(match[2] ? Number(match[1]) / 100 : Number(match[1]));
   return multipliers;
 }
 
