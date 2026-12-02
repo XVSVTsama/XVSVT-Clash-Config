@@ -414,14 +414,6 @@ venn-beta
 - [Concord](https://github.com/concord-net/concord)
 - [meow](https://github.com/meow-rs/meow-rs)
 
-### 安卓 root 模块
-
-- [CHIZI-0618/box4magisk](https://github.com/CHIZI-0618/box4magisk)
-- [CHIZI-0618/AndroidTProxyShell](https://github.com/CHIZI-0618/AndroidTProxyShell)
-- [taamarin/box_for_magisk](https://github.com/taamarin/box_for_magisk)
-
-后三者是 Box for Root 自述的启发与参考来源。
-
 ### 控制面板
 
 - [MetaCubeX/metacubexd](https://github.com/MetaCubeX/metacubexd)
