@@ -44,7 +44,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/liuran
 https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/liuran001%2Fmihomo%2Flistener%28eBPF%29/script_override_lite.js
 ```
 
-lite 版不含以下 8 个开关：`🔄 负载均衡`、`使用AIsouler直连规则`、`实验剔除指定类型`、`代理节点 DNS 使用 TCP`、`代理节点 DNS 使用国内`、`UDP节点平铺`、`开启Sniffer`、`代理组interval改为5`；需要这些开关时用 full 版。
+lite 版不含以下 7 个开关：`🔄 负载均衡`、`实验剔除指定类型`、`代理节点 DNS 使用 TCP`、`代理节点 DNS 使用国内`、`UDP节点平铺`、`开启Sniffer`、`代理组interval改为5`；需要这些开关时用 full 版。
 
 把该地址作为订阅的覆写脚本加载，网络模式选 eBPF，内核使用 [字段来源](#字段来源) 中的 `-ebpf` 构建；开关直接在脚本内的 `SWITCHES` 表中编辑。
 
@@ -65,7 +65,6 @@ lite 版不含以下 8 个开关：`🔄 负载均衡`、`使用AIsouler直连�
 | TUN | 仅保留 `enable: false`，不配置其他 TUN 字段 |
 | 内网与预留段 | `bypass-private-address: true` 放行私网；`0.0.0.0/8`、`224.0.0.0/4`、`240.0.0.0/4`、`ff00::/8` 由内核内置规则强制放行 |
 | 国内 IP | `listeners.bypass-rule-set` 引用 `echs_direct_ip`；命中目标由内核直接放行，不再经过规则段 |
-| `使用AIsouler直连规则` | 开启后，国内规则集与内核放行集一起使用 `cn_ip` |
 | fake-IP ICMP | `fakeip-icmp: reply`，由内核应答发往 fake-IP 的 ICMP Echo |
 | DNS 劫持 | 两个角色的 `dns-mode` 均为 `respect_policy`，按 UID／来源策略决定是否劫持 |
 | 共享下联 | `EBPF_SHARED_IFACE_SPEC` 记录下联网卡，并由 `applyEbpfListener()` 写入 `shared.interface`；无下联时用空转 dummy 占位 |
@@ -204,7 +203,7 @@ lite 版不含以下 8 个开关：`🔄 负载均衡`、`使用AIsouler直连�
   - 四种剔除（`降权或剔除≥2x`、`降权或剔除≤0.5x`、`降权或剔除免费`、`实验剔除指定类型`）执行前预扫 `dialer-proxy`：被指向的节点与自带 `dialer-proxy` 的节点一律不剔除；`自动选择改用Smart` 开启时，前三种的命中判定同样跳过这些受保护节点（不进入降权/升权集合）
 - **DNS**：动态合并出 `dns.proxy-server-nameserver-policy`（模板不预置该键，以脚本计算结果为准），细节见下方流程图。
 
-- **开关**：全部开关统一在脚本顶部的 `SWITCHES` 表中编辑，共 47 个——与 `main` 相同的 45 个（23 个策略组开关与 22 个功能开关）加本分支的 `禁用端口入站` 与 `自动选择改用Smart`（均已并入下方纯功能开关表）。脚本另行处理 eBPF listener（写入共享下联网卡、移除与客户端注入冲突的字段），见[入站配置](#inbound)。本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs` 。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
+- **开关**：全部开关统一在脚本顶部的 `SWITCHES` 表中编辑，共 46 个——与 `main` 相同的 44 个（23 个策略组开关与 21 个功能开关）加本分支的 `禁用端口入站` 与 `自动选择改用Smart`（均已并入下方纯功能开关表）。脚本另行处理 eBPF listener（写入共享下联网卡、移除与客户端注入冲突的字段），见[入站配置](#inbound)。本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs` 。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
 
 <a id="provider-scope"></a>
 
@@ -224,7 +223,7 @@ lite 版不含以下 8 个开关：`🔄 负载均衡`、`使用AIsouler直连�
 
 ### 🗂 代理组与开关（脚本合并后）
 
-本分支的开关与 `main` 的对应关系如下：23 个策略组开关、由功能开关控制存在形态的组、18 个纯功能开关（其中 17 个名称与默认值均与 `main` 相同，另加本分支的 `自动选择改用Smart`；三个筛选开关在本分支改名为 `降权或剔除≥2x`、`降权或剔除≤0.5x`、`降权或剔除免费`），只是改值位置从 `ruleOptionsEnable` 换成 `SWITCHES` 表；余下 1 个入站相关开关 `禁用端口入站` 已并入下方纯功能开关表。
+本分支的开关与 `main` 的对应关系如下：23 个策略组开关、由功能开关控制存在形态的组、17 个纯功能开关（其中 16 个名称与默认值均与 `main` 相同，另加本分支的 `自动选择改用Smart`；三个筛选开关在本分支改名为 `降权或剔除≥2x`、`降权或剔除≤0.5x`、`降权或剔除免费`），只是改值位置从 `ruleOptionsEnable` 换成 `SWITCHES` 表；余下 1 个入站相关开关 `禁用端口入站` 已并入下方纯功能开关表。
 
 **策略组开关（23 个）**
 
@@ -279,7 +278,7 @@ lite 版不含以下 8 个开关：`🔄 负载均衡`、`使用AIsouler直连�
 </tbody>
 </table>
 
-**不对应任何策略组的纯功能开关（18 个）**
+**不对应任何策略组的纯功能开关（17 个）**
 
 <table width="100%">
 <thead>
@@ -303,7 +302,6 @@ lite 版不含以下 8 个开关：`🔄 负载均衡`、`使用AIsouler直连�
 <tr><td><code>开启Sniffer</code></td><td>关闭</td><td>关闭时直接从输出配置中删除整个 <code>sniffer</code> 字段（不是改为 <code>enable: false</code>），嗅探行为交由内核或客户端默认值决定；开启时保留模板中的 <code>sniffer</code> 配置</td></tr>
 <tr><td><code>禁用端口入站</code></td><td>关闭</td><td>`禁用端口入站` 默认关闭，此时保留模板中的 HTTP、SOCKS、Mixed 端口与认证配置。开启后删除顶层 `port`、`socks-port`、`mixed-port`、`authentication`、`skip-auth-prefixes`；Mihomo 会把缺失端口按 `0` 处理并跳过对应监听器。`ebpf-in` listener 不受影响。</td></tr>
 <tr><td><code>代理组interval改为5</code></td><td>关闭</td><td>关闭时不做任何处理，代理组 <code>interval</code> 保持 300；开启时将模板代理组（自动选择与 3 个负载均衡组）及国家/地区生成子组（自动选择、自动回退、负载均衡）的 <code>interval</code> 改为 5；不改其他 <code>interval</code></td></tr>
-<tr><td><code>使用AIsouler直连规则</code></td><td>关闭</td><td>关闭时不做任何处理；开启时参照 <a href="https://github.com/AIsouler/MyClash">AIsouler/MyClash</a> 改写国内直连（规则集均取自 bett-rules）：直连段最前为 <code>private</code>（bett <code>geosite/private</code>），国内域名改用 <code>geolocation-cn</code>、<code>games_cn</code>、<code>synology</code>、<code>nvidia_cn</code>、<code>apple_cn</code>、<code>microsoft_cn</code> 及 3 条 MyClash 字面直连；<code>cn_ip</code>、<code>private_ip</code> 不加 <code>no-resolve</code>，放在 <code>MATCH</code> 之前兜底；删除 echs、cn-additional、DustinWin 国内集及部分字面直连；DNS 服务器不变，<code>fake-ip-filter</code>、<code>skip-domain</code> 与 <code>nameserver-policy</code> 的国内部分改为 <code>cn</code>（<code>geosite/cn</code>）；UDP 阻断规则（含 <code>QUIC阻断</code>）的国内排除改为 <code>NOT(OR(cn, cn_ip))</code>，保留 <code>NOT games</code></td></tr>
 <tr><td><code>自动选择改用Smart</code></td><td>关闭</td><td>关闭时不做任何处理；开启时把最终输出中所有 <code>type: url-test</code> 的代理组（模板的 <code>♻️ 自动选择</code> 与国家/地区子组 <code>· 自动选择</code>）改为 <code>type: smart</code>，并写入 <code>prefer-asn: true</code>、<code>uselightgbm: true</code>、<code>collectdata: true</code>、<code>sample-rate: 0.8</code>；<code>prefer-ipv6</code> 随 <code>IPv6优先</code> 开关、<code>prefer-udp</code> 随 <code>试开启节点UDP</code> 开关决定是否写入；<code>tolerance</code> 等原有字段原样保留。同时三个筛选开关（<code>降权或剔除≥2x</code>、<code>降权或剔除≤0.5x</code>、<code>降权或剔除免费</code>）不再删除节点，改为生成 smart 组的 <code>policy-priority</code>：命中已开启项判据的节点降权（系数 0.5），命中未开启项判据的节点升权（系数 1.5），三项全关时不生成、全开时只有降权；<code>实验剔除指定类型</code> 不受本开关影响，照旧删除节点。本开关仅适用于本分支的 liuran001 smart 内核，其他内核不支持 <code>smart</code> 类型</td></tr>
 </tbody>
 </table>
