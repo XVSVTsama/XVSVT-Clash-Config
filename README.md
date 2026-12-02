@@ -44,6 +44,8 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCu
 https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Flistener%28Tproxy%29/script_override_lite.js
 ```
 
+lite 版不含以下 8 个开关：`🔄 负载均衡`、`使用AIsouler直连规则`、`实验剔除指定类型`、`代理节点 DNS 使用 TCP`、`代理节点 DNS 使用国内`、`UDP节点平铺`、`开启Sniffer`、`代理组interval改为5`；需要这些开关时用 full 版。
+
 把该地址作为订阅的覆写脚本加载，网络模式选 tproxy；开关直接在脚本内的 `SWITCHES` 表中编辑。
 
 <a id="inbound"></a>
@@ -66,7 +68,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCu
 ### 已知约束
 
 - 把流量送到 `tproxy-in` 的 TPROXY / REDIRECT 规则由客户端或系统侧建立；规则缺失时 listener 收不到流量。
-- `tun` 未启用；`TUN MTU改为9000`、`开启端点独立NAT` 两个开关仍会写入 `tun` 字段，但不会产生作用。
+- `tun` 未启用；本分支脚本不包含 `TUN MTU改为9000`、`开启端点独立NAT` 两个 TUN 专属开关。
 - `exclude-uid`、`interface-name` 属于客户端侧数据（应用名单、实际出口网卡），由客户端或生命周期脚本维护，脚本不推导。
 
 <a id="yaml-config"></a>
@@ -179,7 +181,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCu
   - 四种剔除（`剔除≥2x`、`剔除≤0.5x`、`剔除免费`、`实验剔除指定类型`）执行前预扫 `dialer-proxy`：被指向的节点与自带 `dialer-proxy` 的节点一律不剔除
 - **DNS**：动态合并出 `dns.proxy-server-nameserver-policy`（模板不预置该键，以脚本计算结果为准），细节见下方流程图。
 
-- **开关**：全部开关统一在脚本顶部的 `SWITCHES` 表中编辑，共 46 个——与 `main` 相同的 45 个（23 个策略组开关与 22 个功能开关）加本分支的 `禁用端口入站`（已并入下方纯功能开关表）。其中 `TUN MTU改为9000`、`开启端点独立NAT` 仍会写入 `tun` 字段，但本分支 TUN 未启用，不产生作用。本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs` 。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
+- **开关**：全部开关统一在脚本顶部的 `SWITCHES` 表中编辑，共 46 个——与 `main` 相同的 45 个（23 个策略组开关与 22 个功能开关）加本分支的 `禁用端口入站`（已并入下方纯功能开关表）。本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs` 。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
 
 <a id="provider-scope"></a>
 
