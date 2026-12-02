@@ -50,8 +50,6 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-rs%2Fmeow%2Flistener%28TUN%29/script_override_lite.js
 ```
 
-lite 版不含以下 7 个开关：`🔄 负载均衡`、`实验剔除指定类型`、`代理节点 DNS 使用 TCP`、`代理节点 DNS 使用国内`、`UDP节点平铺`、`开启Sniffer`、`代理组interval改为5`；需要这些开关时用 full 版。
-
 <a id="inbound"></a>
 
 <br>
@@ -212,6 +210,19 @@ lite 版不含以下 7 个开关：`🔄 负载均衡`、`实验剔除指定类�
   - 四种剔除（`剔除≥2x`、`剔除≤0.5x`、`剔除免费`、`实验剔除指定类型`）执行前预扫 `dialer-proxy`：被指向的节点与自带 `dialer-proxy` 的节点一律不剔除
 - **DNS**：动态合并出 `dns.proxy-server-nameserver-policy`（模板不预置该键，以脚本计算结果为准），细节见下方流程图。
 - **开关**：全部开关统一在脚本顶部的 `SWITCHES` 表中编辑，共 47 个——与 `main` 对应的 44 个（23 个策略组开关与 21 个功能开关，其中 `国内DNS改用明文` 对应 `main` 的 `国内DNS改用系统`）加本分支入站相关的 3 个（`禁用端口入站` 已并入下方纯功能开关表，`TUN MTU改为9000`、`开启端点独立NAT` 见[入站配置](#inbound)）。本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs` 。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
+
+### lite 版与 full 版的差异
+
+`script_override_lite.js` 是 full 版（`script_override.js`）的精简版：模板、合并流程与保留的开关完全一致，只是不提供以下 13 个开关。本节其余内容与各开关表均以 full 版为准，与 lite 版的差异只有这一处。
+
+这 13 个开关对应的功能在 lite 版中按各自的默认关闭状态固定执行，无法开启；需要用到其中任何一个时，改用 full 版。
+
+- **代理组与分流**：`🔄 负载均衡`、`TGDC实验分流`、`入口解析`、`关闭FCM直连`、`UDP节点平铺`
+- **节点处理**：`实验剔除指定类型`、`强制证书验证`、`关闭 Reality 增强`
+- **DNS 与嗅探**：`代理节点 DNS 使用 TCP`、`代理节点 DNS 使用国内`、`开启Sniffer`
+- **其他**：`关闭WebRTC阻断`、`代理组interval改为5`
+
+固定执行的效果例如：WebRTC 阻断规则始终保留，FCM 组恒走 `DIRECT`，不生成负载均衡组与 TGDC 分流组，也不注入国内入口解析组。
 
 <a id="provider-scope"></a>
 
