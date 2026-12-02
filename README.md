@@ -44,6 +44,8 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-an
 https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener/script_override_lite.js
 ```
 
+lite 版不含以下 8 个开关：`🔄 负载均衡`、`使用AIsouler直连规则`、`实验剔除指定类型`、`代理节点 DNS 使用 TCP`、`代理节点 DNS 使用国内`、`UDP节点平铺`、`开启Sniffer`、`代理组interval改为5`；需要这些开关时用 full 版。
+
 把该地址作为订阅的覆写脚本加载，入站交给客户端或其他组件；开关直接在脚本内的 `SWITCHES` 表中编辑。
 
 <a id="inbound"></a>
