@@ -12,6 +12,7 @@ const SWITCHES = {
   '🎵 TikTok': false,
   '🎥 Netflix': false,
   '🎧 Spotify': false,
+  '🚀 海外测速': false,
   '🎬 Emby': false,
   '🍎 海外苹果': false,
   '💠 海外微软': false,
@@ -45,6 +46,7 @@ const REMOVE_ROUTING_RULES_FOR_DISABLED_GROUPS = new Set([
   '🔎 Google',
   '♾️ Meta',
   '🎧 Spotify',
+  '🚀 海外测速',
   '🎬 Emby',
   '💬 Discord',
   '👽 Reddit',
@@ -567,6 +569,17 @@ const TEMPLATE = {
       "include-all": true
     },
     {
+      "name": "🚀 海外测速",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-Qure-Style-SVG-Speedtest.svg",
+      "type": "select",
+      "proxies": [
+        "👉 手动选择",
+        "♻️ 自动选择",
+        "DIRECT"
+      ],
+      "include-all": true
+    },
+    {
       "name": "🎬 Emby",
       "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-simple-icons-emby.svg",
       "type": "select",
@@ -970,6 +983,22 @@ const TEMPLATE = {
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/spotify.mrs",
       "path": "./ruleset/spotify.mrs"
     },
+    "category-speedtest": {
+      "type": "http",
+      "interval": 86400,
+      "behavior": "domain",
+      "format": "mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/category-speedtest.mrs",
+      "path": "./ruleset/category-speedtest.mrs"
+    },
+    "category-speedtest@cn": {
+      "type": "http",
+      "interval": 86400,
+      "behavior": "domain",
+      "format": "mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/category-speedtest@cn.mrs",
+      "path": "./ruleset/category-speedtest@cn.mrs"
+    },
     "steam_ip": {
       "type": "http",
       "interval": 86400,
@@ -1218,6 +1247,7 @@ const TEMPLATE = {
     "PROCESS-NAME-REGEX,(?i).*claude.*,🤖 AI大模型",
     "PROCESS-NAME-REGEX,(?i).*anthropic.*,🤖 AI大模型",
     "RULE-SET,spotify,🎧 Spotify",
+    "AND,((RULE-SET,category-speedtest),(NOT,((RULE-SET,category-speedtest@cn)))),🚀 海外测速",
     "RULE-SET,discord,💬 Discord",
     "RULE-SET,reddit,👽 Reddit",
     "RULE-SET,netflix,🎥 Netflix",
