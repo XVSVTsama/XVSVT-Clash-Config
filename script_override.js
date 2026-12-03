@@ -19,6 +19,7 @@ const Compatible_With_Bettbox = {
     '🎥 Netflix',
     '🎧 Spotify',
     '🚀 海外测速',
+    '🌐 IP属性检查',
     '🎬 Emby',
     '🍎 海外苹果',
     '💠 海外微软',
@@ -169,6 +170,7 @@ const ruleOptionsEnable = {
   // Spotify 音乐流媒体策略组
   '🎧 Spotify': false,
   '🚀 海外测速': false,
+  '🌐 IP属性检查': false,
   // Emby 播放器进程分流策略组
   '🎬 Emby': false,
   // 海外 Apple 平台服务
@@ -261,6 +263,7 @@ const REMOVE_ROUTING_RULES_FOR_DISABLED_GROUPS = new Set([
   '♾️ Meta',
   '🎧 Spotify',
   '🚀 海外测速',
+  '🌐 IP属性检查',
   '🎬 Emby',
   '💬 Discord',
   '👽 Reddit',
@@ -335,6 +338,7 @@ const QUIC_REMOVED_NAMESERVER_POLICY_KEYS = new Set([
   'rule-set:line',
   'd3r7nsslvs6aaf.cloudfront.net',
   'rule-set:category-cryptocurrency',
+  'rule-set:category-ip-geo-detect',
   'rule-set:paypal',
   'rule-set:stripe',
   'rule-set:visa',
@@ -600,6 +604,7 @@ const TEMPLATE = {
       "rule-set:private": [
         "system"
       ],
+      "rule-set:category-ip-geo-detect": ["https://cloudflare-dns.com/dns-query#🌐 IP属性检查", "https://dns.google/dns-query#🌐 IP属性检查", "https://unfiltered.adguard-dns.com/dns-query#🌐 IP属性检查"],
       "rule-set:geolocation-cn,cn-additional,apple-cn,microsoft-cn,games-cn": [
         "https://dns.alidns.com/dns-query",
         "https://doh.pub/dns-query",
@@ -950,6 +955,18 @@ const TEMPLATE = {
     {
       "name": "🚀 海外测速",
       "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-Qure-Style-SVG-Speedtest.svg",
+      "type": "select",
+      "proxies": [
+        "👉 手动选择",
+        "♻️ 自动选择",
+        "🔄 负载均衡",
+        "DIRECT"
+      ],
+      "include-all": true
+    },
+    {
+      "name": "🌐 IP属性检查",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-AIsouler-MyClash-WorldMap.svg",
       "type": "select",
       "proxies": [
         "👉 手动选择",
@@ -1412,6 +1429,15 @@ const TEMPLATE = {
       "path": "./ruleset/category-speedtest.mrs",
       "path-in-bundle": "geo/geosite/category-speedtest.mrs"
     },
+    "category-ip-geo-detect": {
+      "type": "http",
+      "interval": 86400,
+      "behavior": "domain",
+      "format": "mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/category-ip-geo-detect.mrs",
+      "path": "./ruleset/category-ip-geo-detect.mrs",
+      "path-in-bundle": "geo/geosite/category-ip-geo-detect.mrs"
+    },
     "category-speedtest@cn": {
       "type": "http",
       "interval": 86400,
@@ -1570,6 +1596,7 @@ const TEMPLATE = {
     "DOMAIN-SUFFIX,alipayeshop.com,DIRECT",
     // 国内 Apple、Microsoft、Games 分类直连统一交给下面五个规则集。
     "RULE-SET,echs_direct_ip,DIRECT,no-resolve",
+    "RULE-SET,category-ip-geo-detect,🌐 IP属性检查",
     "RULE-SET,geolocation-cn,DIRECT",
     "RULE-SET,cn-additional,DIRECT",
     "RULE-SET,apple-cn,DIRECT",
