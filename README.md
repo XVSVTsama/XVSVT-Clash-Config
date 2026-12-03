@@ -89,11 +89,13 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 
 | 项目 | 差异 |
 |---|---|
-| TUIC / SSH 节点 | 未实现，订阅中的这类节点会被跳过，不影响整份配置加载 |
+| TUIC / SSH / mieru 节点 | 未实现，订阅中的这类节点会被跳过，不影响整份配置加载 |
 | VLESS REALITY 节点 | 节点没有 `client-fingerprint` 且配置未设 `global-client-fingerprint` 时被整只丢弃；本配置不设全局客户端指纹 |
 | 负载均衡策略 | 只有 `round-robin` 与 `consistent-hashing`；`sticky-sessions` 子组被丢弃，父组照常工作 |
 | 规则集健康检查 | `lazy` 不生效，成员按 `interval` 全量探测 |
 | TPROXY 防火墙 | `udp: true` 必须配 `firewall: false`，TPROXY / REDIRECT 规则全部由外部建立 |
+| `include-all` | 只展开 `proxy-providers`，不含顶层 `proxies`；顶层节点须靠 `include-all-proxies`，本分支两脚本与 YAML 已并列写两者 |
+| DNS `system` | 没有 mihomo 的 system 系统 DNS 语义；`default-nameserver` 等 bootstrap 位置写 `system` 会被当作主机名且校验要求 IP 字面量，核心启动失败 |
 
 <a id="proxy-groups"></a>
 
