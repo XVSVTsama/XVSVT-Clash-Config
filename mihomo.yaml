@@ -287,6 +287,7 @@ proxy-groups:
   - name: 👉 手动选择
     icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-DustinWin-ruleset_geodata-select.png"
     type: select
+    # Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
     include-all: true
     include-all-proxies: true
   - name: ♻️ 自动选择
@@ -294,6 +295,7 @@ proxy-groups:
     <<: *proxy_healthcheck
     type: url-test
     tolerance: 10
+    # Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
     include-all: true
     include-all-proxies: true
   # SKK 广告拦截组为可选配置；启用时，需同时取消注释下方 rule-providers 与 rules 对应段落。
@@ -314,6 +316,7 @@ proxy-groups:
   - name: consistent-hashing
     <<: *proxy_healthcheck
     type: load-balance
+    # Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
     include-all: true
     include-all-proxies: true
     strategy: consistent-hashing
@@ -321,6 +324,7 @@ proxy-groups:
   - name: sticky-sessions
     <<: *proxy_healthcheck
     type: load-balance
+    # Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
     include-all: true
     include-all-proxies: true
     strategy: sticky-sessions
@@ -328,6 +332,7 @@ proxy-groups:
   - name: round-robin
     <<: *proxy_healthcheck
     type: load-balance
+    # Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
     include-all: true
     include-all-proxies: true
     strategy: round-robin
@@ -336,90 +341,105 @@ proxy-groups:
     icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-simple-icons-google.svg"
     type: select
     proxies: *proxy_default_choices
+    # Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
     include-all: true
     include-all-proxies: true
   - name: ♾️ Meta
     icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-simple-icons-meta.svg"
     type: select
     proxies: *proxy_default_choices
+    # Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
     include-all: true
     include-all-proxies: true
   - name: 🤖 AI大模型
     icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-DustinWin-ruleset_geodata-ai.png"
     type: select
     proxies: *proxy_default_choices
+    # Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
     include-all: true
     include-all-proxies: true
   - name: 📲 Telegram
     icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-DustinWin-ruleset_geodata-telegram.png"
     type: select
     proxies: *proxy_default_choices
+    # Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
     include-all: true
     include-all-proxies: true
   - name: ✖️ Twitter
     icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-clash-verge-rev-twitter.svg"
     type: select
     proxies: *proxy_default_choices
+    # Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
     include-all: true
     include-all-proxies: true
   - name: 💬 Discord
     icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-simple-icons-discord.svg"
     type: select
     proxies: *proxy_default_choices
+    # Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
     include-all: true
     include-all-proxies: true
   - name: 👽 Reddit
     icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-simple-icons-reddit.svg"
     type: select
     proxies: *proxy_default_choices
+    # Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
     include-all: true
     include-all-proxies: true
   - name: 💬 LINE
     icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-simple-icons-line.svg"
     type: select
     proxies: *proxy_default_choices
+    # Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
     include-all: true
     include-all-proxies: true
   - name: 🎵 TikTok
     icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-DustinWin-ruleset_geodata-tiktok.png"
     type: select
     proxies: *proxy_default_choices
+    # Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
     include-all: true
     include-all-proxies: true
   - name: 🎥 Netflix
     icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-simple-icons-netflix.svg"
     type: select
     proxies: *proxy_default_choices
+    # Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
     include-all: true
     include-all-proxies: true
   - name: 🎧 Spotify
     icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-simple-icons-spotify.svg"
     type: select
     proxies: *proxy_default_choices
+    # Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
     include-all: true
     include-all-proxies: true
   - name: 🎬 Emby
     icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-simple-icons-emby.svg"
     type: select
     proxies: *proxy_default_choices
+    # Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
     include-all: true
     include-all-proxies: true
   - name: 🍎 海外苹果
     icon: https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-AIsouler-MyClash-Apple.svg
     type: select
     proxies: *proxy_default_choices
+    # Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
     include-all: true
     include-all-proxies: true
   - name: 💠 海外微软
     icon: https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/self-Microsoft.svg
     type: select
     proxies: *proxy_default_choices
+    # Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
     include-all: true
     include-all-proxies: true
   - name: 🎮 Steam平台（非下载/CDN）
     icon: https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-AIsouler-MyClash-Steam.svg
     type: select
     proxies: *proxy_default_choices
+    # Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
     include-all: true
     include-all-proxies: true
   # Telegram DC 地区组为可选配置；启用时，需同时取消注释下方 rule-providers 与 rules 对应段落。
@@ -446,6 +466,7 @@ proxy-groups:
     type: select
     proxies:
       - 🎮 Steam平台（非下载/CDN）
+    # Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
     include-all: true
     include-all-proxies: true
 
@@ -453,24 +474,28 @@ proxy-groups:
     icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-simple-icons-bitcoin.svg"
     type: select
     proxies: *proxy_default_choices
+    # Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
     include-all: true
     include-all-proxies: true
   - name: 💝 Patreon
     icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-simple-icons-patreon.svg"
     type: select
     proxies: *proxy_default_choices
+    # Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
     include-all: true
     include-all-proxies: true
   - name: 📚 EHentai
     icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/self-EHentai.svg"
     type: select
     proxies: *proxy_default_choices
+    # Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
     include-all: true
     include-all-proxies: true
   - name: ☁️ PikPak
     icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-Qure-Style-SVG-PikPak.svg"
     type: select
     proxies: *proxy_default_choices
+    # Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
     include-all: true
     include-all-proxies: true
   # FCM：Google FCM 域名分流目标，由 关闭FCM直连 开关控制本组的 proxies。
