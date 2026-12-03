@@ -13,6 +13,7 @@ const SWITCHES = {
   '🎥 Netflix': false,
   '🎧 Spotify': false,
   '🚀 海外测速': false,
+  '🌐 IP属性检查': false,
   '🎬 Emby': false,
   '🍎 海外苹果': false,
   '💠 海外微软': false,
@@ -47,6 +48,7 @@ const REMOVE_ROUTING_RULES_FOR_DISABLED_GROUPS = new Set([
   '♾️ Meta',
   '🎧 Spotify',
   '🚀 海外测速',
+  '🌐 IP属性检查',
   '🎬 Emby',
   '💬 Discord',
   '👽 Reddit',
@@ -121,6 +123,7 @@ const QUIC_REMOVED_NAMESERVER_POLICY_KEYS = new Set([
   'rule-set:line',
   'd3r7nsslvs6aaf.cloudfront.net',
   'rule-set:category-cryptocurrency',
+  'rule-set:category-ip-geo-detect',
   'rule-set:paypal',
   'rule-set:stripe',
   'rule-set:visa',
@@ -225,6 +228,7 @@ const TEMPLATE = {
       
       
       
+      "rule-set:category-ip-geo-detect": ["https://1.1.1.1/dns-query?proxy=🌐 IP属性检查#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🌐 IP属性检查#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🌐 IP属性检查&h3=false"],
       "rule-set:geolocation-cn,cn-additional,apple-cn,microsoft-cn,games-cn": [
         "https://dns.alidns.com/dns-query",
         "https://doh.pub/dns-query",
@@ -543,6 +547,19 @@ const TEMPLATE = {
     {
       "name": "🚀 海外测速",
       "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-Qure-Style-SVG-Speedtest.svg",
+      "type": "select",
+      "proxies": [
+        "👉 手动选择",
+        "♻️ 自动选择",
+        "DIRECT"
+      ],
+      // Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
+      "include-all": true,
+      "include-all-proxies": true
+    },
+    {
+      "name": "🌐 IP属性检查",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-AIsouler-MyClash-WorldMap.svg",
       "type": "select",
       "proxies": [
         "👉 手动选择",
@@ -981,6 +998,14 @@ const TEMPLATE = {
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/category-speedtest.mrs",
       "path": "./ruleset/category-speedtest.mrs",
     },
+    "category-ip-geo-detect": {
+      "type": "http",
+      "interval": 86400,
+      "behavior": "domain",
+      "format": "mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/category-ip-geo-detect.mrs",
+      "path": "./ruleset/category-ip-geo-detect.mrs",
+    },
     "category-speedtest@cn": {
       "type": "http",
       "interval": 86400,
@@ -1129,6 +1154,7 @@ const TEMPLATE = {
     "DOMAIN-SUFFIX,alipayeshop.com,DIRECT",
 
     "RULE-SET,echs_direct_ip,DIRECT,no-resolve",
+    "RULE-SET,category-ip-geo-detect,🌐 IP属性检查",
     "RULE-SET,geolocation-cn,DIRECT",
     "RULE-SET,cn-additional,DIRECT",
     "RULE-SET,apple-cn,DIRECT",
