@@ -539,6 +539,7 @@ const TEMPLATE = {
       "name": "👉 手动选择",
       "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-DustinWin-ruleset_geodata-select.png",
       "type": "select",
+      // Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
       "include-all": true,
       "include-all-proxies": true
     },
@@ -550,6 +551,7 @@ const TEMPLATE = {
       "interval": 300,
       "tolerance": 10,
       "lazy": true,
+      // Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
       "include-all": true,
       "include-all-proxies": true
     },
@@ -566,6 +568,7 @@ const TEMPLATE = {
     {
       "name": "consistent-hashing",
       "type": "load-balance",
+      // Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
       "include-all": true,
       "include-all-proxies": true,
       "url": "https://g.cn/generate_204",
@@ -577,6 +580,7 @@ const TEMPLATE = {
     {
       "name": "sticky-sessions",
       "type": "load-balance",
+      // Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
       "include-all": true,
       "include-all-proxies": true,
       "url": "https://g.cn/generate_204",
@@ -588,6 +592,7 @@ const TEMPLATE = {
     {
       "name": "round-robin",
       "type": "load-balance",
+      // Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
       "include-all": true,
       "include-all-proxies": true,
       "url": "https://g.cn/generate_204",
@@ -606,6 +611,7 @@ const TEMPLATE = {
         "🔄 负载均衡",
         "DIRECT"
       ],
+      // Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
       "include-all": true,
       "include-all-proxies": true
     },
@@ -619,6 +625,7 @@ const TEMPLATE = {
         "🔄 负载均衡",
         "DIRECT"
       ],
+      // Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
       "include-all": true,
       "include-all-proxies": true
     },
@@ -632,6 +639,7 @@ const TEMPLATE = {
         "🔄 负载均衡",
         "DIRECT"
       ],
+      // Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
       "include-all": true,
       "include-all-proxies": true
     },
@@ -645,6 +653,7 @@ const TEMPLATE = {
         "🔄 负载均衡",
         "DIRECT"
       ],
+      // Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
       "include-all": true,
       "include-all-proxies": true
     },
@@ -658,6 +667,7 @@ const TEMPLATE = {
         "🔄 负载均衡",
         "DIRECT"
       ],
+      // Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
       "include-all": true,
       "include-all-proxies": true
     },
@@ -671,6 +681,7 @@ const TEMPLATE = {
         "🔄 负载均衡",
         "DIRECT"
       ],
+      // Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
       "include-all": true,
       "include-all-proxies": true
     },
@@ -684,6 +695,7 @@ const TEMPLATE = {
         "🔄 负载均衡",
         "DIRECT"
       ],
+      // Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
       "include-all": true,
       "include-all-proxies": true
     },
@@ -697,6 +709,7 @@ const TEMPLATE = {
         "🔄 负载均衡",
         "DIRECT"
       ],
+      // Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
       "include-all": true,
       "include-all-proxies": true
     },
@@ -710,6 +723,7 @@ const TEMPLATE = {
         "🔄 负载均衡",
         "DIRECT"
       ],
+      // Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
       "include-all": true,
       "include-all-proxies": true
     },
@@ -723,6 +737,7 @@ const TEMPLATE = {
         "🔄 负载均衡",
         "DIRECT"
       ],
+      // Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
       "include-all": true,
       "include-all-proxies": true
     },
@@ -736,6 +751,7 @@ const TEMPLATE = {
         "🔄 负载均衡",
         "DIRECT"
       ],
+      // Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
       "include-all": true,
       "include-all-proxies": true
     },
@@ -749,6 +765,7 @@ const TEMPLATE = {
         "🔄 负载均衡",
         "DIRECT"
       ],
+      // Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
       "include-all": true,
       "include-all-proxies": true
     },
@@ -762,6 +779,7 @@ const TEMPLATE = {
         "🔄 负载均衡",
         "DIRECT"
       ],
+      // Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
       "include-all": true,
       "include-all-proxies": true
     },
@@ -775,6 +793,7 @@ const TEMPLATE = {
         "🔄 负载均衡",
         "DIRECT"
       ],
+      // Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
       "include-all": true,
       "include-all-proxies": true
     },
@@ -788,6 +807,7 @@ const TEMPLATE = {
         "🔄 负载均衡",
         "DIRECT"
       ],
+      // Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
       "include-all": true,
       "include-all-proxies": true
     },
@@ -798,6 +818,7 @@ const TEMPLATE = {
       "proxies": [
         "🎮 Steam平台（非下载/CDN）"
       ],
+      // Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
       "include-all": true,
       "include-all-proxies": true
     },
@@ -811,6 +832,7 @@ const TEMPLATE = {
         "🔄 负载均衡",
         "DIRECT"
       ],
+      // Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
       "include-all": true,
       "include-all-proxies": true
     },
@@ -824,6 +846,7 @@ const TEMPLATE = {
         "🔄 负载均衡",
         "DIRECT"
       ],
+      // Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
       "include-all": true,
       "include-all-proxies": true
     },
@@ -837,6 +860,7 @@ const TEMPLATE = {
         "🔄 负载均衡",
         "DIRECT"
       ],
+      // Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
       "include-all": true,
       "include-all-proxies": true
     },
@@ -850,6 +874,7 @@ const TEMPLATE = {
         "🔄 负载均衡",
         "DIRECT"
       ],
+      // Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
       "include-all": true,
       "include-all-proxies": true
     },
