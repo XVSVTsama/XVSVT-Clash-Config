@@ -385,7 +385,8 @@ const TEMPLATE = {
       "name": "👉 手动选择",
       "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-DustinWin-ruleset_geodata-select.png",
       "type": "select",
-      "include-all": true
+      "include-all": true,
+      "include-all-proxies": true
     },
     {
       "name": "♻️ 自动选择",
@@ -395,7 +396,8 @@ const TEMPLATE = {
       "interval": 300,
       "tolerance": 10,
       "lazy": true,
-      "include-all": true
+      "include-all": true,
+      "include-all-proxies": true
     },
     {
       "name": "🔎 Google",
@@ -406,7 +408,8 @@ const TEMPLATE = {
         "♻️ 自动选择",
         "DIRECT"
       ],
-      "include-all": true
+      "include-all": true,
+      "include-all-proxies": true
     },
     {
       "name": "♾️ Meta",
@@ -417,7 +420,8 @@ const TEMPLATE = {
         "♻️ 自动选择",
         "DIRECT"
       ],
-      "include-all": true
+      "include-all": true,
+      "include-all-proxies": true
     },
     {
       "name": "🤖 AI大模型",
@@ -428,7 +432,8 @@ const TEMPLATE = {
         "♻️ 自动选择",
         "DIRECT"
       ],
-      "include-all": true
+      "include-all": true,
+      "include-all-proxies": true
     },
     {
       "name": "📲 Telegram",
@@ -439,7 +444,8 @@ const TEMPLATE = {
         "♻️ 自动选择",
         "DIRECT"
       ],
-      "include-all": true
+      "include-all": true,
+      "include-all-proxies": true
     },
     {
       "name": "✖️ Twitter",
@@ -450,7 +456,8 @@ const TEMPLATE = {
         "♻️ 自动选择",
         "DIRECT"
       ],
-      "include-all": true
+      "include-all": true,
+      "include-all-proxies": true
     },
     {
       "name": "💬 Discord",
@@ -461,7 +468,8 @@ const TEMPLATE = {
         "♻️ 自动选择",
         "DIRECT"
       ],
-      "include-all": true
+      "include-all": true,
+      "include-all-proxies": true
     },
     {
       "name": "👽 Reddit",
@@ -472,7 +480,8 @@ const TEMPLATE = {
         "♻️ 自动选择",
         "DIRECT"
       ],
-      "include-all": true
+      "include-all": true,
+      "include-all-proxies": true
     },
     {
       "name": "💬 LINE",
@@ -483,7 +492,8 @@ const TEMPLATE = {
         "♻️ 自动选择",
         "DIRECT"
       ],
-      "include-all": true
+      "include-all": true,
+      "include-all-proxies": true
     },
     {
       "name": "🎵 TikTok",
@@ -494,7 +504,8 @@ const TEMPLATE = {
         "♻️ 自动选择",
         "DIRECT"
       ],
-      "include-all": true
+      "include-all": true,
+      "include-all-proxies": true
     },
     {
       "name": "🎥 Netflix",
@@ -505,7 +516,8 @@ const TEMPLATE = {
         "♻️ 自动选择",
         "DIRECT"
       ],
-      "include-all": true
+      "include-all": true,
+      "include-all-proxies": true
     },
     {
       "name": "🎧 Spotify",
@@ -516,7 +528,8 @@ const TEMPLATE = {
         "♻️ 自动选择",
         "DIRECT"
       ],
-      "include-all": true
+      "include-all": true,
+      "include-all-proxies": true
     },
     {
       "name": "🎬 Emby",
@@ -527,7 +540,8 @@ const TEMPLATE = {
         "♻️ 自动选择",
         "DIRECT"
       ],
-      "include-all": true
+      "include-all": true,
+      "include-all-proxies": true
     },
     {
       "name": "🍎 海外苹果",
@@ -538,7 +552,8 @@ const TEMPLATE = {
         "♻️ 自动选择",
         "DIRECT"
       ],
-      "include-all": true
+      "include-all": true,
+      "include-all-proxies": true
     },
     {
       "name": "💠 海外微软",
@@ -549,7 +564,8 @@ const TEMPLATE = {
         "♻️ 自动选择",
         "DIRECT"
       ],
-      "include-all": true
+      "include-all": true,
+      "include-all-proxies": true
     },
     {
       "name": "🎮 Steam平台（非下载/CDN）",
@@ -560,7 +576,8 @@ const TEMPLATE = {
         "♻️ 自动选择",
         "DIRECT"
       ],
-      "include-all": true
+      "include-all": true,
+      "include-all-proxies": true
     },
     {
       "name": "🎮 Games-Global",
@@ -569,7 +586,8 @@ const TEMPLATE = {
       "proxies": [
         "🎮 Steam平台（非下载/CDN）"
       ],
-      "include-all": true
+      "include-all": true,
+      "include-all-proxies": true
     },
     {
       "name": "💳 金融支付",
@@ -580,7 +598,8 @@ const TEMPLATE = {
         "♻️ 自动选择",
         "DIRECT"
       ],
-      "include-all": true
+      "include-all": true,
+      "include-all-proxies": true
     },
     {
       "name": "💝 Patreon",
@@ -591,7 +610,8 @@ const TEMPLATE = {
         "♻️ 自动选择",
         "DIRECT"
       ],
-      "include-all": true
+      "include-all": true,
+      "include-all-proxies": true
     },
     {
       "name": "📚 EHentai",
@@ -602,7 +622,8 @@ const TEMPLATE = {
         "♻️ 自动选择",
         "DIRECT"
       ],
-      "include-all": true
+      "include-all": true,
+      "include-all-proxies": true
     },
     {
       "name": "☁️ PikPak",
@@ -613,7 +634,8 @@ const TEMPLATE = {
         "♻️ 自动选择",
         "DIRECT"
       ],
-      "include-all": true
+      "include-all": true,
+      "include-all-proxies": true
     },
     {
       "hidden": true,
