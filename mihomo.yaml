@@ -260,6 +260,7 @@ dns:
     - 180.184.2.2
     'rule-set:private':
     - system
+    "rule-set:category-ip-geo-detect": ["https://cloudflare-dns.com/dns-query#🌐 IP属性检查", "https://dns.google/dns-query#🌐 IP属性检查", "https://unfiltered.adguard-dns.com/dns-query#🌐 IP属性检查"]
     'rule-set:geolocation-cn,cn-additional,apple-cn,microsoft-cn,games-cn': *direct_dns_servers
     # 业务域名解析尽可能跟随路由组；仅覆盖 DOMAIN、DOMAIN-SUFFIX 与 domain/classical 规则集。
     # nameserver-policy 按文件顺序匹配、先命中者优先；与上方条目重叠的域名以在前条目为准，本段映射仅对未被前面命中的域名生效。
@@ -505,6 +506,11 @@ proxy-groups:
     type: select
     proxies: *proxy_default_choices
     include-all: true
+  - name: 🌐 IP属性检查
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-AIsouler-MyClash-WorldMap.svg"
+    type: select
+    proxies: *proxy_default_choices
+    include-all: true
   - name: 🎬 Emby
     icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-simple-icons-emby.svg"
     type: select
@@ -628,6 +634,7 @@ rule-providers:
   reddit: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/reddit.mrs', path: ./ruleset/reddit.mrs, path-in-bundle: 'geo/geosite/reddit.mrs' }
   spotify: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/spotify.mrs', path: ./ruleset/spotify.mrs, path-in-bundle: 'geo/geosite/spotify.mrs' }
   category-speedtest: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/category-speedtest.mrs', path: ./ruleset/category-speedtest.mrs }
+  category-ip-geo-detect: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/category-ip-geo-detect.mrs', path: ./ruleset/category-ip-geo-detect.mrs }
   category-speedtest@cn: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/category-speedtest@cn.mrs', path: ./ruleset/category-speedtest@cn.mrs }
   steam_ip: { <<: *ipcidr_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geoip/steam.mrs', path: ./ruleset/steam_ip.mrs, path-in-bundle: 'geo/geoip/steam.mrs' }
   steam: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/steam.mrs', path: ./ruleset/steam.mrs, path-in-bundle: 'geo/geosite/steam.mrs' }
@@ -741,6 +748,7 @@ rules:
   - SUB-RULE,(PROCESS-NAME,com.dragon.read.oversea.gp),fanqie
   - DOMAIN,gh-proxy.com,DIRECT
   - DOMAIN-SUFFIX,alipayeshop.com,DIRECT
+  - RULE-SET,category-ip-geo-detect,🌐 IP属性检查
   - RULE-SET,geolocation-cn,DIRECT
   - RULE-SET,cn-additional,DIRECT
   - RULE-SET,apple-cn,DIRECT
