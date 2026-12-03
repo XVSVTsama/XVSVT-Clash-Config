@@ -27,6 +27,7 @@
 <p align="center">
   <a href="#remote-override">远程覆写地址</a> ·
   <a href="#branches">配置分支</a> ·
+  <a href="#kernel-differences">内核差异</a> ·
   <a href="#yaml-config">YAML 说明</a> ·
   <a href="#script-override">JavaScript 说明</a> ·
   <a href="#dns-model">dns-host背景说明</a> ·
@@ -196,6 +197,41 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 <tr><td><strong>meow-rs/<br>meow/tun</strong></td><td>顶层 <code>tun</code></td><td>meow-rs/<br>meow</td><td><a href="https://github.com/meow-rs/meow-android">Meow</a></td></tr>
 </tbody>
 </table>
+
+<a id="kernel-differences"></a>
+
+<br>
+
+<h2 align="center">🧬 内核差异</h2>
+
+<br>
+
+本仓库各分支面向不同内核，以下差异均以官方 Mihomo（MetaCubeX/mihomo）为基准，只列要点；完整差异见各分支 README 的「已知差异」表。
+
+### liuran001/mihomo
+
+- `type: ebpf` listener 不是 mihomo 主线的能力，主线内核会报 `unsupport proxy type: ebpf`，须用 liuran001/mihomo 的 `-ebpf` 构建
+- `smart` 代理组类型仅 liuran001 smart 内核支持，其他内核不支持
+- 私网与预留段、国内 IP 由内核在规则之前放行，命中的连接不再经过规则段
+
+详情见 [liuran001/mihomo/listener(eBPF) 分支 README](https://github.com/XVSVTsama/XVSVT-Clash-Config/tree/liuran001%2Fmihomo%2Flistener%28eBPF%29)。
+
+### Concord
+
+- 规则集 `path-in-bundle` 不支持
+- `listeners`、`tunnels` 等由宿主启动与停止，不是加载配置就打开；`tun.stack` 等字段接受但没有效果
+- 顶层以及 `dns`、`tun`、`sniffer`、`ntp`、`geox-url`、`profile` 下的未知键会告警，而 mihomo 静默忽略
+
+详情见 [concord-net/concord/tun 分支 README](https://github.com/XVSVTsama/XVSVT-Clash-Config/tree/concord-net%2Fconcord%2Ftun)。
+
+### Meow
+
+- `include-all` 只展开 `proxy-providers`，不含顶层 `proxies`；顶层节点须靠 `include-all-proxies`
+- 没有 mihomo 的 system 系统 DNS 语义；`default-nameserver` 等 bootstrap 位置写 `system` 会被当作主机名且校验要求 IP 字面量，核心启动失败
+- TUIC / SSH / mieru 节点未实现，订阅中的这类节点会被跳过
+- DNS 条目中 `#` 是 SNI 而非路由标记，路由组改用 `?proxy=` 参数
+
+详情见 [meow-rs/meow/tun 分支 README](https://github.com/XVSVTsama/XVSVT-Clash-Config/tree/meow-rs%2Fmeow%2Ftun)（三个 Meow 分支共用同一套差异）。
 
 <a id="yaml-config"></a>
 
