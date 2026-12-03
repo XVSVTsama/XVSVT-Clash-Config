@@ -88,6 +88,15 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/liuran
 - 放行发生在规则之前：命中放行表的目标不再经过任何规则，`REJECT` 类规则（`HijackingPlus`、`SKK` 的 reject 规则集等）对它们无效，这些连接也不进连接列表与流量统计；走 fake-IP 的流程不受影响，fake-IP 段本身始终强制拦截。
 - 换回主线内核时，`listeners` 里的 eBPF 项必须一起去掉，否则核心起不来。
 
+### liuran001/mihomo 与 mihomo 的已知差异
+
+| 项目 | 差异 |
+|---|---|
+| `type: ebpf` listener | 不是 mihomo 主线的能力，主线内核遇到该类型会报 `unsupport proxy type: ebpf`；须用 liuran001/mihomo 的 `-ebpf` 构建，换回主线内核时 `listeners` 里的 eBPF 项必须一起去掉，否则核心起不来 |
+| `smart` 代理组类型 | 仅 liuran001 smart 内核支持，其他内核不支持 |
+| `mode` 与 `local.enable` | 只能二选一，同时写会被内核拒绝 |
+| 入站放行 | 私网与预留段、国内 IP 由内核在规则之前放行，命中的连接不再经过规则段 |
+
 <a id="yaml-config"></a>
 
 <br>
