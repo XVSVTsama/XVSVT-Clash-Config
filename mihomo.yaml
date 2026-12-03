@@ -415,6 +415,13 @@ proxy-groups:
     # Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
     include-all: true
     include-all-proxies: true
+  - name: 🚀 海外测速
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-Qure-Style-SVG-Speedtest.svg"
+    type: select
+    proxies: *proxy_default_choices
+    # Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
+    include-all: true
+    include-all-proxies: true
   - name: 🎬 Emby
     icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-simple-icons-emby.svg"
     type: select
@@ -553,6 +560,8 @@ rule-providers:
   proxy@direct: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/echs-top/proxy/main/mrs/domain/proxy@direct.mrs', path: ./rules/proxy@direct.mrs }
   reddit: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/reddit.mrs', path: ./ruleset/reddit.mrs }
   spotify: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/spotify.mrs', path: ./ruleset/spotify.mrs }
+  category-speedtest: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/category-speedtest.mrs', path: ./ruleset/category-speedtest.mrs }
+  category-speedtest@cn: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/category-speedtest@cn.mrs', path: ./ruleset/category-speedtest@cn.mrs }
   steam_ip: { <<: *ipcidr_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geoip/steam.mrs', path: ./ruleset/steam_ip.mrs }
   steam: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/steam.mrs', path: ./ruleset/steam.mrs }
   # Telegram DC 地区 CIDR 规则集：启用地区分流时取消注释本段。
@@ -777,6 +786,7 @@ rules:
   - PROCESS-NAME-REGEX,(?i).*claude.*,🤖 AI大模型
   - PROCESS-NAME-REGEX,(?i).*anthropic.*,🤖 AI大模型
   - RULE-SET,spotify,🎧 Spotify
+  - AND,((RULE-SET,category-speedtest),(NOT,((RULE-SET,category-speedtest@cn)))),🚀 海外测速
   - RULE-SET,discord,💬 Discord
   - RULE-SET,reddit,👽 Reddit
   - RULE-SET,netflix,🎥 Netflix
