@@ -136,6 +136,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 <tr><td><strong>🎥 Netflix</strong></td><td>Netflix 单独选出口</td><td>引用规则集合：<code>netflix</code></td></tr>
 <tr><td><strong>🎧 Spotify</strong></td><td>Spotify 单独选出口</td><td>引用规则集合：<code>spotify</code></td></tr>
 <tr><td><strong>🚀 海外测速</strong></td><td>海外测速服务单独选出口</td><td>引用规则集合：<code>category-speedtest</code>（逻辑规则排除 <code>category-speedtest@cn</code>）</td></tr>
+<tr><td><strong>🌐 IP属性检查</strong></td><td>IP 属性检查服务单独选出口</td><td>引用规则集合：<code>category-ip-geo-detect</code></td></tr>
 <tr><td><strong>🎬 Emby</strong></td><td>Emby 类客户端单独选出口</td><td>使用进程名称匹配：com.mountains.hills、com.hamhub.app、com.oumi.utility.media.hub、com.feifeiduck.capyplayer、com.attempt.afusekt、com.hush.yamby、com.railux.mobile、com.yumilo.player、HillsLite.exe、HillsPlayer.exe</td></tr>
 <tr><td><strong>🍎 海外苹果</strong></td><td>海外 Apple 服务单独选出口</td><td>引用规则集合：<code>apple</code>、<code>apple_ip</code></td></tr>
 <tr><td><strong>💠 海外微软</strong></td><td>海外 Microsoft 服务单独选出口</td><td>引用规则集合：<code>microsoft</code>、<code>microsoft_ip</code></td></tr>
@@ -198,7 +199,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
   - 四种剔除（`剔除≥2x`、`剔除≤0.5x`、`剔除免费`、`实验剔除指定类型`）执行前预扫 `dialer-proxy`：被指向的节点与自带 `dialer-proxy` 的节点一律不剔除
 - **DNS**：动态合并出 `dns.proxy-server-nameserver-policy`（模板不预置该键，以脚本计算结果为准），细节见下方流程图。
 
-- **开关**：全部开关统一在脚本顶部的 `SWITCHES` 表中编辑，共 46 个——与 `main` 对应的 45 个（24 个策略组开关与 21 个功能开关，其中 `国内DNS改用明文` 对应 `main` 的 `国内DNS改用系统`）加本分支的 `禁用端口入站`（已并入下方纯功能开关表）。本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs` 。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
+- **开关**：全部开关统一在脚本顶部的 `SWITCHES` 表中编辑，共 47 个——与 `main` 对应的 46 个（25 个策略组开关与 21 个功能开关，其中 `国内DNS改用明文` 对应 `main` 的 `国内DNS改用系统`）加本分支的 `禁用端口入站`（已并入下方纯功能开关表）。本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs` 。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
 
 ### lite 版与 full 版的差异
 
@@ -231,9 +232,9 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 
 ### 🗂 代理组与开关（脚本合并后）
 
-本分支的开关与 `main` 的对应关系如下：24 个策略组开关、由功能开关控制存在形态的组、16 个纯功能开关，名称与默认值均与 `main` 相同（唯一例外是 `国内DNS改用明文`，对应 `main` 的 `国内DNS改用系统`，因 meow 没有 system 解析器而单独命名，见下方开关表），只是改值位置从 `ruleOptionsEnable` 换成 `SWITCHES` 表；余下 1 个入站相关开关 `禁用端口入站` 已并入下方纯功能开关表。
+本分支的开关与 `main` 的对应关系如下：25 个策略组开关、由功能开关控制存在形态的组、16 个纯功能开关，名称与默认值均与 `main` 相同（唯一例外是 `国内DNS改用明文`，对应 `main` 的 `国内DNS改用系统`，因 meow 没有 system 解析器而单独命名，见下方开关表），只是改值位置从 `ruleOptionsEnable` 换成 `SWITCHES` 表；余下 1 个入站相关开关 `禁用端口入站` 已并入下方纯功能开关表。
 
-**策略组开关（24 个）**
+**策略组开关（25 个）**
 
 <table width="100%">
 <thead>
@@ -255,6 +256,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 <tr><td><strong>🎥 Netflix</strong></td><td><code>🎥 Netflix</code></td><td>关闭</td></tr>
 <tr><td><strong>🎧 Spotify</strong></td><td><code>🎧 Spotify</code></td><td>关闭</td></tr>
 <tr><td><strong>🚀 海外测速</strong></td><td><code>🚀 海外测速</code></td><td>关闭</td></tr>
+<tr><td><strong>🌐 IP属性检查</strong></td><td><code>🌐 IP属性检查</code></td><td>关闭</td></tr>
 <tr><td><strong>🎬 Emby</strong></td><td><code>🎬 Emby</code></td><td>关闭</td></tr>
 <tr><td><strong>🍎 海外苹果</strong></td><td><code>🍎 海外苹果</code></td><td>关闭</td></tr>
 <tr><td><strong>💠 海外微软</strong></td><td><code>💠 海外微软</code></td><td>关闭</td></tr>
