@@ -3103,7 +3103,6 @@ function main(config, profileName) {
       delete result.dns['fake-ip-range6'];
     }
     if (result.tun) {
-      delete result.tun['inet6-address'];
       if (Array.isArray(result.tun['route-address'])) {
         result.tun['route-address'] = result.tun['route-address'].filter(
           (address) => address !== '::/1' && address !== '8000::/1'

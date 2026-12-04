@@ -4400,7 +4400,6 @@ function main(config, profileName) {
       result.dns.ipv6 = false;
       delete result.dns['fake-ip-range6'];
     }
-    delete result.tun['inet6-address'];
     result.tun['route-address'] = (result.tun['route-address'] || []).filter(
       (address) => address.indexOf(':') < 0
     );
