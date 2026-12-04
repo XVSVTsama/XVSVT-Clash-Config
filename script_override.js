@@ -107,6 +107,9 @@ const SWITCHES = {
   '💬 LINE': false,
   '🎵 TikTok': false,
   '🎥 Netflix': false,
+  '📺 Abema': false,
+  '🐲 Bahamut': false,
+  '🅱️ BiliIntl': false,
   '🎧 Spotify': false,
   '🎬 Emby': false,
   '🍎 海外苹果': false,
@@ -160,6 +163,9 @@ const REMOVE_ROUTING_RULES_FOR_DISABLED_GROUPS = new Set([
   '💬 Discord',
   '👽 Reddit',
   '🎥 Netflix',
+  '📺 Abema',
+  '🐲 Bahamut',
+  '🅱️ BiliIntl',
   '💝 Patreon',
   '📚 EHentai',
   '☁️ PikPak',
@@ -227,6 +233,9 @@ const QUIC_REMOVED_NAMESERVER_POLICY_KEYS = new Set([
   'rule-set:discord',
   'rule-set:reddit',
   'rule-set:netflix',
+  'rule-set:abema',
+  'rule-set:bahamut',
+  'rule-set:biliintl',
   'rule-set:patreon',
   'rule-set:ehentai',
   'rule-set:pikpak',
@@ -454,6 +463,9 @@ const TEMPLATE = {
       "rule-set:discord": ["https://1.1.1.1/dns-query?proxy=💬 Discord#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=💬 Discord#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=💬 Discord&h3=false"],
       "rule-set:reddit": ["https://1.1.1.1/dns-query?proxy=👽 Reddit#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=👽 Reddit#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=👽 Reddit&h3=false"],
       "rule-set:netflix": ["https://1.1.1.1/dns-query?proxy=🎥 Netflix#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🎥 Netflix#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🎥 Netflix&h3=false"],
+      "rule-set:abema": ["https://1.1.1.1/dns-query?proxy=📺 Abema#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=📺 Abema#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=📺 Abema&h3=false"],
+      "rule-set:bahamut": ["https://1.1.1.1/dns-query?proxy=🐲 Bahamut#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🐲 Bahamut#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🐲 Bahamut&h3=false"],
+      "rule-set:biliintl": ["https://1.1.1.1/dns-query?proxy=🅱️ BiliIntl#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🅱️ BiliIntl#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🅱️ BiliIntl&h3=false"],
       "rule-set:patreon": ["https://1.1.1.1/dns-query?proxy=💝 Patreon#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=💝 Patreon#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=💝 Patreon&h3=false"],
       "rule-set:ehentai": ["https://1.1.1.1/dns-query?proxy=📚 EHentai#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=📚 EHentai#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=📚 EHentai&h3=false"],
       "rule-set:pikpak": ["https://1.1.1.1/dns-query?proxy=☁️ PikPak#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=☁️ PikPak#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=☁️ PikPak&h3=false"],
@@ -746,6 +758,48 @@ const TEMPLATE = {
       "include-all-proxies": true
     },
     {
+      "name": "📺 Abema",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-Qure-Style-SVG-AbemaTV.svg",
+      "type": "select",
+      "proxies": [
+        "👉 手动选择",
+        "♻️ 自动选择",
+        "🔄 负载均衡",
+        "DIRECT"
+      ],
+      // Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
+      "include-all": true,
+      "include-all-proxies": true
+    },
+    {
+      "name": "🐲 Bahamut",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-Qure-Style-SVG-Bahamut.svg",
+      "type": "select",
+      "proxies": [
+        "👉 手动选择",
+        "♻️ 自动选择",
+        "🔄 负载均衡",
+        "DIRECT"
+      ],
+      // Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
+      "include-all": true,
+      "include-all-proxies": true
+    },
+    {
+      "name": "🅱️ BiliIntl",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-Qure-Style-SVG-bilibili.svg",
+      "type": "select",
+      "proxies": [
+        "👉 手动选择",
+        "♻️ 自动选择",
+        "🔄 负载均衡",
+        "DIRECT"
+      ],
+      // Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
+      "include-all": true,
+      "include-all-proxies": true
+    },
+    {
       "name": "🎧 Spotify",
       "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-simple-icons-spotify.svg",
       "type": "select",
@@ -944,6 +998,14 @@ const TEMPLATE = {
       "url": "https://gh-proxy.com/https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/tiktok.mrs",
       "path": "./ruleset/tiktok.mrs",
     },
+    "abema": {
+      "type": "http",
+      "interval": 86400,
+      "behavior": "domain",
+      "format": "mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/abema.mrs",
+      "path": "./ruleset/abema.mrs",
+    },
     "ai": {
       "type": "http",
       "interval": 86400,
@@ -967,6 +1029,22 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geoip/apple.mrs",
       "path": "./ruleset/apple_ip.mrs",
+    },
+    "bahamut": {
+      "type": "http",
+      "interval": 86400,
+      "behavior": "domain",
+      "format": "mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/bahamut.mrs",
+      "path": "./ruleset/bahamut.mrs",
+    },
+    "biliintl": {
+      "type": "http",
+      "interval": 86400,
+      "behavior": "domain",
+      "format": "mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/biliintl.mrs",
+      "path": "./ruleset/biliintl.mrs",
     },
     "category-cryptocurrency": {
       "type": "http",
@@ -1493,6 +1571,9 @@ const TEMPLATE = {
     "RULE-SET,discord,💬 Discord",
     "RULE-SET,reddit,👽 Reddit",
     "RULE-SET,netflix,🎥 Netflix",
+    "RULE-SET,abema,📺 Abema",
+    "RULE-SET,bahamut,🐲 Bahamut",
+    "RULE-SET,biliintl,🅱️ BiliIntl",
     "RULE-SET,patreon,💝 Patreon",
     "RULE-SET,ehentai,📚 EHentai",
     "RULE-SET,pikpak,☁️ PikPak",
