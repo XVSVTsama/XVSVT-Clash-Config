@@ -112,8 +112,6 @@ const SWITCHES = {
   '🎵 TikTok': false,
   '🎥 Netflix': false,
   '🎧 Spotify': false,
-  '🚀 海外测速': false,
-  '🌐 IP属性检查': false,
   '🎬 Emby': false,
   '🍎 海外苹果': false,
   '💠 海外微软': false,
@@ -123,6 +121,8 @@ const SWITCHES = {
   '💝 Patreon': false,
   '📚 EHentai': false,
   '☁️ PikPak': false,
+  '🚀 海外测速': false,
+  '🌐 IP属性检查': false,
   '强制证书验证': false,
   '关闭 Reality 增强': false,
   '试开启节点UDP': false,
@@ -161,8 +161,6 @@ const REMOVE_ROUTING_RULES_FOR_DISABLED_GROUPS = new Set([
   '🔎 Google',
   '♾️ Meta',
   '🎧 Spotify',
-  '🚀 海外测速',
-  '🌐 IP属性检查',
   '🎬 Emby',
   '💬 Discord',
   '👽 Reddit',
@@ -170,6 +168,8 @@ const REMOVE_ROUTING_RULES_FOR_DISABLED_GROUPS = new Set([
   '💝 Patreon',
   '📚 EHentai',
   '☁️ PikPak',
+  '🚀 海外测速',
+  '🌐 IP属性检查',
   '💬 LINE',
 ]);
 
@@ -826,30 +826,6 @@ const TEMPLATE = {
       "include-all": true
     },
     {
-      "name": "🚀 海外测速",
-      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-Qure-Style-SVG-Speedtest.svg",
-      "type": "select",
-      "proxies": [
-        "👉 手动选择",
-        "♻️ 自动选择",
-        "🔄 负载均衡",
-        "DIRECT"
-      ],
-      "include-all": true
-    },
-    {
-      "name": "🌐 IP属性检查",
-      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-AIsouler-MyClash-WorldMap.svg",
-      "type": "select",
-      "proxies": [
-        "👉 手动选择",
-        "♻️ 自动选择",
-        "🔄 负载均衡",
-        "DIRECT"
-      ],
-      "include-all": true
-    },
-    {
       "name": "🎬 Emby",
       "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-simple-icons-emby.svg",
       "type": "select",
@@ -947,6 +923,30 @@ const TEMPLATE = {
     {
       "name": "☁️ PikPak",
       "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-Qure-Style-SVG-PikPak.svg",
+      "type": "select",
+      "proxies": [
+        "👉 手动选择",
+        "♻️ 自动选择",
+        "🔄 负载均衡",
+        "DIRECT"
+      ],
+      "include-all": true
+    },
+    {
+      "name": "🚀 海外测速",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-Qure-Style-SVG-Speedtest.svg",
+      "type": "select",
+      "proxies": [
+        "👉 手动选择",
+        "♻️ 自动选择",
+        "🔄 负载均衡",
+        "DIRECT"
+      ],
+      "include-all": true
+    },
+    {
+      "name": "🌐 IP属性检查",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-AIsouler-MyClash-WorldMap.svg",
       "type": "select",
       "proxies": [
         "👉 手动选择",
