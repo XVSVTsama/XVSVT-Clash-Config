@@ -12,8 +12,6 @@ const SWITCHES = {
   '🎵 TikTok': false,
   '🎥 Netflix': false,
   '🎧 Spotify': false,
-  '🚀 海外测速': false,
-  '🌐 IP属性检查': false,
   '🎬 Emby': false,
   '🍎 海外苹果': false,
   '💠 海外微软': false,
@@ -23,6 +21,8 @@ const SWITCHES = {
   '💝 Patreon': false,
   '📚 EHentai': false,
   '☁️ PikPak': false,
+  '🚀 海外测速': false,
+  '🌐 IP属性检查': false,
   '试开启节点UDP': false,
   'IPv6优先': false,
   '禁用端口入站': false,
@@ -48,8 +48,6 @@ const REMOVE_ROUTING_RULES_FOR_DISABLED_GROUPS = new Set([
   '🔎 Google',
   '♾️ Meta',
   '🎧 Spotify',
-  '🚀 海外测速',
-  '🌐 IP属性检查',
   '🎬 Emby',
   '💬 Discord',
   '👽 Reddit',
@@ -57,6 +55,8 @@ const REMOVE_ROUTING_RULES_FOR_DISABLED_GROUPS = new Set([
   '💝 Patreon',
   '📚 EHentai',
   '☁️ PikPak',
+  '🚀 海外测速',
+  '🌐 IP属性检查',
   '💬 LINE',
 ]);
 
@@ -550,32 +550,6 @@ const TEMPLATE = {
       "include-all-proxies": true
     },
     {
-      "name": "🚀 海外测速",
-      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-Qure-Style-SVG-Speedtest.svg",
-      "type": "select",
-      "proxies": [
-        "👉 手动选择",
-        "♻️ 自动选择",
-        "DIRECT"
-      ],
-      // Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
-      "include-all": true,
-      "include-all-proxies": true
-    },
-    {
-      "name": "🌐 IP属性检查",
-      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-AIsouler-MyClash-WorldMap.svg",
-      "type": "select",
-      "proxies": [
-        "👉 手动选择",
-        "♻️ 自动选择",
-        "DIRECT"
-      ],
-      // Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
-      "include-all": true,
-      "include-all-proxies": true
-    },
-    {
       "name": "🎬 Emby",
       "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-simple-icons-emby.svg",
       "type": "select",
@@ -680,6 +654,32 @@ const TEMPLATE = {
     {
       "name": "☁️ PikPak",
       "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-Qure-Style-SVG-PikPak.svg",
+      "type": "select",
+      "proxies": [
+        "👉 手动选择",
+        "♻️ 自动选择",
+        "DIRECT"
+      ],
+      // Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
+      "include-all": true,
+      "include-all-proxies": true
+    },
+    {
+      "name": "🚀 海外测速",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-Qure-Style-SVG-Speedtest.svg",
+      "type": "select",
+      "proxies": [
+        "👉 手动选择",
+        "♻️ 自动选择",
+        "DIRECT"
+      ],
+      // Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
+      "include-all": true,
+      "include-all-proxies": true
+    },
+    {
+      "name": "🌐 IP属性检查",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-AIsouler-MyClash-WorldMap.svg",
       "type": "select",
       "proxies": [
         "👉 手动选择",
