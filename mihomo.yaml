@@ -518,16 +518,6 @@ proxy-groups:
     type: select
     proxies: *proxy_default_choices
     include-all: true
-  - name: 🚀 海外测速
-    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-Qure-Style-SVG-Speedtest.svg"
-    type: select
-    proxies: *proxy_default_choices
-    include-all: true
-  - name: 🌐 IP属性检查
-    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-AIsouler-MyClash-WorldMap.svg"
-    type: select
-    proxies: *proxy_default_choices
-    include-all: true
   - name: 🎬 Emby
     icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-simple-icons-emby.svg"
     type: select
@@ -593,6 +583,16 @@ proxy-groups:
     include-all: true
   - name: ☁️ PikPak
     icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-Qure-Style-SVG-PikPak.svg"
+    type: select
+    proxies: *proxy_default_choices
+    include-all: true
+  - name: 🚀 海外测速
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-Qure-Style-SVG-Speedtest.svg"
+    type: select
+    proxies: *proxy_default_choices
+    include-all: true
+  - name: 🌐 IP属性检查
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-AIsouler-MyClash-WorldMap.svg"
     type: select
     proxies: *proxy_default_choices
     include-all: true

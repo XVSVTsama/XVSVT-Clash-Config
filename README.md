@@ -133,8 +133,6 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCu
 <tr><td><strong>🎵 TikTok</strong></td><td>TikTok 单独选出口</td><td>引用规则集合：<code>TikTok</code></td></tr>
 <tr><td><strong>🎥 Netflix</strong></td><td>Netflix 单独选出口</td><td>引用规则集合：<code>netflix</code></td></tr>
 <tr><td><strong>🎧 Spotify</strong></td><td>Spotify 单独选出口</td><td>引用规则集合：<code>spotify</code></td></tr>
-<tr><td><strong>🚀 海外测速</strong></td><td>海外测速服务单独选出口</td><td>引用规则集合：<code>category-speedtest</code>（逻辑规则排除 <code>category-speedtest@cn</code>）</td></tr>
-<tr><td><strong>🌐 IP属性检查</strong></td><td>IP 属性检查服务单独选出口</td><td>引用规则集合：<code>category-ip-geo-detect</code></td></tr>
 <tr><td><strong>🎬 Emby</strong></td><td>Emby 类客户端单独选出口</td><td>使用进程名称匹配：com.mountains.hills、com.hamhub.app、com.oumi.utility.media.hub、com.feifeiduck.capyplayer、com.attempt.afusekt、com.hush.yamby、com.railux.mobile、com.yumilo.player、HillsLite.exe、HillsPlayer.exe</td></tr>
 <tr><td><strong>🍎 海外苹果</strong></td><td>海外 Apple 服务单独选出口</td><td>引用规则集合：<code>apple</code>、<code>apple_ip</code></td></tr>
 <tr><td><strong>💠 海外微软</strong></td><td>海外 Microsoft 服务单独选出口</td><td>引用规则集合：<code>microsoft</code>、<code>microsoft_ip</code></td></tr>
@@ -144,6 +142,8 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCu
 <tr><td><strong>💝 Patreon</strong></td><td>Patreon 单独选出口</td><td>引用规则集合：<code>patreon</code></td></tr>
 <tr><td><strong>📚 EHentai</strong></td><td>EHentai 单独选出口</td><td>引用规则集合：<code>ehentai</code></td></tr>
 <tr><td><strong>☁️ PikPak</strong></td><td>PikPak 单独选出口</td><td>引用规则集合：<code>pikpak</code></td></tr>
+<tr><td><strong>🚀 海外测速</strong></td><td>海外测速服务单独选出口</td><td>引用规则集合：<code>category-speedtest</code>（逻辑规则排除 <code>category-speedtest@cn</code>）</td></tr>
+<tr><td><strong>🌐 IP属性检查</strong></td><td>IP 属性检查服务单独选出口</td><td>引用规则集合：<code>category-ip-geo-detect</code></td></tr>
 <tr><td><strong>FCM</strong></td><td>Google FCM 推送单独选出口</td><td>引用规则集合：<code>googlefcm</code></td></tr>
 </tbody>
 </table>
@@ -252,8 +252,6 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCu
 <tr><td><strong>🎵 TikTok</strong></td><td><code>🎵 TikTok</code></td><td>关闭</td></tr>
 <tr><td><strong>🎥 Netflix</strong></td><td><code>🎥 Netflix</code></td><td>关闭</td></tr>
 <tr><td><strong>🎧 Spotify</strong></td><td><code>🎧 Spotify</code></td><td>关闭</td></tr>
-<tr><td><strong>🚀 海外测速</strong></td><td><code>🚀 海外测速</code></td><td>关闭</td></tr>
-<tr><td><strong>🌐 IP属性检查</strong></td><td><code>🌐 IP属性检查</code></td><td>关闭</td></tr>
 <tr><td><strong>🎬 Emby</strong></td><td><code>🎬 Emby</code></td><td>关闭</td></tr>
 <tr><td><strong>🍎 海外苹果</strong></td><td><code>🍎 海外苹果</code></td><td>关闭</td></tr>
 <tr><td><strong>💠 海外微软</strong></td><td><code>💠 海外微软</code></td><td>关闭</td></tr>
@@ -263,6 +261,8 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCu
 <tr><td><strong>💝 Patreon</strong></td><td><code>💝 Patreon</code></td><td>关闭</td></tr>
 <tr><td><strong>📚 EHentai</strong></td><td><code>📚 EHentai</code></td><td>关闭</td></tr>
 <tr><td><strong>☁️ PikPak</strong></td><td><code>☁️ PikPak</code></td><td>关闭</td></tr>
+<tr><td><strong>🚀 海外测速</strong></td><td><code>🚀 海外测速</code></td><td>关闭</td></tr>
+<tr><td><strong>🌐 IP属性检查</strong></td><td><code>🌐 IP属性检查</code></td><td>关闭</td></tr>
 </tbody>
 </table>
 
