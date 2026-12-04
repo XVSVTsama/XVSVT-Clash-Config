@@ -155,112 +155,22 @@ const SWITCHES = {
 };
 
 // 关闭这些业务组时删除指向它们的路由规则，而不是把规则改写到全局兜底。
-const REMOVE_ROUTING_RULES_FOR_DISABLED_GROUPS = new Set([
-  '📲 Telegram',
-  '🎮 Games-Global',
-  '🍎 海外苹果',
-  '💠 海外微软',
-  '🎮 Steam平台（非下载/CDN）',
-  '✖️ Twitter',
-  '🤖 AI大模型',
-  '🎵 TikTok',
-  '💳 金融支付',
-  '🔎 Google',
-  '♾️ Meta',
-  '🎧 Spotify',
-  '🎬 Emby',
-  '💬 Discord',
-  '👽 Reddit',
-  '🎥 Netflix',
-  '📺 Abema',
-  '🐲 Bahamut',
-  '🅱️ BiliIntl',
-  '💝 Patreon',
-  '📚 EHentai',
-  '☁️ PikPak',
-  '🚀 海外测速',
-  '🌐 IP属性检查',
-  '💬 LINE',
+const ROUTING_RULES_REMOVAL_EXEMPT_GROUPS = new Set([
+  '🌍 PROXY',
+  '👉 手动选择',
+  '♻️ 自动选择',
+  '🔄 负载均衡',
+  'FCM',
+  'consistent-hashing',
+  'round-robin',
+  'sticky-sessions',
 ]);
 
-const QUIC_REMOVED_NAMESERVER_POLICY_KEYS = new Set([
-  'rule-set:microsoft',
-  'rule-set:apple',
-  'rule-set:telegram_domain',
-  'rule-set:google',
-  'rule-set:google-cn',
-  'rule-set:Gemini_Domain',
-  'rule-set:meta',
-  '+.muse.ai',
-  'hatch-api.meta.ai',
-  'api.meta.ai',
-  'agent.meta.ai',
-  '+.metaaivm.com',
-  'auth.meta.com',
-  'meta.graph.meta.com',
-  'edge-metaclaw-http.c10r.facebook.com',
-  'shortwave.facebook.com',
-  'node.hatch.one',
-  '+.hark.com',
-  '+.wabi.ai',
-  '+.tabbyml.com',
-  '+.pickle.com',
-  'api.anthropic.com',
-  'console.anthropic.com',
-  'statsig.anthropic.com',
-  'status.anthropic.com',
-  'sentry.anthropic.com',
-  'support.anthropic.com',
-  'mcp-proxy.anthropic.com',
-  'platform.claude.com',
-  'code.claude.com',
-  'downloads.claude.ai',
-  'bridge.claudeusercontent.com',
-  'cdn.growthbook.io',
-  'cdn.usefathom.com',
-  'registry.npmjs.org',
-  'storage.googleapis.com',
-  'formulae.brew.sh',
-  'http-intake.logs.us5.datadoghq.com',
-  'browser-intake-us5-datadoghq.com',
-  'servd-anthropic-website.b-cdn.net',
-  'claudemcpclient.com',
-  'claudemcpcontent.com',
-  '+.anthropic.com',
-  '+.claude.ai',
-  '+.claude.com',
-  '+.claudeusercontent.com',
-  '+.clau.de',
-  '+.modelcontextprotocol.io',
-  'anthropic.com.cdn.cloudflare.net',
-  'anthropic-com.ghost.io',
-  '+.sentry.io',
-  '+.statsigapi.net',
-  'rule-set:ai',
-  'rule-set:spotify',
-  'rule-set:category-speedtest',
-  'rule-set:discord',
-  'rule-set:reddit',
-  'rule-set:netflix',
-  'rule-set:abema',
-  'rule-set:bahamut',
-  'rule-set:biliintl',
-  'rule-set:patreon',
-  'rule-set:ehentai',
-  'rule-set:pikpak',
-  'rule-set:line',
-  'd3r7nsslvs6aaf.cloudfront.net',
-  'rule-set:category-cryptocurrency',
-  'rule-set:category-ip-geo-detect',
-  'rule-set:paypal',
-  'rule-set:stripe',
-  'rule-set:visa',
-  'rule-set:mastercard',
-  'rule-set:wise',
-  'rule-set:twitter-x-domain',
-  'rule-set:steam',
-  'rule-set:games',
-  'rule-set:TikTok',
+const NAMESERVER_POLICY_QUIC_EXEMPT_KEYS = new Set([
+  'rule-set:douyin',
+  'rule-set:geolocation-cn,cn-additional,apple-cn,microsoft-cn,games-cn',
+  'rule-set:private',
+  'rule-set:proxy@direct',
 ]);
 
 // ============================================================================
@@ -1733,6 +1643,16 @@ const TEMPLATE = {
     "NETWORK,UDP,REJECT"
   ]
 };
+const REMOVE_ROUTING_RULES_FOR_DISABLED_GROUPS = new Set(
+  TEMPLATE['proxy-groups']
+    .map((group) => group.name)
+    .filter((name) => !ROUTING_RULES_REMOVAL_EXEMPT_GROUPS.has(name))
+);
+const QUIC_REMOVED_NAMESERVER_POLICY_KEYS = new Set(
+  Object.keys(TEMPLATE.dns['nameserver-policy'] || {}).filter(
+    (key) => !NAMESERVER_POLICY_QUIC_EXEMPT_KEYS.has(key)
+  )
+);
 
 // 模板中所有 type=load-balance 的隐藏子组：跟随「🔄 负载均衡」开关启停，不单独提供开关。
 const LOAD_BALANCE_STRATEGY_GROUP_NAMES = TEMPLATE['proxy-groups']
