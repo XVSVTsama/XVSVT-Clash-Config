@@ -12,7 +12,7 @@
 
 ## 尺寸与视觉归一化
 
-当前配置引用的 48 张图标（8 PNG、40 SVG）统一按以下原则处理：
+当前配置引用的 51 张图标（8 PNG、43 SVG）统一按以下原则处理：
 
 - PNG 使用 **144×144 像素**透明画布；SVG 使用 **`viewBox="0 0 100 100"`**。按完整可见图形边界等比缩放并居中，不拉伸、不裁掉可见内容，也不以其他图案替换原稿。
 - 图形最长可见边以画布的**约 80%**为目标，四周保留留白。占比是视觉目标而非逐像素硬阈值；抗锯齿、低透明度边缘和阴影会使实际非透明边界略有差异，处理时仍保留这些内容。
@@ -52,6 +52,9 @@
 | --- | --- | --- |
 | `upstream-Qure-Style-SVG-PikPak.svg` | [common/PikPak.svg](https://github.com/aaANDkk/Qure_Style_SVG/blob/8c483c202fc160aee1ab93eb7e0d68a0854834fd/icon/svg/common/PikPak.svg) | PikPak 组 |
 | `upstream-Qure-Style-SVG-Speedtest.svg` | [common/Speedtest.svg](https://github.com/aaANDkk/Qure_Style_SVG/blob/8c483c202fc160aee1ab93eb7e0d68a0854834fd/icon/svg/common/Speedtest.svg) | 海外测速组 |
+| `upstream-Qure-Style-SVG-AbemaTV.svg` | [common/AbemaTV.svg](https://github.com/aaANDkk/Qure_Style_SVG/blob/8c483c202fc160aee1ab93eb7e0d68a0854834fd/icon/svg/common/AbemaTV.svg) | Abema 组 |
+| `upstream-Qure-Style-SVG-Bahamut.svg` | [common/Bahamut.svg](https://github.com/aaANDkk/Qure_Style_SVG/blob/8c483c202fc160aee1ab93eb7e0d68a0854834fd/icon/svg/common/Bahamut.svg) | Bahamut 组 |
+| `upstream-Qure-Style-SVG-bilibili.svg` | [common/bilibili.svg](https://github.com/aaANDkk/Qure_Style_SVG/blob/8c483c202fc160aee1ab93eb7e0d68a0854834fd/icon/svg/common/bilibili.svg) | BiliIntl 组 |
 | `upstream-Qure-Style-SVG-Netherlands.svg` | [flag/Netherlands.svg](https://github.com/aaANDkk/Qure_Style_SVG/blob/8c483c202fc160aee1ab93eb7e0d68a0854834fd/icon/svg/flag/Netherlands.svg) | TGDC 阿姆斯特丹组 |
 | `upstream-Qure-Style-SVG-United_States.svg` | [flag/United_States.svg](https://github.com/aaANDkk/Qure_Style_SVG/blob/8c483c202fc160aee1ab93eb7e0d68a0854834fd/icon/svg/flag/United_States.svg) | TGDC 迈阿密组 |
 | `upstream-Qure-Style-SVG-Singapore.svg` | [flag/Singapore.svg](https://github.com/aaANDkk/Qure_Style_SVG/blob/8c483c202fc160aee1ab93eb7e0d68a0854834fd/icon/svg/flag/Singapore.svg) | TGDC 新加坡组 |
