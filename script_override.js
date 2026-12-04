@@ -111,6 +111,9 @@ const SWITCHES = {
   '💬 LINE': false,
   '🎵 TikTok': false,
   '🎥 Netflix': false,
+  '📺 Abema': false,
+  '🐲 Bahamut': false,
+  '🅱️ BiliIntl': false,
   '🎧 Spotify': false,
   '🎬 Emby': false,
   '🍎 海外苹果': false,
@@ -164,6 +167,9 @@ const REMOVE_ROUTING_RULES_FOR_DISABLED_GROUPS = new Set([
   '💬 Discord',
   '👽 Reddit',
   '🎥 Netflix',
+  '📺 Abema',
+  '🐲 Bahamut',
+  '🅱️ BiliIntl',
   '💝 Patreon',
   '📚 EHentai',
   '☁️ PikPak',
@@ -231,6 +237,9 @@ const QUIC_REMOVED_NAMESERVER_POLICY_KEYS = new Set([
   'rule-set:discord',
   'rule-set:reddit',
   'rule-set:netflix',
+  'rule-set:abema',
+  'rule-set:bahamut',
+  'rule-set:biliintl',
   'rule-set:patreon',
   'rule-set:ehentai',
   'rule-set:pikpak',
@@ -520,6 +529,9 @@ const TEMPLATE = {
       "rule-set:discord": ["https://cloudflare-dns.com/dns-query#💬 Discord", "https://dns.google/dns-query#💬 Discord", "https://unfiltered.adguard-dns.com/dns-query#💬 Discord"],
       "rule-set:reddit": ["https://cloudflare-dns.com/dns-query#👽 Reddit", "https://dns.google/dns-query#👽 Reddit", "https://unfiltered.adguard-dns.com/dns-query#👽 Reddit"],
       "rule-set:netflix": ["https://cloudflare-dns.com/dns-query#🎥 Netflix", "https://dns.google/dns-query#🎥 Netflix", "https://unfiltered.adguard-dns.com/dns-query#🎥 Netflix"],
+      "rule-set:abema": ["https://cloudflare-dns.com/dns-query#📺 Abema", "https://dns.google/dns-query#📺 Abema", "https://unfiltered.adguard-dns.com/dns-query#📺 Abema"],
+      "rule-set:bahamut": ["https://cloudflare-dns.com/dns-query#🐲 Bahamut", "https://dns.google/dns-query#🐲 Bahamut", "https://unfiltered.adguard-dns.com/dns-query#🐲 Bahamut"],
+      "rule-set:biliintl": ["https://cloudflare-dns.com/dns-query#🅱️ BiliIntl", "https://dns.google/dns-query#🅱️ BiliIntl", "https://unfiltered.adguard-dns.com/dns-query#🅱️ BiliIntl"],
       "rule-set:patreon": ["https://cloudflare-dns.com/dns-query#💝 Patreon", "https://dns.google/dns-query#💝 Patreon", "https://unfiltered.adguard-dns.com/dns-query#💝 Patreon"],
       "rule-set:ehentai": ["https://cloudflare-dns.com/dns-query#📚 EHentai", "https://dns.google/dns-query#📚 EHentai", "https://unfiltered.adguard-dns.com/dns-query#📚 EHentai"],
       "rule-set:pikpak": ["https://cloudflare-dns.com/dns-query#☁️ PikPak", "https://dns.google/dns-query#☁️ PikPak", "https://unfiltered.adguard-dns.com/dns-query#☁️ PikPak"],
@@ -787,6 +799,42 @@ const TEMPLATE = {
       "include-all": true
     },
     {
+      "name": "📺 Abema",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-Qure-Style-SVG-AbemaTV.svg",
+      "type": "select",
+      "proxies": [
+        "👉 手动选择",
+        "♻️ 自动选择",
+        "🔄 负载均衡",
+        "DIRECT"
+      ],
+      "include-all": true
+    },
+    {
+      "name": "🐲 Bahamut",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-Qure-Style-SVG-Bahamut.svg",
+      "type": "select",
+      "proxies": [
+        "👉 手动选择",
+        "♻️ 自动选择",
+        "🔄 负载均衡",
+        "DIRECT"
+      ],
+      "include-all": true
+    },
+    {
+      "name": "🅱️ BiliIntl",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-Qure-Style-SVG-bilibili.svg",
+      "type": "select",
+      "proxies": [
+        "👉 手动选择",
+        "♻️ 自动选择",
+        "🔄 负载均衡",
+        "DIRECT"
+      ],
+      "include-all": true
+    },
+    {
       "name": "🎧 Spotify",
       "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-simple-icons-spotify.svg",
       "type": "select",
@@ -963,6 +1011,14 @@ const TEMPLATE = {
       "url": "https://gh-proxy.com/https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/tiktok.mrs",
       "path": "./ruleset/tiktok.mrs",
     },
+    "abema": {
+      "type": "http",
+      "interval": 86400,
+      "behavior": "domain",
+      "format": "mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/abema.mrs",
+      "path": "./ruleset/abema.mrs",
+    },
     "ai": {
       "type": "http",
       "interval": 86400,
@@ -986,6 +1042,22 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geoip/apple.mrs",
       "path": "./ruleset/apple_ip.mrs",
+    },
+    "bahamut": {
+      "type": "http",
+      "interval": 86400,
+      "behavior": "domain",
+      "format": "mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/bahamut.mrs",
+      "path": "./ruleset/bahamut.mrs",
+    },
+    "biliintl": {
+      "type": "http",
+      "interval": 86400,
+      "behavior": "domain",
+      "format": "mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/biliintl.mrs",
+      "path": "./ruleset/biliintl.mrs",
     },
     "category-cryptocurrency": {
       "type": "http",
@@ -1512,6 +1584,9 @@ const TEMPLATE = {
     "RULE-SET,discord,💬 Discord",
     "RULE-SET,reddit,👽 Reddit",
     "RULE-SET,netflix,🎥 Netflix",
+    "RULE-SET,abema,📺 Abema",
+    "RULE-SET,bahamut,🐲 Bahamut",
+    "RULE-SET,biliintl,🅱️ BiliIntl",
     "RULE-SET,patreon,💝 Patreon",
     "RULE-SET,ehentai,📚 EHentai",
     "RULE-SET,pikpak,☁️ PikPak",
