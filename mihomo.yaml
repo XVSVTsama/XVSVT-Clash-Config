@@ -80,6 +80,7 @@ listeners:
       - echs_direct_ip
     fakeip-icmp: reply
     local:
+      enable: true
       data-plane: cgroup
       dns-mode: respect_policy
       ipv6: true

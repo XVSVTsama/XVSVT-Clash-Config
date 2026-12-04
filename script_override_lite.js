@@ -207,6 +207,7 @@ const TEMPLATE = {
       ],
       "fakeip-icmp": "reply",
       "local": {
+        "enable": true,
         "data-plane": "cgroup",
         "dns-mode": "respect_policy",
         "ipv6": true,
@@ -3037,21 +3038,6 @@ function removeUnusedRuleProviders(result) {
   });
 }
 
-function applyEbpfListener(result) {
-  (result.listeners || []).forEach((listener) => {
-    if (!listener || listener.type !== 'ebpf') return;
-    delete listener.mode;
-    listener.local = Object.assign({}, listener.local, {
-      'data-plane': listener.local && listener.local['data-plane'] === 'tc' ? 'tc' : 'cgroup',
-      'dns-mode': (listener.local && listener.local['dns-mode']) || 'respect_policy',
-      ipv6: !(listener.local && listener.local.ipv6 === false),
-      'bypass-private-address': !(listener.local && listener.local['bypass-private-address'] === false)
-    });
-    delete listener.local.enable;
-    delete listener.local.enabled;
-  });
-}
-
 const CN_ENCRYPTED_DNS = new Set([
   'tls://223.5.5.5',
   'https://1.12.12.12/dns-query',
@@ -3198,8 +3184,6 @@ function main(config, profileName) {
     delete result.authentication;
     delete result['skip-auth-prefixes'];
   }
-
-  applyEbpfListener(result);
 
   const keepIPv6 = SWITCHES['IPv6优先'] === true;
   result.ipv6 = keepIPv6;

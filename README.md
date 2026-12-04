@@ -66,7 +66,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/liuran
 | fake-IP ICMP | `fakeip-icmp: reply`，由内核应答发往 fake-IP 的 ICMP Echo |
 | DNS 劫持 | `local` 的 `dns-mode` 为 `respect_policy`，按 UID／来源策略决定是否劫持 |
 | `IPv6优先` | 控制核心侧 IPv6 字段和 `local` 的 `ipv6` |
-| `enable` / `exclude-uid` | 由客户端注入；脚本移除 `mode` 与角色上的 `enable`，避免与客户端注入字段冲突 |
+| `local.enable` / `exclude-uid` | `local.enable` 由脚本与 YAML 模板显式写明 `true`；`exclude-uid` 由客户端按实际应用名单注入 |
 | TUN 专属开关 | 脚本不包含 `TUN MTU改为9000` 与 `开启端点独立NAT` |
 
 ### 字段来源
@@ -84,7 +84,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/liuran
 - `mode` 与 `local.enable` 只能二选一，同时写会被内核拒绝。
 - `bypass-rule-set` 只认 `behavior: ipcidr` 的规则集；顶层列表对所有角色生效，角色级列表只追加该角色。规则集内容更新不用重载。
 - `fakeip-icmp: reply` 需要一个 TC 承载：`local.data-plane: tc`。手机本机流量走 cgroup，看不到 ICMP，本机 ping fake-IP 仍然超时。
-- `enable` 与 `exclude-uid` 由客户端注入；纯 mihomo 环境要自己补，否则监听不会启用。
+- `exclude-uid` 由客户端注入；`local.enable` 已由脚本与 YAML 模板显式写明 `true`，纯 mihomo 环境不必再补。
 - 放行发生在规则之前：命中放行表的目标不再经过任何规则，`REJECT` 类规则（`HijackingPlus`、`SKK` 的 reject 规则集等）对它们无效，这些连接也不进连接列表与流量统计；走 fake-IP 的流程不受影响，fake-IP 段本身始终强制拦截。
 - 换回主线内核时，`listeners` 里的 eBPF 项必须一起去掉，否则核心起不来。
 
@@ -212,7 +212,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/liuran
   - 四种剔除（`降权或剔除≥2x`、`降权或剔除≤0.5x`、`降权或剔除免费`、`实验剔除指定类型`）执行前预扫 `dialer-proxy`：被指向的节点与自带 `dialer-proxy` 的节点一律不剔除；`自动选择改用Smart` 开启时，前三种的命中判定同样跳过这些受保护节点（不进入降权/升权集合）
 - **DNS**：动态合并出 `dns.proxy-server-nameserver-policy`（模板不预置该键，以脚本计算结果为准），细节见下方流程图。
 
-- **开关**：全部开关统一在脚本顶部的 `SWITCHES` 表中编辑，共 51 个——与 `main` 相同的 49 个（28 个策略组开关与 21 个功能开关）加本分支的 `禁用端口入站` 与 `自动选择改用Smart`（均已并入下方纯功能开关表）。脚本另行处理 eBPF listener（移除与客户端注入冲突的字段），见[入站配置](#inbound)。本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs` 。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
+- **开关**：全部开关统一在脚本顶部的 `SWITCHES` 表中编辑，共 51 个——与 `main` 相同的 49 个（28 个策略组开关与 21 个功能开关）加本分支的 `禁用端口入站` 与 `自动选择改用Smart`（均已并入下方纯功能开关表）。脚本的 eBPF listener 模板显式写明 `local.enable`，见[入站配置](#inbound)。本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs` 。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
 
 ### lite 版与 full 版的差异
 

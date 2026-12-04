@@ -19,7 +19,7 @@
  *    （本机流量走 cgroup）。字段 schema 以 liuran001/mihomo 的
  *    docs/ebpf-inbound.md 为准，内核同样用该仓库的 -ebpf 构建；实现上游是 TanakaLun/mihomo
  *    的 ebpf-inbound 分支，数据面库为 CHIZI-0618/sing-ebpf。
- *    enable 与 exclude-uid 由客户端注入，脚本只写角色参数；预留段由内核内置强制放行，
+ *    local.enable 由脚本显式写明，exclude-uid 由客户端注入；预留段由内核内置强制放行，
  *    国内 IP 交给 bypass-rule-set，命中的目标不进用户态，规则段因此不再写
  *    RULE-SET,echs_direct_ip,DIRECT,no-resolve。IPv6优先 只切核心侧与两个角色的 ipv6。
  *
@@ -315,7 +315,7 @@ const TEMPLATE = {
   },
   // eBPF 透明入站：字段 schema 与实际适配内核来自 liuran001/mihomo（docs/ebpf-inbound.md），
   // 上游实现见 TanakaLun/mihomo（ebpf-inbound 分支 / automation/ebpf-*），数据面为 sing-ebpf。
-  // 这里只给角色参数；enable、exclude-uid 由客户端按实际应用名单注入。
+  // enable 由脚本显式写明；exclude-uid 由客户端按实际应用名单注入。
   // bypass-rule-set 里的规则集由内核填充 LPM 表：命中的目标在内核直接放行，不进用户态，
   // 规则段因此不需要再写一条同源的直连规则；fakeip-icmp 让 fake-ip 的 ICMP Echo 也在内核里应答。
   "listeners": [
@@ -332,6 +332,7 @@ const TEMPLATE = {
       ],
       "fakeip-icmp": "reply",
       "local": {
+        "enable": true,
         "data-plane": "cgroup",
         "dns-mode": "respect_policy",
         "ipv6": true,
@@ -4350,27 +4351,6 @@ function removeUnusedRuleProviders(result) {
 // 入口函数：支持 JS 覆写的客户端会调用 main(config) 并使用其返回值
 // ============================================================================
 
-// ============================================================================
-// eBPF 入站：只声明 local 角色（本机流量走 cgroup）
-// ----------------------------------------------------------------------------
-// 角色参数写在这里；enable 与 exclude-uid 由客户端按实际应用名单注入。
-// ============================================================================
-function applyEbpfListener(result) {
-  result.listeners.forEach((listener) => {
-    if (listener.type !== 'ebpf') {
-      return;
-    }
-    delete listener.mode;
-    listener.local = Object.assign({}, listener.local, {
-      'data-plane': listener.local && listener.local['data-plane'] === 'tc' ? 'tc' : 'cgroup',
-      'dns-mode': (listener.local && listener.local['dns-mode']) || 'respect_policy',
-      ipv6: !(listener.local && listener.local.ipv6 === false),
-      'bypass-private-address': !(listener.local && listener.local['bypass-private-address'] === false)
-    });
-    delete listener.local.enable;
-    delete listener.local.enabled;
-  });
-}
 
 // ---- 国内 DNS 改用系统：默认关闭；开启后把国内公共加密 DNS 换成 system，明文解析器保留 ----
 const CN_ENCRYPTED_DNS = new Set([
@@ -4541,9 +4521,6 @@ function main(config, profileName) {
     delete result.authentication;
     delete result['skip-auth-prefixes'];
   }
-
-  // ---- 0. eBPF 入站：本机/共享角色由自动识别的下联接口决定 ----
-  applyEbpfListener(result);
 
   if (SWITCHES['代理节点 DNS 使用国内'] === true && result.dns) {
     result.dns['proxy-server-nameserver'] = [
