@@ -30,7 +30,7 @@
 
 ---
 
-本分支面向 [meow](https://github.com/meow-rs/meow-rs) 内核（Meow 客户端及其他使用该内核的软件/模块）。入站是 `listeners` 中名为 `tproxy-in` 的 `tproxy` listener，监听 `0.0.0.0:9898` 并启用 UDP；`tun` 仅保留 `enable: false`；`IPv6优先` 控制核心侧 IPv6 配置。其余分流、规则与 DNS 模型与 `main` 相同，DNS 条目与部分键按 meow 的语法与支持面改写（见 YAML 说明的「meow 适配差异」）。
+本分支面向 [meow](https://github.com/meow-rs/meow-rs) 内核（Meow 客户端及其他使用该内核的软件/模块）。入站是 `listeners` 中名为 `tproxy-in` 的 `tproxy` listener，监听 `0.0.0.0:9898` 并启用 UDP；`tun` 仅保留 `enable: false`；`IPv6优先` 控制核心侧 IPv6 配置。其余分流、规则与 DNS 模型与默认主分支 `MetaCubeX/mihomo/tun` 相同，DNS 条目与部分键按 meow 的语法与支持面改写（见 YAML 说明的「meow 适配差异」）。
 
 <a id="usage"></a>
 
@@ -78,7 +78,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 
 <br>
 
-`mihomo.yaml` 是本分支的基准配置模板，不含任何节点，不可直接使用。与 `main` 的差异：入站为 `listeners` 中的 `tproxy-in`，顶层 `tun` 只保留 `enable: false`（见[入站配置](#inbound)）；DNS 条目形式与若干键按 meow 改写（见下）；其余分流组、规则与规则集与 `main` 逐项相同。
+`mihomo.yaml` 是本分支的基准配置模板，不含任何节点，不可直接使用。与默认主分支 `MetaCubeX/mihomo/tun` 的差异：入站为 `listeners` 中的 `tproxy-in`，顶层 `tun` 只保留 `enable: false`（见[入站配置](#inbound)）；DNS 条目形式与若干键按 meow 改写（见下）；其余分流组、规则与规则集与默认主分支 `MetaCubeX/mihomo/tun` 逐项相同。
 
 ### meow 适配差异
 
@@ -202,7 +202,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
   - 四种剔除（`剔除≥2x`、`剔除≤0.5x`、`剔除免费`、`实验剔除指定类型`）执行前预扫 `dialer-proxy`：被指向的节点与自带 `dialer-proxy` 的节点一律不剔除
 - **DNS**：动态合并出 `dns.proxy-server-nameserver-policy`（模板不预置该键，以脚本计算结果为准），细节见下方流程图。
 
-- **开关**：全部开关统一在脚本顶部的 `SWITCHES` 表中编辑，共 50 个——与 `main` 对应的 49 个（28 个策略组开关与 21 个功能开关，其中 `国内DNS改用明文` 对应 `main` 的 `国内DNS改用系统`）加本分支的 `禁用端口入站`（已并入下方纯功能开关表）。本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs` 。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
+- **开关**：全部开关统一在脚本顶部的 `SWITCHES` 表中编辑，共 50 个——与默认主分支 `MetaCubeX/mihomo/tun` 对应的 49 个（28 个策略组开关与 21 个功能开关，其中 `国内DNS改用明文` 对应默认主分支 `MetaCubeX/mihomo/tun` 的 `国内DNS改用系统`）加本分支的 `禁用端口入站`（已并入下方纯功能开关表）。本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs` 。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
 
 ### less-Optional 版与 standard 版的差异
 
@@ -235,7 +235,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 
 ### 🗂 代理组与开关（脚本合并后）
 
-本分支的开关与 `main` 的对应关系如下：28 个策略组开关、由功能开关控制存在形态的组、16 个纯功能开关，名称与默认值均与 `main` 相同（唯一例外是 `国内DNS改用明文`，对应 `main` 的 `国内DNS改用系统`，因 meow 没有 system 解析器而单独命名，见下方开关表），只是改值位置从 `ruleOptionsEnable` 换成 `SWITCHES` 表；余下 1 个入站相关开关 `禁用端口入站` 已并入下方纯功能开关表。
+本分支的开关与默认主分支 `MetaCubeX/mihomo/tun` 的对应关系如下：28 个策略组开关、由功能开关控制存在形态的组、16 个纯功能开关，名称与默认值均与默认主分支 `MetaCubeX/mihomo/tun` 相同（唯一例外是 `国内DNS改用明文`，对应默认主分支 `MetaCubeX/mihomo/tun` 的 `国内DNS改用系统`，因 meow 没有 system 解析器而单独命名，见下方开关表），只是改值位置从 `ruleOptionsEnable` 换成 `SWITCHES` 表；余下 1 个入站相关开关 `禁用端口入站` 已并入下方纯功能开关表。
 
 **策略组开关（28 个）**
 
