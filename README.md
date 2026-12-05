@@ -619,6 +619,7 @@ venn-beta
 - 本仓库没有计划安排链式代理，需要链式代理的用户请自行安排。
 - 管理 API 默认绑定所有网络接口，公开模板也使用固定密钥；部署前请限制管理端口访问，并更换为独有强随机密钥。
 - blackmatrix7/ios_rule_script 的作者已在 [#1747](https://github.com/blackmatrix7/ios_rule_script/issues/1747) 宣布迁移至 [magical404/MagicRule](https://github.com/magical404/MagicRule)（随缘更新），原仓库将于 2026 年底彻底停止自动更新；本仓库当前配置未直接引用该规则源，致谢保留仅作来源记录。
+- `入口解析` 的维护区默认为空，等效于不生效，需用户手动在维护区填入节点才起作用；若已实际使用该功能，后续更新脚本前请先自行记录当前填入的节点，获取新版脚本后再填回。
 
 <a id="disclaimer"></a>
 
