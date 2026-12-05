@@ -77,7 +77,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-an
 
 <br>
 
-`mihomo.yaml` 是本分支的基准配置模板，不含任何节点，不可直接使用。与 `main` 的差异：入站方面，没有顶层 `tun`、不设 `listeners`，也不定义端口入站五项（`port`、`socks-port`、`mixed-port`、`authentication`、`skip-auth-prefixes`）；另按 Concord 的支持面删除字段：规则集 provider 的 `path-in-bundle`（41 处）、顶层 `external-ui`、`external-ui-name`、`external-ui-url` 与 `etag-support`。其余分流组、规则、规则集与 DNS 与 `main` 逐项相同。
+`mihomo.yaml` 是本分支的基准配置模板，不含任何节点，不可直接使用。与默认主分支 `MetaCubeX/mihomo/tun` 的差异：入站方面，没有顶层 `tun`、不设 `listeners`，也不定义端口入站五项（`port`、`socks-port`、`mixed-port`、`authentication`、`skip-auth-prefixes`）；另按 Concord 的支持面删除字段：规则集 provider 的 `path-in-bundle`（41 处）、顶层 `external-ui`、`external-ui-name`、`external-ui-url` 与 `etag-support`。其余分流组、规则、规则集与 DNS 与默认主分支 `MetaCubeX/mihomo/tun` 逐项相同。
 
 ### Concord 与 mihomo 的已知差异
 
@@ -195,7 +195,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-an
   - 四种剔除（`剔除≥2x`、`剔除≤0.5x`、`剔除免费`、`实验剔除指定类型`）执行前预扫 `dialer-proxy`：被指向的节点与自带 `dialer-proxy` 的节点一律不剔除
 - **DNS**：动态合并出 `dns.proxy-server-nameserver-policy`（模板不预置该键，以脚本计算结果为准），细节见下方流程图。
 
-- **开关**：全部开关统一在脚本顶部的 `SWITCHES` 表中编辑，共 49 个，与 `main` 的 49 个相同（28 个策略组开关与 21 个功能开关），只是改值位置不同；本分支没有入站相关开关。本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs` 。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
+- **开关**：全部开关统一在脚本顶部的 `SWITCHES` 表中编辑，共 49 个，与默认主分支 `MetaCubeX/mihomo/tun` 的 49 个相同（28 个策略组开关与 21 个功能开关），只是改值位置不同；本分支没有入站相关开关。本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs` 。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
 
 ### less-Optional 版与 standard 版的差异
 
@@ -228,7 +228,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-an
 
 ### 🗂 代理组与开关（脚本合并后）
 
-本分支的开关与 `main` 完全相同：28 个策略组开关、由功能开关控制存在形态的组、16 个纯功能开关，名称与默认值均与 `main` 一致，只是改值位置从 `ruleOptionsEnable` 换成 `SWITCHES` 表。
+本分支的开关与默认主分支 `MetaCubeX/mihomo/tun` 完全相同：28 个策略组开关、由功能开关控制存在形态的组、16 个纯功能开关，名称与默认值均与默认主分支 `MetaCubeX/mihomo/tun` 一致，只是改值位置从 `ruleOptionsEnable` 换成 `SWITCHES` 表。
 
 **策略组开关（28 个）**
 
