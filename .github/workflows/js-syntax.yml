@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - script_override.js
+      - script-standard.js
   workflow_dispatch:
 
 permissions:
@@ -24,4 +24,4 @@ jobs:
         with:
           node-version: "20"
       - name: Check syntax
-        run: node --check script_override.js
+        run: node --check script-standard.js

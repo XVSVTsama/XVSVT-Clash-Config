@@ -19,7 +19,7 @@
 <p align="center">
   <a href="mihomo.yaml"><img src="https://img.shields.io/badge/YAML-%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6-yellow?style=flat-square&logo=yaml&logoColor=white" alt="YAML"></a>
   <a href="https://github.com/XVSVTsama/XVSVT-Clash-Config/actions/workflows/yaml-syntax.yml"><img src="https://img.shields.io/github/actions/workflow/status/XVSVTsama/XVSVT-Clash-Config/yaml-syntax.yml?style=flat-square&label=YAML%20Syntax&color=informational" alt="YAML Syntax"></a>
-  <a href="script_override.js"><img src="https://img.shields.io/badge/JavaScript-%E8%A6%86%E5%86%99%E8%84%9A%E6%9C%AC-yellow?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript"></a>
+  <a href="script-standard.js"><img src="https://img.shields.io/badge/JavaScript-%E8%A6%86%E5%86%99%E8%84%9A%E6%9C%AC-yellow?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript"></a>
   <a href="https://github.com/XVSVTsama/XVSVT-Clash-Config/actions/workflows/js-syntax.yml"><img src="https://img.shields.io/github/actions/workflow/status/XVSVTsama/XVSVT-Clash-Config/js-syntax.yml?style=flat-square&label=JS%20Syntax&color=informational" alt="JavaScript Syntax"></a>
   <a href="https://github.com/XVSVTsama/XVSVT-Clash-Config/actions/workflows/mihomo-check.yml"><img src="https://img.shields.io/github/actions/workflow/status/XVSVTsama/XVSVT-Clash-Config/mihomo-check.yml?style=flat-square&label=Mihomo%20Real%20Core&color=informational" alt="Mihomo Real Core"></a>
 </p>
@@ -46,130 +46,130 @@
 
 ### main
 
-⭐ 推荐 · `script_override.js`
+⭐ 推荐 · `script-standard.js`
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/main/script_override.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/main/script-standard.js
 ```
 
-`script_override_lite.js`
+`script-less-Optional.js`
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/main/script_override_lite.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/main/script-less-Optional.js
 ```
 
 ### 其他分支
 
-#### `script_override.js`
+#### `script-standard.js`
 
 not-any-listener
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener/script_override.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener/script-standard.js
 ```
 
 not-any-listener(Flclash/concord)
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener%28Flclash%2Fconcord%29/script_override.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener%28Flclash%2Fconcord%29/script-standard.js
 ```
 
 MetaCubeX/mihomo/listener(TUN)
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Flistener%28TUN%29/script_override.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Flistener%28TUN%29/script-standard.js
 ```
 
 MetaCubeX/mihomo/listener(Tproxy)
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Flistener%28Tproxy%29/script_override.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Flistener%28Tproxy%29/script-standard.js
 ```
 
 liuran001/mihomo/listener(eBPF)
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/liuran001%2Fmihomo%2Flistener%28eBPF%29/script_override.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/liuran001%2Fmihomo%2Flistener%28eBPF%29/script-standard.js
 ```
 
 concord-net/concord/tun
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/concord-net%2Fconcord%2Ftun/script_override.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/concord-net%2Fconcord%2Ftun/script-standard.js
 ```
 
 meow-rs/meow/listener(TUN)
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-rs%2Fmeow%2Flistener%28TUN%29/script_override.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-rs%2Fmeow%2Flistener%28TUN%29/script-standard.js
 ```
 
 meow-rs/meow/listener(Tproxy)
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-rs%2Fmeow%2Flistener%28Tproxy%29/script_override.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-rs%2Fmeow%2Flistener%28Tproxy%29/script-standard.js
 ```
 
 meow-rs/meow/tun
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-rs%2Fmeow%2Ftun/script_override.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-rs%2Fmeow%2Ftun/script-standard.js
 ```
 
-#### `script_override_lite.js`
+#### `script-less-Optional.js`
 
 not-any-listener
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener/script_override_lite.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener/script-less-Optional.js
 ```
 
 not-any-listener(Flclash/concord)
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener%28Flclash%2Fconcord%29/script_override_lite.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener%28Flclash%2Fconcord%29/script-less-Optional.js
 ```
 
 MetaCubeX/mihomo/listener(TUN)
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Flistener%28TUN%29/script_override_lite.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Flistener%28TUN%29/script-less-Optional.js
 ```
 
 MetaCubeX/mihomo/listener(Tproxy)
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Flistener%28Tproxy%29/script_override_lite.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Flistener%28Tproxy%29/script-less-Optional.js
 ```
 
 liuran001/mihomo/listener(eBPF)
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/liuran001%2Fmihomo%2Flistener%28eBPF%29/script_override_lite.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/liuran001%2Fmihomo%2Flistener%28eBPF%29/script-less-Optional.js
 ```
 
 concord-net/concord/tun
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/concord-net%2Fconcord%2Ftun/script_override_lite.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/concord-net%2Fconcord%2Ftun/script-less-Optional.js
 ```
 
 meow-rs/meow/listener(TUN)
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-rs%2Fmeow%2Flistener%28TUN%29/script_override_lite.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-rs%2Fmeow%2Flistener%28TUN%29/script-less-Optional.js
 ```
 
 meow-rs/meow/listener(Tproxy)
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-rs%2Fmeow%2Flistener%28Tproxy%29/script_override_lite.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-rs%2Fmeow%2Flistener%28Tproxy%29/script-less-Optional.js
 ```
 
 meow-rs/meow/tun
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-rs%2Fmeow%2Ftun/script_override_lite.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-rs%2Fmeow%2Ftun/script-less-Optional.js
 ```
 
 <a id="branches"></a>
@@ -349,11 +349,11 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 - **DNS**：动态合并出 `dns.proxy-server-nameserver-policy`（模板不预置该键，以脚本计算结果为准），细节见下方流程图。
 - **开关声明**：脚本首行的 `Compatible_With_Bettbox` 兼容声明必须置顶——Bettbox 只在脚本开头识别该声明，删除或下移会导致"自定义规则开关"入口不显示；声明中的 `policyGroupOptions` 列出归入图形化开关分类的 28 个策略组，`ruleOptionsEnable` 则是实际生效的开关表，键名需与声明保持一致。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
 
-### lite 版与 full 版的差异
+### less-Optional 版与 standard 版的差异
 
-`script_override_lite.js` 是 full 版（`script_override.js`）的精简版：模板、合并流程与保留的开关完全一致，只是不提供以下 13 个开关。本节其余内容与各开关表均以 full 版为准，与 lite 版的差异只有这一处。
+`script-less-Optional.js` 是 standard 版（`script-standard.js`）的less-Optional 版：模板、合并流程与保留的开关完全一致，只是不提供以下 13 个开关。本节其余内容与各开关表均以 standard 版为准，与 less-Optional 版的差异只有这一处。
 
-这 13 个开关对应的功能在 lite 版中按各自的默认关闭状态固定执行，无法开启；需要用到其中任何一个时，改用 full 版。
+这 13 个开关对应的功能在 less-Optional 版中按各自的默认关闭状态固定执行，无法开启；需要用到其中任何一个时，改用 standard 版。
 
 - **代理组与分流**：`🔄 负载均衡`、`TGDC实验分流`、`入口解析`、`关闭FCM直连`、`UDP节点平铺`
 - **节点处理**：`实验剔除指定类型`、`强制证书验证`、`关闭 Reality 增强`
@@ -485,7 +485,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 
 > **关于客户端**：这套图形化开关由 Bettbox 原生支持——脚本开头的 `Compatible_With_Bettbox` 声明就是给 Bettbox 识别用的。换到其他客户端分两种情况：
 >
-> - 支持 JS 覆写脚本、但没有开关面板的客户端（例如 FlClash）：需要自行打开 `script_override.js`，把 `ruleOptionsEnable` 里对应开关的值改成 `true` 或 `false`，保存后重新加载订阅即可生效；
+> - 支持 JS 覆写脚本、但没有开关面板的客户端（例如 FlClash）：需要自行打开 `script-standard.js`，把 `ruleOptionsEnable` 里对应开关的值改成 `true` 或 `false`，保存后重新加载订阅即可生效；
 > - 不支持 JS 覆写脚本的客户端：没有这个入口，只能改用 `mihomo.yaml` 模板自行维护策略组。
 
 <a id="dns-model"></a>

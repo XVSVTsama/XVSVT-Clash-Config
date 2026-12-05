@@ -1,6 +1,6 @@
 # 图标资源与使用说明
 
-这里集中记录 `mihomo.yaml`、`script_override.js` 的代理组、实验分组和 Bettbox 功能开关实际使用的图标。图标来源、许可和使用范围以本页及链接的上游说明为准，主 README 仅保留致谢入口。
+这里集中记录 `mihomo.yaml`、`script-standard.js` 的代理组、实验分组和 Bettbox 功能开关实际使用的图标。图标来源、许可和使用范围以本页及链接的上游说明为准，主 README 仅保留致谢入口。
 
 ## 维护约定
 

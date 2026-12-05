@@ -7,7 +7,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        本仓库为自用配置，只处理本仓库 `mihomo.yaml` / `script_override.js` 本身的问题。
+        本仓库为自用配置，只处理本仓库 `mihomo.yaml` / `script-standard.js` 本身的问题。
         节点、机场订阅、客户端本体的问题不在处理范围内。
         信息不全或未脱敏的 Issue 会被要求补充或直接关闭。
   - type: checkboxes
