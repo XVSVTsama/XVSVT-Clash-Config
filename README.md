@@ -222,7 +222,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/liuran
 
 - **开关**：全部开关统一在脚本顶部的 `SWITCHES` 表中编辑，共 51 个——与默认主分支 `MetaCubeX/mihomo/tun` 相同的 49 个（28 个策略组开关与 21 个功能开关）加本分支的 `禁用端口入站` 与 `自动选择改用Smart`（均已并入下方纯功能开关表）。脚本的 eBPF listener 模板显式写明 `local.enable`，见[入站配置](#inbound)。本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs` 。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
 
-### 四个 JS 变体的区别
+### 🧩 本分支下四个 JS 变体的区别
 
 | 变体文件 | 可选开关 | 订阅 dns 与 hosts |
 |---|---|---|
