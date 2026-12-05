@@ -146,50 +146,50 @@ const ruleOptionsEnable = {
   // 负载均衡策略组
   '🔄 负载均衡': false,
   // Google / Google-CN 共用独立策略组；Google FCM 与 AI 特例仍由原规则处理。
-  '🔎 Google': false,
+  '🔎 Google': true,
   // Meta 社交平台策略组
-  '♾️ Meta': false,
+  '♾️ Meta': true,
   // AI 大模型策略组
-  '🤖 AI大模型': false,
+  '🤖 AI大模型': true,
   // Telegram 通讯软件策略组
   '📲 Telegram': false,
   // Twitter 社交平台策略组
-  '✖️ Twitter': false,
+  '✖️ Twitter': true,
   // Discord 通讯软件策略组
-  '💬 Discord': false,
+  '💬 Discord': true,
   // Reddit 社交平台策略组
-  '👽 Reddit': false,
+  '👽 Reddit': true,
   // LINE 通讯软件策略组
-  '💬 LINE': false,
+  '💬 LINE': true,
 
 
   // TikTok 视频平台策略组
-  '🎵 TikTok': false,
+  '🎵 TikTok': true,
   // Netflix 流媒体策略组
-  '🎥 Netflix': false,
-  '📺 Abema': false,
-  '🐲 Bahamut': false,
-  '🅱️ BiliIntl': false,
+  '🎥 Netflix': true,
+  '📺 Abema': true,
+  '🐲 Bahamut': true,
+  '🅱️ BiliIntl': true,
   // Spotify 音乐流媒体策略组
-  '🎧 Spotify': false,
+  '🎧 Spotify': true,
   // Emby 播放器进程分流策略组
-  '🎬 Emby': false,
+  '🎬 Emby': true,
   // 海外 Apple 平台服务
-  '🍎 海外苹果': false,
+  '🍎 海外苹果': true,
   // 海外 Microsoft 平台服务
-  '💠 海外微软': false,
+  '💠 海外微软': true,
   // Steam 平台服务，不负责下载/CDN
-  '🎮 Steam平台（非下载/CDN）': false,
+  '🎮 Steam平台（非下载/CDN）': true,
   // 游戏策略组
-  '🎮 Games-Global': false,
+  '🎮 Games-Global': true,
   // 金融支付；Instagram 统一归入 Meta。
-  '💳 金融支付': false,
+  '💳 金融支付': true,
   // Patreon 赞助平台策略组
-  '💝 Patreon': false,
+  '💝 Patreon': true,
   // EHentai 策略组
-  '📚 EHentai': false,
+  '📚 EHentai': true,
   // PikPak 网盘策略组
-  '☁️ PikPak': false,
+  '☁️ PikPak': true,
   '🚀 海外测速': false,
   '🌐 IP属性检查': false,
 
@@ -204,29 +204,29 @@ const ruleOptionsEnable = {
   // 仅遍历订阅顶层 proxies；provider 的 override 只能改固定字段，
   // 无法改写嵌套 reality-opts，故不涉及 provider 节点。
   '关闭 Reality 增强': false,
-  // 默认不改动订阅节点的 udp；开启时统一设置为 true，允许 UDP 通过代理。
+  // 开启时统一把订阅节点的 udp 设置为 true，允许 UDP 通过代理；关闭时不改动订阅节点的 udp。
   // provider 节点不在此遍历范围内，开启时改由 override.udp 生效。
-  '试开启节点UDP': false,
+  '试开启节点UDP': true,
   // 开启后按节点 ip-version 优先使用 IPv6；provider 节点不在此遍历范围内，
   // 开启时改由 override.ip-version（统一 ipv6-prefer）生效。
-  'IPv6优先': false,
+  'IPv6优先': true,
   // --- 组与实验 ---
   // 默认关闭：隐藏组 FCM 仅含 DIRECT；打开后优先使用 👉 手动选择，若该组已关闭则回退到 🌍 PROXY，再回退到 DIRECT（不移除 FCM 组）。开关图标取自 FCM 代理组的 icon 字段。
   '关闭FCM直连': false,
   // 开启 Telegram DC/地区实验分流；关闭时不改变原 Telegram 规则、策略组和规则集。
-  'TGDC实验分流': false,
+  'TGDC实验分流': true,
   // 开启后注入 SukkaW/Surge 的 reject 规则集与广告拦截策略组；关闭时不注入其策略组、规则集和规则。
   '使用SKK广告拦截': false,
   // --- 节点筛选与分组 ---
   // 为合格的订阅顶层节点生成按国家/地区划分的策略组；与入口解析开关独立。
   // 只读取订阅顶层 proxies，不枚举 proxy-providers。
-  '国家/地区分组': false,
+  '国家/地区分组': true,
   // 先按节点名称中的显式数值倍率筛选顶层节点，再据此生成国家/地区组；
   // 某地区节点全部被筛除时不建该地区组。不处理 proxy-providers。
   '剔除≥2x': false,
-  '剔除≤0.5x': false,
+  '剔除≤0.5x': true,
   // 开启后删除名称中带免费类过滤词的顶层节点；过滤词独立维护（见 FREE_NODE_FILTER_REGEX），与倍率剔除互不影响。
-  '剔除免费': false,
+  '剔除免费': true,
   '实验剔除指定类型': false,
   // 开启后，维护区所有分类的入口节点统一加入“国内入口解析”组，不进入其他代理组。
   '入口解析': false,
@@ -244,9 +244,8 @@ const ruleOptionsEnable = {
   // 各生成一条 MATCH,<节点名>，供 🌍 PROXY 当前节点不支持 UDP 时继续向下命中；
   // 仍无可用节点时由其后的 NETWORK,UDP,REJECT 拒绝。
   'UDP节点平铺': false,
-  // 默认关闭：直接从输出中删除整个 sniffer 字段（而非改 enable: false），嗅探交由内核或客户端默认值决定；
-  // 打开后保留模板 sniffer。
-  '开启Sniffer': false,
+  // 开启时保留模板 sniffer；关闭时直接从输出中删除整个 sniffer 字段（而非改 enable: false），嗅探交由内核或客户端默认值决定。
+  '开启Sniffer': true,
   '代理组interval改为5': false,
   '国内DNS改用系统': false,
 };

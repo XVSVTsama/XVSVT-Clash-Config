@@ -39,67 +39,67 @@ const ruleOptionsEnable = {
 
   '♻️ 自动选择': false,
 
-  '🔎 Google': false,
+  '🔎 Google': true,
 
-  '♾️ Meta': false,
+  '♾️ Meta': true,
 
-  '🤖 AI大模型': false,
+  '🤖 AI大模型': true,
 
   '📲 Telegram': false,
 
-  '✖️ Twitter': false,
+  '✖️ Twitter': true,
 
-  '💬 Discord': false,
+  '💬 Discord': true,
 
-  '👽 Reddit': false,
+  '👽 Reddit': true,
 
-  '💬 LINE': false,
+  '💬 LINE': true,
 
-  '🎵 TikTok': false,
+  '🎵 TikTok': true,
 
-  '🎥 Netflix': false,
-  '📺 Abema': false,
-  '🐲 Bahamut': false,
-  '🅱️ BiliIntl': false,
+  '🎥 Netflix': true,
+  '📺 Abema': true,
+  '🐲 Bahamut': true,
+  '🅱️ BiliIntl': true,
 
-  '🎧 Spotify': false,
+  '🎧 Spotify': true,
 
-  '🎬 Emby': false,
+  '🎬 Emby': true,
 
-  '🍎 海外苹果': false,
+  '🍎 海外苹果': true,
 
-  '💠 海外微软': false,
+  '💠 海外微软': true,
 
-  '🎮 Steam平台（非下载/CDN）': false,
+  '🎮 Steam平台（非下载/CDN）': true,
 
-  '🎮 Games-Global': false,
+  '🎮 Games-Global': true,
 
-  '💳 金融支付': false,
+  '💳 金融支付': true,
 
-  '💝 Patreon': false,
+  '💝 Patreon': true,
 
-  '📚 EHentai': false,
+  '📚 EHentai': true,
 
-  '☁️ PikPak': false,
+  '☁️ PikPak': true,
   '🚀 海外测速': false,
   '🌐 IP属性检查': false,
 
 
 
-  '试开启节点UDP': false,
+  '试开启节点UDP': true,
 
-  'IPv6优先': false,
+  'IPv6优先': true,
 
 
 
   '使用SKK广告拦截': false,
 
-  '国家/地区分组': false,
+  '国家/地区分组': true,
 
   '剔除≥2x': false,
-  '剔除≤0.5x': false,
+  '剔除≤0.5x': true,
 
-  '剔除免费': false,
+  '剔除免费': true,
 
 
 
