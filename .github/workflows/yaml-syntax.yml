@@ -2,7 +2,7 @@ name: YAML Syntax
 
 on:
   push:
-    branches: [main]
+    branches: [MetaCubeX/mihomo/tun]
     paths:
       - mihomo.yaml
   workflow_dispatch:

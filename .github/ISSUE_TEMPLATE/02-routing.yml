@@ -16,7 +16,7 @@ body:
       options:
         - label: 已阅读 README 中对应代理组的分流说明
           required: true
-        - label: 已更新到最新 main，问题仍存在
+        - label: 已更新到最新默认主分支 `MetaCubeX/mihomo/tun`，问题仍存在
           required: true
         - label: 已搜索现有 Issue，确认没有重复
           required: true

@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/XVSVTsama/XVSVT-Clash-Config?style=flat-square&label=License&color=informational" alt="License"></a>
-  <a href="https://github.com/XVSVTsama/XVSVT-Clash-Config/commits/main"><img src="https://img.shields.io/github/last-commit/XVSVTsama/XVSVT-Clash-Config?style=flat-square&label=Last%20Commit&color=informational" alt="Last Commit"></a>
+  <a href="https://github.com/XVSVTsama/XVSVT-Clash-Config/commits/MetaCubeX%2Fmihomo%2Ftun"><img src="https://img.shields.io/github/last-commit/XVSVTsama/XVSVT-Clash-Config?style=flat-square&label=Last%20Commit&color=informational" alt="Last Commit"></a>
   <a href="https://github.com/XVSVTsama/XVSVT-Clash-Config"><img src="https://img.shields.io/github/repo-size/XVSVTsama/XVSVT-Clash-Config?style=flat-square&label=Repo%20Size&color=informational" alt="Repo Size"></a>
   <a href="https://github.com/XVSVTsama/XVSVT-Clash-Config/stargazers"><img src="https://img.shields.io/github/stars/XVSVTsama/XVSVT-Clash-Config?style=flat-square&label=Stars&color=informational" alt="Stars"></a>
   <a href="https://github.com/XVSVTsama"><img src="https://img.shields.io/badge/XVSVTsama-Homepage-informational?style=flat-square" alt="Homepage"></a>
@@ -44,18 +44,18 @@
 
 ## 🔗 远程覆写脚本地址
 
-### main
+### 默认主分支 MetaCubeX/mihomo/tun
 
 ⭐ 推荐 · `script-standard.js`
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/main/script-standard.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/script-standard.js
 ```
 
 `script-less-Optional.js`
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/main/script-less-Optional.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/script-less-Optional.js
 ```
 
 ### 其他分支
@@ -129,7 +129,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 <tr><th width="28%">分支</th><th width="22%">入站</th><th width="24%">建议内核</th><th width="26%">软件/模块实例</th></tr>
 </thead>
 <tbody>
-<tr><td><strong>main</strong></td><td>顶层 <code>tun</code></td><td>MetaCubeX/<br>mihomo</td><td><a href="https://github.com/appshubcc/Bettbox">Bettbox</a></td></tr>
+<tr><td><strong>MetaCubeX/mihomo/<br>tun</strong><br>默认主分支</td><td>顶层 <code>tun</code></td><td>MetaCubeX/<br>mihomo</td><td><a href="https://github.com/appshubcc/Bettbox">Bettbox</a></td></tr>
 <tr><td><strong>not-any-listener</strong></td><td>无内置入站</td><td>MetaCubeX/<br>mihomo</td><td><a href="https://github.com/appshubcc/Bettbox">Bettbox</a></td></tr>
 <tr><td><strong>not-any-listener<br>(Flclash/concord)</strong></td><td>无内置入站</td><td>concord-net/<br>concord</td><td><a href="https://github.com/chen08209/FlClash">FlClash</a></td></tr>
 <tr><td><strong>MetaCubeX/mihomo/<br>listener(TUN)</strong></td><td><code>listeners.tun-in</code></td><td>MetaCubeX/<br>mihomo</td><td>—</td></tr>

@@ -2,7 +2,7 @@ name: Mihomo Real Core Check
 
 on:
   push:
-    branches: [main]
+    branches: [MetaCubeX/mihomo/tun]
     paths:
       - mihomo.yaml
       - .github/workflows/mihomo-check.yml
