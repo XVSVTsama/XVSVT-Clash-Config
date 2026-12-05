@@ -2952,28 +2952,13 @@ const ENTRY_RESOLUTION_EXCLUDE_FILTER = '^(?:电信|联通|移动|云厂)节点-
 // 每个分类维护一个数组：可复制数组内的节点对象追加多个节点，填 [] 表示不配置。
 // 仅维护 type / server / port 及其他 Mihomo 节点字段，无需填写 name；即使填写也会被覆盖。
 // 名称按分类前缀和数组顺序独立编号，从 01 开始，超过 99 不截断。
+// 示例：telecom: [{ type: 'socks5', server: '1.2.3.4', port: 1080 }]
 const DOMESTIC_ENTRY_PROXIES = {
   // 中国电信
-  telecom: [{
-    type: 'socks5',
-    server: '49.87.220.73',
-    port: 8989
-  }, {
-    type: 'socks5',
-    server: '218.77.50.79',
-    port: 6666
-  }],
+  telecom: [],
 
   // 中国联通
-  unicom: [{
-    type: 'http',
-    server: '101.251.204.174',
-    port: 8080
-  }, {
-    type: 'http',
-    server: '120.136.23.176',
-    port: 8800
-  }],
+  unicom: [],
 
   // 中国移动
   mobile: [],
