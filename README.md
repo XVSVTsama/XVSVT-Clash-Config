@@ -37,11 +37,11 @@
 ## 🔗 用法
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener%28Flclash%2Fconcord%29/script_override.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener%28Flclash%2Fconcord%29/script-standard.js
 ```
 
 ```text
-https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener%28Flclash%2Fconcord%29/script_override_lite.js
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener%28Flclash%2Fconcord%29/script-less-Optional.js
 ```
 
 把该地址作为订阅的覆写脚本加载，入站交给客户端或其他组件；开关直接在脚本内的 `SWITCHES` 表中编辑。
@@ -197,11 +197,11 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-an
 
 - **开关**：全部开关统一在脚本顶部的 `SWITCHES` 表中编辑，共 49 个，与 `main` 的 49 个相同（28 个策略组开关与 21 个功能开关），只是改值位置不同；本分支没有入站相关开关。本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs` 。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
 
-### lite 版与 full 版的差异
+### less-Optional 版与 standard 版的差异
 
-`script_override_lite.js` 是 full 版（`script_override.js`）的精简版：模板、合并流程与保留的开关完全一致，只是不提供以下 13 个开关。本节其余内容与各开关表均以 full 版为准，与 lite 版的差异只有这一处。
+`script-less-Optional.js` 是 standard 版（`script-standard.js`）的less-Optional 版：模板、合并流程与保留的开关完全一致，只是不提供以下 13 个开关。本节其余内容与各开关表均以 standard 版为准，与 less-Optional 版的差异只有这一处。
 
-这 13 个开关对应的功能在 lite 版中按各自的默认关闭状态固定执行，无法开启；需要用到其中任何一个时，改用 full 版。
+这 13 个开关对应的功能在 less-Optional 版中按各自的默认关闭状态固定执行，无法开启；需要用到其中任何一个时，改用 standard 版。
 
 - **代理组与分流**：`🔄 负载均衡`、`TGDC实验分流`、`入口解析`、`关闭FCM直连`、`UDP节点平铺`
 - **节点处理**：`实验剔除指定类型`、`强制证书验证`、`关闭 Reality 增强`
