@@ -5,7 +5,7 @@
  *
  *  来源：
  *    JS 脚本：
- *    https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/concord-net%2Fconcord%2Ftun/script_override.js
+ *    https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/concord-net%2Fconcord%2Ftun/script-standard.js
  *    YAML 模板：
  *    https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/concord-net%2Fconcord%2Ftun/mihomo.yaml
  *    仓库：
