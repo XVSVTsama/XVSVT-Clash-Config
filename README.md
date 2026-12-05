@@ -48,6 +48,18 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/concor
 https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/concord-net%2Fconcord%2Ftun/script-less-Optional.js
 ```
 
+`script-less-DNSextract.js`
+
+```text
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/concord-net%2Fconcord%2Ftun/script-less-DNSextract.js
+```
+
+`script-simplest.js`
+
+```text
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/concord-net%2Fconcord%2Ftun/script-simplest.js
+```
+
 <a id="inbound"></a>
 
 <br>
