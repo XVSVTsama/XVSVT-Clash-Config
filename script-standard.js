@@ -224,6 +224,7 @@ const TEMPLATE = {
     "asn": "https://gh-proxy.com/https://github.com/appshubcc/bett-rules/releases/download/latest/GeoLite2-ASN.mmdb"
   },
   "lgbm-url": "https://gh-proxy.com/https://github.com/vernesong/mihomo/releases/download/LightGBM-Model/Model.bin",
+  "lgbm-auto-update": true,
   "tun": {
     "enable": false
   },
@@ -588,13 +589,19 @@ const TEMPLATE = {
     {
       "name": "♻️ 自动选择",
       "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-DustinWin-ruleset_geodata-auto.png",
-      "type": "url-test",
+      "type": "smart",
       "url": "https://g.cn/generate_204",
       "interval": 300,
       "tolerance": 10,
       "lazy": true,
       "max-failed-times": 1,
-      "include-all": true
+      "include-all": true,
+      "prefer-asn": true,
+      "uselightgbm": true,
+      "collectdata": true,
+      "sample-rate": 0.8,
+      "prefer-ipv6": true,
+      "prefer-udp": true
     },
     {
       "name": "🔄 负载均衡",
@@ -4393,18 +4400,36 @@ function buildSmartPolicyPriority(result, protectedNames) {
 }
 
 function applySmartGroupConversion(result, policyPriority) {
-  if (SWITCHES['自动选择改用Smart'] !== true) return;
+  if (!result || typeof result !== 'object') return;
+  const smartEnabled = SWITCHES['自动选择改用Smart'] === true;
+  result['lgbm-auto-update'] = smartEnabled;
   if (!Array.isArray(result['proxy-groups'])) return;
   result['proxy-groups'].forEach((group) => {
-    if (!group || group.type !== 'url-test') return;
-    group.type = 'smart';
-    group['prefer-asn'] = true;
-    group.uselightgbm = true;
-    group.collectdata = true;
-    group['sample-rate'] = 0.8;
-    if (SWITCHES['IPv6优先'] === true) group['prefer-ipv6'] = true;
-    if (SWITCHES['试开启节点UDP'] === true) group['prefer-udp'] = true;
-    if (policyPriority) group['policy-priority'] = policyPriority;
+    if (!group) return;
+    if (smartEnabled) {
+      if (group.type !== 'url-test' && group.type !== 'smart') return;
+      group.type = 'smart';
+      group['prefer-asn'] = true;
+      group.uselightgbm = true;
+      group.collectdata = true;
+      group['sample-rate'] = 0.8;
+      if (SWITCHES['IPv6优先'] === true) group['prefer-ipv6'] = true;
+      else delete group['prefer-ipv6'];
+      if (SWITCHES['试开启节点UDP'] === true) group['prefer-udp'] = true;
+      else delete group['prefer-udp'];
+      if (policyPriority) group['policy-priority'] = policyPriority;
+      else delete group['policy-priority'];
+    } else {
+      if (group.type !== 'smart') return;
+      group.type = 'url-test';
+      delete group['prefer-asn'];
+      delete group.uselightgbm;
+      delete group.collectdata;
+      delete group['sample-rate'];
+      delete group['prefer-ipv6'];
+      delete group['prefer-udp'];
+      delete group['policy-priority'];
+    }
   });
 }
 
@@ -4701,7 +4726,7 @@ function main(config, profileName) {
   // ---- 12. 国内 DNS 改用系统：默认关闭，开启后只替换国内公共加密 DNS ----
   applyDnsSwitch(result);
 
-  // ---- 13. 自动选择改用 Smart：默认关闭，开启后把最终输出中的 url-test 组转为 smart ----
+  // ---- 13. 自动选择改用 Smart：开启时 url-test 组转 smart 并开启 lgbm-auto-update；关闭时 smart 组还原 url-test 并关闭 lgbm-auto-update ----
   applySmartGroupConversion(result, smartPolicyPriority);
 
   return result;

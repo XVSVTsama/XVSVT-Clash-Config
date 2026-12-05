@@ -67,6 +67,7 @@ profile:
 geox-url:
   asn: "https://gh-proxy.com/https://github.com/appshubcc/bett-rules/releases/download/latest/GeoLite2-ASN.mmdb"
 lgbm-url: "https://gh-proxy.com/https://github.com/vernesong/mihomo/releases/download/LightGBM-Model/Model.bin"
+lgbm-auto-update: true
 # eBPF 透明入站：tun 停用，入站由下面的 listeners 提供；
 # 预留段与组播段由内核内置强制放行，国内 IP 交给 bypass-rule-set，命中的目标不进用户态。
 # 字段写法以 https://github.com/liuran001/mihomo 的 docs/ebpf-inbound.md 为准。
@@ -417,9 +418,15 @@ proxy-groups:
   - name: ♻️ 自动选择
     icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-DustinWin-ruleset_geodata-auto.png"
     <<: *proxy_healthcheck
-    type: url-test
+    type: smart
     tolerance: 10
     include-all: true
+    prefer-asn: true
+    uselightgbm: true
+    collectdata: true
+    sample-rate: 0.8
+    prefer-ipv6: true
+    prefer-udp: true
   # SKK 广告拦截组为可选配置；启用时，需同时取消注释下方 rule-providers 与 rules 对应段落。
   # - name: 🛑 广告拦截
   #   icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/self-adblock.svg"
