@@ -4403,6 +4403,7 @@ function applySmartGroupConversion(result, policyPriority) {
   if (!result || typeof result !== 'object') return;
   const smartEnabled = SWITCHES['自动选择改用Smart'] === true;
   result['lgbm-auto-update'] = smartEnabled;
+  if (!smartEnabled) delete result['geox-url'];
   if (!Array.isArray(result['proxy-groups'])) return;
   result['proxy-groups'].forEach((group) => {
     if (!group) return;
@@ -4726,7 +4727,7 @@ function main(config, profileName) {
   // ---- 12. 国内 DNS 改用系统：默认关闭，开启后只替换国内公共加密 DNS ----
   applyDnsSwitch(result);
 
-  // ---- 13. 自动选择改用 Smart：开启时 url-test 组转 smart 并开启 lgbm-auto-update；关闭时 smart 组还原 url-test 并关闭 lgbm-auto-update ----
+  // ---- 13. 自动选择改用 Smart：开启时 url-test 组转 smart 并开启 lgbm-auto-update；关闭时 smart 组还原 url-test、关闭 lgbm-auto-update 并删除 geox-url ----
   applySmartGroupConversion(result, smartPolicyPriority);
 
   return result;

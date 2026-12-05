@@ -3079,6 +3079,7 @@ function applySmartGroupConversion(result, policyPriority) {
   if (!result || typeof result !== 'object') return;
   const smartEnabled = SWITCHES['自动选择改用Smart'] === true;
   result['lgbm-auto-update'] = smartEnabled;
+  if (!smartEnabled) delete result['geox-url'];
   if (!Array.isArray(result['proxy-groups'])) return;
   result['proxy-groups'].forEach((group) => {
     if (!group) return;
