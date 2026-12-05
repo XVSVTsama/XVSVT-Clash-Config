@@ -214,8 +214,6 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 
 ### 四个 JS 变体的区别
 
-本仓库的覆写脚本共有四个变体，区别只有两个维度：一是可选开关是否齐全，二是是否提取订阅自带的 dns 与 hosts 合并进模板 DNS。四个变体的模板、合并流程与保留的开关完全一致；本节其余内容与各开关表均以 standard 版为准。
-
 | 变体文件 | 可选开关 | 订阅 dns 与 hosts |
 |---|---|---|
 | `script-standard.js` | 全部提供 | 提取合并：从订阅原配置提取 `nameserver`、`nameserver-policy`、`proxy-server-nameserver(-policy)` 与 `hosts`，合并进模板 DNS，并据 hosts 改写节点 server |
@@ -223,16 +221,21 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 | `script-less-DNSextract.js` | 全部提供 | 不提取：输出的 dns 与 hosts 完全来自模板，订阅自带的 dns 与 hosts 不参与，节点 server 不被 hosts 改写 |
 | `script-simplest.js` | 少 13 个（见下） | 不提取（同 less-DNSextract 版） |
 
-以下 13 个开关只在 standard 版与 less-DNSextract 版中提供；less-Optional 版与 simplest 版不提供，对应功能按各自的默认关闭状态固定执行，无法开启。需要用到其中任何一个时，改用 standard 版或 less-DNSextract 版。
+以下 13 个开关仅 `script-standard.js` 与 `script-less-DNSextract.js` 提供，`script-less-Optional.js` 与 `script-simplest.js` 不提供：
 
-- **代理组与分流**：`🔄 负载均衡`、`TGDC实验分流`、`入口解析`、`关闭FCM直连`、`UDP节点平铺`
-- **节点处理**：`实验剔除指定类型`、`强制证书验证`、`关闭 Reality 增强`
-- **DNS 与嗅探**：`代理节点 DNS 使用 TCP`、`代理节点 DNS 使用国内`、`开启Sniffer`
-- **其他**：`关闭WebRTC阻断`、`代理组interval改为5`
-
-固定执行的效果例如：WebRTC 阻断规则始终保留，FCM 组恒走 `DIRECT`，不生成负载均衡组与 TGDC 分流组，也不注入国内入口解析组。
-
-选择时先看 DNS：想保留订阅的私有 DNS 策略与 hosts，就用带提取的 standard 版或 less-Optional 版；想让 DNS 完全以模板为准，就用不提取的 less-DNSextract 版或 simplest 版。再看那 13 个开关：需要任何一个，就选全部提供的一版；不需要，就选少 13 个的一版。
+- `🔄 负载均衡`
+- `强制证书验证`
+- `关闭 Reality 增强`
+- `关闭FCM直连`
+- `TGDC实验分流`
+- `实验剔除指定类型`
+- `入口解析`
+- `代理节点 DNS 使用 TCP`
+- `代理节点 DNS 使用国内`
+- `关闭WebRTC阻断`
+- `UDP节点平铺`
+- `开启Sniffer`
+- `代理组interval改为5`
 
 <a id="provider-scope"></a>
 
