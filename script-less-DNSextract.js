@@ -2248,7 +2248,7 @@ function applySkkAdBlock(result) {
   // 入口组已先按相同定位点插入；只按入口开关偏移，不检查 PROXY 或入口组是否存在。
   const proxyGroups = result['proxy-groups'] || [];
   const insertIndex = findPriorityGroupInsertionIndex(proxyGroups);
-  const reserveEntryGroupPosition = SWITCHES['入口解析'] === true ? 1 : 0;
+  const reserveEntryGroupPosition = entryResolutionState() === 'Pass' ? 1 : 0;
   proxyGroups.splice(insertIndex + reserveEntryGroupPosition, 0, deepClone(SKK_PROXY_GROUP));
   result['proxy-groups'] = proxyGroups;
 
@@ -3113,6 +3113,24 @@ const ENTRY_RESOLUTION_OPTIONS = [
   { category: 'mobile', prefix: '移动节点' },
 ];
 
+function entryResolutionState() {
+  if (SWITCHES['入口解析'] !== true) return 'Refuse';
+  let nodeCount = 0;
+  ENTRY_RESOLUTION_OPTIONS.forEach((option) => {
+    const proxies = DOMESTIC_ENTRY_PROXIES[option.category];
+    if (!Array.isArray(proxies)) {
+      throw new Error('国内入口解析维护区 ' + option.category + ' 必须是节点数组（无节点请填 []）');
+    }
+    proxies.forEach((proxy, index) => {
+      if (!proxy || typeof proxy !== 'object' || Array.isArray(proxy)) {
+        throw new Error('国内入口解析维护区 ' + option.category + ' 第 ' + (index + 1) + ' 项必须是节点对象');
+      }
+    });
+    nodeCount += proxies.length;
+  });
+  return nodeCount > 0 ? 'Pass' : 'Refuse';
+}
+
 function selectedEntryResolutionOptions() {
   if (SWITCHES['入口解析'] !== true) {
     return [];
@@ -3421,8 +3439,9 @@ function main(config, profileName) {
   // 节点级逻辑（Reality/UDP/证书/IPv6/倍率/地区分组/TGDC 候选/hosts）只遍历这个
   // 数组，即订阅顶层 proxies；provider 节点此时尚未由内核加载，详见文件头的节点处理说明。
   const entryNamePattern = new RegExp(ENTRY_RESOLUTION_EXCLUDE_FILTER);
+  const entryState = entryResolutionState();
   const originalProxies = (Array.isArray(config.proxies) ? config.proxies : []).filter(
-    (proxy) => SWITCHES['入口解析'] !== true ||
+    (proxy) => entryState !== 'Pass' ||
       !(proxy && typeof proxy.name === 'string' &&
         entryNamePattern.test(normalizeNameForJsMatching(proxy.name)))
   );
