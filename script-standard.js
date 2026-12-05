@@ -1271,9 +1271,10 @@ const TEMPLATE = {
       "type": "http",
       "interval": 86400,
       "behavior": "ipcidr",
-      "format": "yaml",
-      "url": "https://magicrule.pages.dev/data/_shared/artifacts/Twitter_ipcidr_5cfa0ebce47f47ac.yaml",
-      "path": "./ruleset/twitter/x-ipcidr.yaml"
+      "format": "mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geoip/twitter.mrs",
+      "path": "./ruleset/twitter/x-ipcidr.mrs",
+      "path-in-bundle": "geo/geoip/twitter.mrs"
     },
     "twitter-x-domain": {
       "type": "http",
