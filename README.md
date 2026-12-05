@@ -48,6 +48,18 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-rs%2Fmeow%2Ftun/script-less-Optional.js
 ```
 
+`script-less-DNSextract.js`
+
+```text
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-rs%2Fmeow%2Ftun/script-less-DNSextract.js
+```
+
+`script-simplest.js`
+
+```text
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-rs%2Fmeow%2Ftun/script-simplest.js
+```
+
 <a id="inbound"></a>
 
 <br>
