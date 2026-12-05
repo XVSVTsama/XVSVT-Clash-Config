@@ -96,6 +96,10 @@ const TEMPLATE = {
     "store-selected": true,
     "store-fake-ip": true
   },
+  "geox-url": {
+    "asn": "https://gh-proxy.com/https://github.com/appshubcc/bett-rules/releases/download/latest/GeoLite2-ASN.mmdb"
+  },
+  "lgbm-url": "https://gh-proxy.com/https://github.com/vernesong/mihomo/releases/download/LightGBM-Model/Model.bin",
   "tun": {
     "enable": false
   },
