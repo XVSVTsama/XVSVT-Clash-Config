@@ -30,7 +30,7 @@
 
 ---
 
-本分支面向 [meow](https://github.com/meow-rs/meow-rs) 内核（Meow 客户端及其他使用该内核的软件/模块），沿用 `main` 的经典顶层 `tun` 形态。配置与脚本以 `main` 为底本，按 meow 的语法与支持面改写 DNS 条目并删除其不支持的字段，其余内容与 `main` 一致；功能与开关说明见下文各节。
+本分支面向 [meow](https://github.com/meow-rs/meow-rs) 内核（Meow 客户端及其他使用该内核的软件/模块），沿用默认主分支 `MetaCubeX/mihomo/tun` 的经典顶层 `tun` 形态。配置与脚本以默认主分支 `MetaCubeX/mihomo/tun` 为底本，按 meow 的语法与支持面改写 DNS 条目并删除其不支持的字段，其余内容与默认主分支 `MetaCubeX/mihomo/tun` 一致；功能与开关说明见下文各节。
 
 <a id="usage"></a>
 
@@ -76,7 +76,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 
 <br>
 
-`mihomo.yaml` 是本分支的基准配置模板，不含任何节点，不可直接使用。与 `main` 的差异：
+`mihomo.yaml` 是本分支的基准配置模板，不含任何节点，不可直接使用。与默认主分支 `MetaCubeX/mihomo/tun` 的差异：
 
 - DNS 条目按 meow 形式改写（见下「meow 适配差异」）；
 - 规则集 provider 的 `path-in-bundle`（41 处）；
@@ -86,7 +86,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 - sniffer 的 `skip-dst-address`；
 - `tun` 的 `endpoint-independent-nat`、`auto-detect-interface`、`auto-redirect`、`strict-route`、`dns-mode`、`stack`、`route-address`、`route-exclude-address`，`dns-hijack` 只保留 `any:53`。
 
-除此之外，分流组、规则与规则集与 `main` 逐项相同。
+除此之外，分流组、规则与规则集与默认主分支 `MetaCubeX/mihomo/tun` 逐项相同。
 
 ### meow 适配差异
 
@@ -191,7 +191,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 
 <br>
 
-覆写脚本把订阅配置与本仓库维护的内嵌模板合并成最终配置：模板中已写好的字段（`dns`、`rules`、`rule-providers`、`sniffer`、`tun`、`proxy-groups` 分组结构等）以模板为准，节点与订阅自带 `proxy-providers` 来自订阅。脚本地址见上方[用法](#usage)，在支持 JS 覆写的软件中给订阅挂上即可。脚本内容与 `main` 的差异与 YAML 相同：DNS 条目改写与删除字段（见 YAML 说明）。
+覆写脚本把订阅配置与本仓库维护的内嵌模板合并成最终配置：模板中已写好的字段（`dns`、`rules`、`rule-providers`、`sniffer`、`tun`、`proxy-groups` 分组结构等）以模板为准，节点与订阅自带 `proxy-providers` 来自订阅。脚本地址见上方[用法](#usage)，在支持 JS 覆写的软件中给订阅挂上即可。脚本内容与默认主分支 `MetaCubeX/mihomo/tun` 的差异与 YAML 相同：DNS 条目改写与删除字段（见 YAML 说明）。
 
 合并产物：
 
@@ -209,7 +209,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
   - 四种剔除（`剔除≥2x`、`剔除≤0.5x`、`剔除免费`、`实验剔除指定类型`）执行前预扫 `dialer-proxy`：被指向的节点与自带 `dialer-proxy` 的节点一律不剔除
 - **DNS**：动态合并出 `dns.proxy-server-nameserver-policy`（模板不预置该键，以脚本计算结果为准），细节见下方流程图。
 
-- **开关**：全部开关统一在脚本顶部的 `SWITCHES` 表中编辑，共 49 个，与 `main` 的 49 个对应（28 个策略组开关与 21 个功能开关，其中 `国内DNS改用明文` 对应 `main` 的 `国内DNS改用系统`），只是改值位置不同。本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs`。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
+- **开关**：全部开关统一在脚本顶部的 `SWITCHES` 表中编辑，共 49 个，与默认主分支 `MetaCubeX/mihomo/tun` 的 49 个对应（28 个策略组开关与 21 个功能开关，其中 `国内DNS改用明文` 对应默认主分支 `MetaCubeX/mihomo/tun` 的 `国内DNS改用系统`），只是改值位置不同。本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs`。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
 
 ### less-Optional 版与 standard 版的差异
 
@@ -242,7 +242,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 
 ### 🗂 代理组与开关（脚本合并后）
 
-本分支的开关与 `main` 对应：28 个策略组开关、由功能开关控制存在形态的组、16 个纯功能开关，名称与默认值均与 `main` 一致，唯一例外是 `国内DNS改用明文`（对应 `main` 的 `国内DNS改用系统`，因 meow 没有 system 解析器而单独命名，见下方开关表），只是改值位置从 `ruleOptionsEnable` 换成 `SWITCHES` 表。
+本分支的开关与默认主分支 `MetaCubeX/mihomo/tun` 对应：28 个策略组开关、由功能开关控制存在形态的组、16 个纯功能开关，名称与默认值均与默认主分支 `MetaCubeX/mihomo/tun` 一致，唯一例外是 `国内DNS改用明文`（对应默认主分支 `MetaCubeX/mihomo/tun` 的 `国内DNS改用系统`，因 meow 没有 system 解析器而单独命名，见下方开关表），只是改值位置从 `ruleOptionsEnable` 换成 `SWITCHES` 表。
 
 **策略组开关（28 个）**
 
