@@ -3080,15 +3080,10 @@ function entryResolutionState() {
   let nodeCount = 0;
   ENTRY_RESOLUTION_OPTIONS.forEach((option) => {
     const proxies = DOMESTIC_ENTRY_PROXIES[option.category];
-    if (!Array.isArray(proxies)) {
-      throw new Error('国内入口解析维护区 ' + option.category + ' 必须是节点数组（无节点请填 []）');
-    }
-    proxies.forEach((proxy, index) => {
-      if (!proxy || typeof proxy !== 'object' || Array.isArray(proxy)) {
-        throw new Error('国内入口解析维护区 ' + option.category + ' 第 ' + (index + 1) + ' 项必须是节点对象');
-      }
+    if (!Array.isArray(proxies)) return;
+    proxies.forEach((proxy) => {
+      if (proxy && typeof proxy === 'object' && !Array.isArray(proxy)) nodeCount += 1;
     });
-    nodeCount += proxies.length;
   });
   return nodeCount > 0 ? 'Pass' : 'Refuse';
 }
@@ -3100,17 +3095,14 @@ function selectedEntryResolutionOptions() {
   return ENTRY_RESOLUTION_OPTIONS.flatMap((option) => {
     const proxies = DOMESTIC_ENTRY_PROXIES[option.category];
     if (!Array.isArray(proxies)) {
-      throw new Error('国内入口解析维护区 ' + option.category + ' 必须是节点数组（无节点请填 []）');
+      return [];
     }
-    return proxies.map((proxy, index) => {
-      if (!proxy || typeof proxy !== 'object' || Array.isArray(proxy)) {
-        throw new Error('国内入口解析维护区 ' + option.category + ' 第 ' + (index + 1) + ' 项必须是节点对象');
-      }
-      return {
+    return proxies
+      .filter((proxy) => proxy && typeof proxy === 'object' && !Array.isArray(proxy))
+      .map((proxy, index) => ({
         proxyName: option.prefix + '-' + String(index + 1).padStart(2, '0'),
         proxy
-      };
-    });
+      }));
   });
 }
 
