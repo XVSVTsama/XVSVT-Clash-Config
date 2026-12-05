@@ -44,6 +44,14 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-an
 https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener%28Flclash%2Fconcord%29/script-less-Optional.js
 ```
 
+```text
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener%28Flclash%2Fconcord%29/script-less-DNSextract.js
+```
+
+```text
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-any-listener%28Flclash%2Fconcord%29/script-simplest.js
+```
+
 把该地址作为订阅的覆写脚本加载，入站交给客户端或其他组件；开关直接在脚本内的 `SWITCHES` 表中编辑。
 
 <a id="inbound"></a>
