@@ -343,7 +343,6 @@ const TEMPLATE = {
       "rule-set:apple_ip",
       "rule-set:telegramcidr",
       "rule-set:twitter-x-ip",
-      "rule-set:twitter-x-ipcidr",
       "rule-set:steam_ip",
       "160.79.104.0/21",
       "2607:6bc0::/48",
@@ -1414,15 +1413,6 @@ const TEMPLATE = {
       "path": "./ruleset/telegramcidr.mrs",
       "path-in-bundle": "geo/geoip/telegram.mrs"
     },
-    "twitter-x-ipcidr": {
-      "type": "http",
-      "interval": 86400,
-      "behavior": "ipcidr",
-      "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geoip/twitter.mrs",
-      "path": "./ruleset/twitter/x-ipcidr.mrs",
-      "path-in-bundle": "geo/geoip/twitter.mrs"
-    },
     "twitter-x-domain": {
       "type": "http",
       "interval": 86400,
@@ -1675,7 +1665,6 @@ const TEMPLATE = {
     "PROCESS-NAME-REGEX,.*twitter.*,✖️ Twitter",
     "RULE-SET,twitter-x-ip,✖️ Twitter,no-resolve",
     "RULE-SET,twitter-x-domain,✖️ Twitter",
-    "RULE-SET,twitter-x-ipcidr,✖️ Twitter,no-resolve",
     "RULE-SET,steam_ip,🎮 Steam平台（非下载/CDN）,no-resolve",
     "RULE-SET,steam,🎮 Steam平台（非下载/CDN）",
     "PROCESS-NAME,bf6.exe,🎮 Games-Global",
