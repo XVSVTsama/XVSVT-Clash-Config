@@ -4243,6 +4243,7 @@ function main(config, profileName) {
   );
 
   // ---- 1.1 节点字段修正开关（Reality / UDP / 证书 / IPv6），详见 applyNodeFieldOverrides ----
+  const originalUdpProxyNames = new Set(originalProxies.filter((proxy) => proxy && proxy.udp === true && typeof proxy.name === 'string').map((proxy) => proxy.name));
   applyNodeFieldOverrides(originalProxies);
 
   const originalProxyProviders =
@@ -4478,7 +4479,7 @@ function main(config, profileName) {
     const matchIndex = result.rules.indexOf('MATCH,🌍 PROXY');
     if (matchIndex !== -1) {
       const udpNodeRules = result.proxies
-        .filter((proxy) => proxy && proxy.udp === true && typeof proxy.name === 'string' && !proxy.name.includes(','))
+        .filter((proxy) => proxy && originalUdpProxyNames.has(proxy.name) && typeof proxy.name === 'string' && !proxy.name.includes(','))
         .map((proxy) => `MATCH,${proxy.name}`);
       if (udpNodeRules.length > 0) {
         result.rules.splice(matchIndex + 1, 0, ...udpNodeRules);
