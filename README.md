@@ -522,11 +522,11 @@ venn-beta
 venn-beta
   set D["twitter-x-domain（bett-rules）"]
   set I["twitter-x-ip（bett-rules）"]
-  set B["twitter-x-ipcidr（magicrule IP）"]
+  set B["twitter-x-ipcidr（bett-rules）"]
   union I,B
 ```
 
-`twitter-x-ipcidr` 为 ipcidr 类型，仅含 IP 条目。其前身是 classical 类型的聚合集：域名条目与 `twitter-x-domain` 重合，实际生效的是其中 8 条 IP 段，现改用 `magicrule.pages.dev` 同源的 ipcidr 拆分产物并更名。该 8 条与 `twitter-x-ip` 部分重合，且包含其未收录的网段（如 `69.195.160.0/19` 及更宽的前缀）。若该地址当前无法直出 YAML（网络原因或站点行为），客户端会拉到空集，此时 Twitter 分流由 `twitter-x-domain`、`twitter-x-ip` 两套承担。
+`twitter-x-ipcidr` 为 ipcidr 类型，仅含 IP 条目。其前身是 classical 类型的聚合集，域名条目与 `twitter-x-domain` 重合，实际生效的是其中 8 条 IP 段；之后曾改用 MagicRule 的 ipcidr 拆分产物，该站失效后现改用 bett-rules 的 `geo/geoip/twitter.mrs`，与 `twitter-x-ip` 同源同格式、指向同一文件，仅缓存路径不同。
 
 > 以上重合关系按各规则集的覆盖范围与来源判断（依据取自 `mihomo.yaml` 的 `rules:` 引用与注释）。
 
