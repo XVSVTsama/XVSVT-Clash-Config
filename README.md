@@ -30,7 +30,7 @@
 
 ---
 
-本分支面向 [Concord](https://github.com/concord-net/concord) 内核（FlClash 自 v0.9.4-rs.1 起的 `-rs` 系列使用），沿用 `main` 的经典顶层 `tun` 形态。配置与脚本以 `main` 为底本，只删除 Concord 不支持的字段，其余内容与 `main` 一致；功能与开关说明见下文各节。
+本分支面向 [Concord](https://github.com/concord-net/concord) 内核（FlClash 自 v0.9.4-rs.1 起的 `-rs` 系列使用），沿用默认主分支 `MetaCubeX/mihomo/tun` 的经典顶层 `tun` 形态。配置与脚本以默认主分支 `MetaCubeX/mihomo/tun` 为底本，只删除 Concord 不支持的字段，其余内容与默认主分支 `MetaCubeX/mihomo/tun` 一致；功能与开关说明见下文各节。
 
 <a id="usage"></a>
 
@@ -63,7 +63,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/concor
 | 标识与设备 | `enable: true`、`device: XVSVT`、`mtu: 1500` |
 | 路由 | `auto-detect-interface`、`auto-route`、`strict-route` 均为 `true` |
 | DNS 劫持 | `dns-hijack` 为 `any:53`、`udp://any:53`、`tcp://any:53` |
-| 路由范围 | `route-address` 与 `route-exclude-address` 与 `main` 相同 |
+| 路由范围 | `route-address` 与 `route-exclude-address` 与默认主分支 `MetaCubeX/mihomo/tun` 相同 |
 
 已删除的 `tun` 字段（`inet4-address`、`inet6-address`、`endpoint-independent-nat`、`auto-redirect`、`dns-mode`、`stack`）见 YAML 说明。TUN 在 FlClash 中由客户端托管，接口地址由内核自定。
 
@@ -75,13 +75,13 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/concor
 
 <br>
 
-`mihomo.yaml` 是本分支的基准配置模板，不含任何节点，不可直接使用。与 `main` 的差异只有删除字段：
+`mihomo.yaml` 是本分支的基准配置模板，不含任何节点，不可直接使用。与默认主分支 `MetaCubeX/mihomo/tun` 的差异只有删除字段：
 
 - 规则集 provider 的 `path-in-bundle`（41 处）；
 - 顶层 `external-ui`、`external-ui-name`、`external-ui-url` 与 `etag-support`；
 - `tun` 的 `inet4-address`、`inet6-address`、`endpoint-independent-nat`、`auto-redirect`、`dns-mode`、`stack`。
 
-除此之外，分流组、规则、规则集与 DNS 与 `main` 逐项相同。
+除此之外，分流组、规则、规则集与 DNS 与默认主分支 `MetaCubeX/mihomo/tun` 逐项相同。
 
 ### Concord 与 mihomo 的已知差异
 
@@ -89,7 +89,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/concor
 
 | 项目 | 差异 |
 |---|---|
-| 规则集 `path-in-bundle` | 不支持；`main` README 已有对应告警 |
+| 规则集 `path-in-bundle` | 不支持；默认主分支 `MetaCubeX/mihomo/tun` README 已有对应告警 |
 | `listeners`、`tunnels`、`ss-config`、`vmess-config`、`tuic-server` | 由宿主启动与停止，不是加载配置就打开 |
 | `tun.stack`、`gso-max-size`、`recvmsgx`、`sendmsgx`、`processors-per-channel` | 接受但没有效果 |
 | `external-controller`、`secret` | 独立运行（`concord run`）时读配置；被 App 内嵌时由 App 设置，配置值被忽略并告警 |
@@ -183,7 +183,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/concor
 
 <br>
 
-覆写脚本把订阅配置与本仓库维护的内嵌模板合并成最终配置：模板中已写好的字段（`dns`、`rules`、`rule-providers`、`sniffer`、`tun`、`proxy-groups` 分组结构等）以模板为准，节点与订阅自带 `proxy-providers` 来自订阅。脚本地址见上方[用法](#usage)，在支持 JS 覆写的 Mihomo (Clash Meta) 生态客户端中给订阅挂上即可。脚本内容与 `main` 的差异与 YAML 相同，只有删除字段（见 YAML 说明）。
+覆写脚本把订阅配置与本仓库维护的内嵌模板合并成最终配置：模板中已写好的字段（`dns`、`rules`、`rule-providers`、`sniffer`、`tun`、`proxy-groups` 分组结构等）以模板为准，节点与订阅自带 `proxy-providers` 来自订阅。脚本地址见上方[用法](#usage)，在支持 JS 覆写的 Mihomo (Clash Meta) 生态客户端中给订阅挂上即可。脚本内容与默认主分支 `MetaCubeX/mihomo/tun` 的差异与 YAML 相同，只有删除字段（见 YAML 说明）。
 
 合并产物：
 
@@ -201,7 +201,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/concor
   - 四种剔除（`剔除≥2x`、`剔除≤0.5x`、`剔除免费`、`实验剔除指定类型`）执行前预扫 `dialer-proxy`：被指向的节点与自带 `dialer-proxy` 的节点一律不剔除
 - **DNS**：动态合并出 `dns.proxy-server-nameserver-policy`（模板不预置该键，以脚本计算结果为准），细节见下方流程图。
 
-- **开关**：全部开关统一在脚本顶部的 `SWITCHES` 表中编辑，共 49 个，与 `main` 的 49 个相同（28 个策略组开关与 21 个功能开关），只是改值位置不同。本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs`。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
+- **开关**：全部开关统一在脚本顶部的 `SWITCHES` 表中编辑，共 49 个，与默认主分支 `MetaCubeX/mihomo/tun` 的 49 个相同（28 个策略组开关与 21 个功能开关），只是改值位置不同。本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs`。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
 
 ### less-Optional 版与 standard 版的差异
 
@@ -234,7 +234,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/concor
 
 ### 🗂 代理组与开关（脚本合并后）
 
-本分支的开关与 `main` 完全相同：28 个策略组开关、由功能开关控制存在形态的组、16 个纯功能开关，名称与默认值均与 `main` 一致，只是改值位置从 `ruleOptionsEnable` 换成 `SWITCHES` 表。
+本分支的开关与默认主分支 `MetaCubeX/mihomo/tun` 完全相同：28 个策略组开关、由功能开关控制存在形态的组、16 个纯功能开关，名称与默认值均与默认主分支 `MetaCubeX/mihomo/tun` 一致，只是改值位置从 `ruleOptionsEnable` 换成 `SWITCHES` 表。
 
 **策略组开关（28 个）**
 
