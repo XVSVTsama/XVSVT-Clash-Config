@@ -205,7 +205,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-an
 
 - **开关**：全部开关统一在脚本顶部的 `SWITCHES` 表中编辑，共 49 个，与默认主分支 `MetaCubeX/mihomo/tun` 的 49 个相同（28 个策略组开关与 21 个功能开关），只是改值位置不同；本分支没有入站相关开关。本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs` 。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
 
-### 四个 JS 变体的区别
+### 🧩 本分支下四个 JS 变体的区别
 
 | 变体文件 | 可选开关 | 订阅 dns 与 hosts |
 |---|---|---|
