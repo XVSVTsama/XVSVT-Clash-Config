@@ -105,7 +105,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/liuran
 
 <br>
 
-`mihomo.yaml` 是本分支的基准配置模板，不含任何节点，不可直接使用。与 `main` 的差异集中在入站与放行：新增 `listeners` 中的 `ebpf-in`，顶层 `tun` 只保留 `enable: false`；`echs_direct_ip` 改由 listener 的 `bypass-rule-set` 在内核放行，规则段因此少一条 `RULE-SET,echs_direct_ip,DIRECT`，sniffer 的 `skip-dst-address` 也不再引用它（见[入站配置](#inbound)）；分流组、其余规则、规则集与 DNS 与 `main` 相同。
+`mihomo.yaml` 是本分支的基准配置模板，不含任何节点，不可直接使用。与默认主分支 `MetaCubeX/mihomo/tun` 的差异集中在入站与放行：新增 `listeners` 中的 `ebpf-in`，顶层 `tun` 只保留 `enable: false`；`echs_direct_ip` 改由 listener 的 `bypass-rule-set` 在内核放行，规则段因此少一条 `RULE-SET,echs_direct_ip,DIRECT`，sniffer 的 `skip-dst-address` 也不再引用它（见[入站配置](#inbound)）；分流组、其余规则、规则集与 DNS 与默认主分支 `MetaCubeX/mihomo/tun` 相同。
 
 <a id="proxy-groups"></a>
 
@@ -212,7 +212,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/liuran
   - 四种剔除（`降权或剔除≥2x`、`降权或剔除≤0.5x`、`降权或剔除免费`、`实验剔除指定类型`）执行前预扫 `dialer-proxy`：被指向的节点与自带 `dialer-proxy` 的节点一律不剔除；`自动选择改用Smart` 开启时，前三种的命中判定同样跳过这些受保护节点（不进入降权/升权集合）
 - **DNS**：动态合并出 `dns.proxy-server-nameserver-policy`（模板不预置该键，以脚本计算结果为准），细节见下方流程图。
 
-- **开关**：全部开关统一在脚本顶部的 `SWITCHES` 表中编辑，共 51 个——与 `main` 相同的 49 个（28 个策略组开关与 21 个功能开关）加本分支的 `禁用端口入站` 与 `自动选择改用Smart`（均已并入下方纯功能开关表）。脚本的 eBPF listener 模板显式写明 `local.enable`，见[入站配置](#inbound)。本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs` 。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
+- **开关**：全部开关统一在脚本顶部的 `SWITCHES` 表中编辑，共 51 个——与默认主分支 `MetaCubeX/mihomo/tun` 相同的 49 个（28 个策略组开关与 21 个功能开关）加本分支的 `禁用端口入站` 与 `自动选择改用Smart`（均已并入下方纯功能开关表）。脚本的 eBPF listener 模板显式写明 `local.enable`，见[入站配置](#inbound)。本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs` 。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
 
 ### less-Optional 版与 standard 版的差异
 
@@ -245,7 +245,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/liuran
 
 ### 🗂 代理组与开关（脚本合并后）
 
-本分支的开关与 `main` 的对应关系如下：28 个策略组开关、由功能开关控制存在形态的组、17 个纯功能开关（其中 16 个名称与默认值均与 `main` 相同，另加本分支的 `自动选择改用Smart`；三个筛选开关在本分支改名为 `降权或剔除≥2x`、`降权或剔除≤0.5x`、`降权或剔除免费`），只是改值位置从 `ruleOptionsEnable` 换成 `SWITCHES` 表；余下 1 个入站相关开关 `禁用端口入站` 已并入下方纯功能开关表。
+本分支的开关与默认主分支 `MetaCubeX/mihomo/tun` 的对应关系如下：28 个策略组开关、由功能开关控制存在形态的组、17 个纯功能开关（其中 16 个名称与默认值均与默认主分支 `MetaCubeX/mihomo/tun` 相同，另加本分支的 `自动选择改用Smart`；三个筛选开关在本分支改名为 `降权或剔除≥2x`、`降权或剔除≤0.5x`、`降权或剔除免费`），只是改值位置从 `ruleOptionsEnable` 换成 `SWITCHES` 表；余下 1 个入站相关开关 `禁用端口入站` 已并入下方纯功能开关表。
 
 **策略组开关（28 个）**
 
