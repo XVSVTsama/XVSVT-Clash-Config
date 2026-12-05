@@ -71,7 +71,6 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/liuran
 | TUN | 仅保留 `enable: false`，不配置其他 TUN 字段 |
 | 内网与预留段 | `bypass-private-address: true` 放行私网；`0.0.0.0/8`、`224.0.0.0/4`、`240.0.0.0/4`、`ff00::/8` 由内核内置规则强制放行 |
 | 国内 IP | `listeners.bypass-rule-set` 引用 `echs_direct_ip`；命中目标由内核直接放行，不再经过规则段 |
-| fake-IP ICMP | `fakeip-icmp: reply`，由内核应答发往 fake-IP 的 ICMP Echo |
 | DNS 劫持 | `local` 的 `dns-mode` 为 `respect_policy`，按 UID／来源策略决定是否劫持 |
 | `IPv6优先` | 控制核心侧 IPv6 字段和 `local` 的 `ipv6` |
 | `local.enable` / `exclude-uid` | `local.enable` 由脚本与 YAML 模板显式写明 `true`；`exclude-uid` 由客户端按实际应用名单注入 |
@@ -91,7 +90,6 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/liuran
 
 - `mode` 与 `local.enable` 只能二选一，同时写会被内核拒绝。
 - `bypass-rule-set` 只认 `behavior: ipcidr` 的规则集；顶层列表对所有角色生效，角色级列表只追加该角色。规则集内容更新不用重载。
-- `fakeip-icmp: reply` 需要一个 TC 承载：`local.data-plane: tc`。手机本机流量走 cgroup，看不到 ICMP，本机 ping fake-IP 仍然超时。
 - `exclude-uid` 由客户端注入；`local.enable` 已由脚本与 YAML 模板显式写明 `true`，纯 mihomo 环境不必再补。
 - 放行发生在规则之前：命中放行表的目标不再经过任何规则，`REJECT` 类规则（`HijackingPlus`、`SKK` 的 reject 规则集等）对它们无效，这些连接也不进连接列表与流量统计；走 fake-IP 的流程不受影响，fake-IP 段本身始终强制拦截。
 - 换回主线内核时，`listeners` 里的 eBPF 项必须一起去掉，否则核心起不来。

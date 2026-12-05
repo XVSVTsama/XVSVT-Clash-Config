@@ -317,7 +317,7 @@ const TEMPLATE = {
   // 上游实现见 TanakaLun/mihomo（ebpf-inbound 分支 / automation/ebpf-*），数据面为 sing-ebpf。
   // enable 由脚本显式写明；exclude-uid 由客户端按实际应用名单注入。
   // bypass-rule-set 里的规则集由内核填充 LPM 表：命中的目标在内核直接放行，不进用户态，
-  // 规则段因此不需要再写一条同源的直连规则；fakeip-icmp 让 fake-ip 的 ICMP Echo 也在内核里应答。
+  // 规则段因此不需要再写一条同源的直连规则。
   "listeners": [
     {
       "name": "ebpf-in",
@@ -330,7 +330,6 @@ const TEMPLATE = {
       "bypass-rule-set": [
         "echs_direct_ip"
       ],
-      "fakeip-icmp": "reply",
       "local": {
         "enable": true,
         "data-plane": "cgroup",

@@ -111,7 +111,6 @@ const TEMPLATE = {
       "bypass-rule-set": [
         "echs_direct_ip"
       ],
-      "fakeip-icmp": "reply",
       "local": {
         "enable": true,
         "data-plane": "cgroup",
