@@ -194,7 +194,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCu
 
 - **开关**：全部开关统一在脚本顶部的 `SWITCHES` 表中编辑，共 50 个——与默认主分支 `MetaCubeX/mihomo/tun` 相同的 49 个（28 个策略组开关与 21 个功能开关）加本分支的 `禁用端口入站`（已并入下方纯功能开关表）。本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs` 。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
 
-### 四个 JS 变体的区别
+### 🧩 本分支下四个 JS 变体的区别
 
 | 变体文件 | 可选开关 | 订阅 dns 与 hosts |
 |---|---|---|
