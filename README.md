@@ -44,6 +44,14 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-rs%2Fmeow%2Flistener%28Tproxy%29/script-less-Optional.js
 ```
 
+```text
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-rs%2Fmeow%2Flistener%28Tproxy%29/script-less-DNSextract.js
+```
+
+```text
+https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-rs%2Fmeow%2Flistener%28Tproxy%29/script-simplest.js
+```
+
 把该地址作为订阅的覆写脚本加载，网络模式选 tproxy；开关直接在脚本内的 `SWITCHES` 表中编辑。
 
 <a id="inbound"></a>
