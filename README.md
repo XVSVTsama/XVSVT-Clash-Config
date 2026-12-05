@@ -230,7 +230,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 - **DNS**：动态合并出 `dns.proxy-server-nameserver-policy`（模板不预置该键，以脚本计算结果为准），细节见下方流程图。
 - **开关**：全部开关统一在脚本顶部的 `SWITCHES` 表中编辑，共 52 个——与默认主分支 `MetaCubeX/mihomo/tun` 对应的 49 个（28 个策略组开关与 21 个功能开关，其中 `国内DNS改用明文` 对应默认主分支 `MetaCubeX/mihomo/tun` 的 `国内DNS改用系统`）加本分支入站相关的 3 个（`禁用端口入站` 已并入下方纯功能开关表，`TUN MTU改为9000`、`开启端点独立NAT` 见[入站配置](#inbound)）。本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs` 。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
 
-### 四个 JS 变体的区别
+### 🧩 本分支下四个 JS 变体的区别
 
 | 变体文件 | 可选开关 | 订阅 dns 与 hosts |
 |---|---|---|
