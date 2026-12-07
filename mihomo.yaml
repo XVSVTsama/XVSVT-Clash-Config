@@ -24,9 +24,7 @@
   provider_base: &provider_base { type: http, interval: 86400 }
   domain_mrs: &domain_mrs { <<: *provider_base, behavior: domain, format: mrs }
   ipcidr_mrs: &ipcidr_mrs { <<: *provider_base, behavior: ipcidr, format: mrs }
-  domain_yaml: &domain_yaml { <<: *provider_base, behavior: domain }
   ipcidr_yaml: &ipcidr_yaml { <<: *provider_base, behavior: ipcidr }
-  classical_yaml: &classical_yaml { <<: *provider_base, behavior: classical }
 
 mode: rule
 find-process-mode: strict
@@ -304,14 +302,6 @@ proxy-groups:
     # Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
     include-all: true
     include-all-proxies: true
-  # SKK 广告拦截组为可选配置；启用时，需同时取消注释下方 rule-providers 与 rules 对应段落。
-  # - name: 🛑 广告拦截
-  #   icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/self-adblock.svg"
-  #   type: select
-  #   proxies:
-  #     - REJECT
-  #     - REJECT-DROP
-  #     - PASS
   - name: 🔄 负载均衡
     icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-clash-verge-rev-balance.svg"
     type: select
@@ -549,11 +539,6 @@ proxy-groups:
       - DIRECT
 
 rule-providers:
-  # SKK 广告拦截规则集为可选配置；启用时，需同时取消注释上方 proxy-groups 与下方 rules 对应段落。
-  # skk_reject: { <<: *domain_yaml, format: text, interval: 43200, url: 'https://ruleset.skk.moe/Clash/domainset/reject.txt', path: ./ruleset/skk_reject.txt }
-  # skk_reject_non_ip: { <<: *classical_yaml, format: text, interval: 43200, url: 'https://ruleset.skk.moe/Clash/non_ip/reject.txt', path: ./ruleset/skk_reject_non_ip.txt }
-  # skk_reject_drop: { <<: *classical_yaml, format: text, interval: 43200, url: 'https://ruleset.skk.moe/Clash/non_ip/reject-drop.txt', path: ./ruleset/skk_reject_drop.txt }
-  # skk_reject_ip: { <<: *classical_yaml, format: text, interval: 43200, url: 'https://ruleset.skk.moe/Clash/ip/reject.txt', path: ./ruleset/skk_reject_ip.txt }
   Gemini_Domain: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/google-gemini.mrs', path: ./ruleset/Gemini_Domain.mrs }
   TikTok: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/tiktok.mrs', path: ./ruleset/tiktok.mrs }
   abema: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/abema.mrs', path: ./ruleset/abema.mrs }
@@ -700,11 +685,6 @@ rules:
     (NOT,((RULE-SET,microsoft-cn))),
     (NOT,((RULE-SET,games-cn))),
     (NOT,((RULE-SET,games)))),REJECT
-  # SKK 广告拦截规则：启用时取消注释，并同时启用上方 proxy-groups 与 rule-providers 对应段落。
-  # - RULE-SET,skk_reject_drop,REJECT-DROP
-  # - RULE-SET,skk_reject,🛑 广告拦截
-  # - RULE-SET,skk_reject_non_ip,🛑 广告拦截
-  # - RULE-SET,skk_reject_ip,REJECT,no-resolve
   - SUB-RULE,(PROCESS-NAME,com.dragon.read.oversea.gp),fanqie
   - DOMAIN,gh-proxy.com,DIRECT
   - DOMAIN-SUFFIX,alipayeshop.com,DIRECT
