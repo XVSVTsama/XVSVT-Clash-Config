@@ -5,6 +5,10 @@ on:
     branches: [MetaCubeX/mihomo/tun]
     paths:
       - script-standard.js
+      - script-less-Optional.js
+      - script-less-DNSextract.js
+      - script-simplest.js
+      - .github/workflows/js-syntax.yml
   workflow_dispatch:
 
 permissions:
@@ -16,12 +20,21 @@ concurrency:
 
 jobs:
   check:
+    name: Check ${{ matrix.script }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        script:
+          - script-standard.js
+          - script-less-Optional.js
+          - script-less-DNSextract.js
+          - script-simplest.js
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
       - name: Check syntax
-        run: node --check script-standard.js
+        run: node --check ${{ matrix.script }}
