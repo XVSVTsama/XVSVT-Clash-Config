@@ -14,6 +14,12 @@
   <a href="https://github.com/XVSVTsama"><img src="https://img.shields.io/badge/XVSVTsama-Homepage-informational?style=flat-square" alt="Homepage"></a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/XVSVTsama/XVSVT-Clash-Config/actions/workflows/yaml-syntax.yml"><img src="https://img.shields.io/badge/YAML%20Syntax-%E5%BE%85%E6%A3%80%E6%9F%A5-yellow?style=flat-square" alt="YAML Syntax"></a>
+  <a href="https://github.com/XVSVTsama/XVSVT-Clash-Config/actions/workflows/js-syntax.yml"><img src="https://img.shields.io/badge/JS%20Syntax-%E5%BE%85%E6%A3%80%E6%9F%A5-yellow?style=flat-square" alt="JavaScript Syntax"></a>
+  <a href="https://github.com/XVSVTsama/XVSVT-Clash-Config/actions/workflows/kernel-check.yml"><img src="https://img.shields.io/badge/Mihomo%20Real%20Core-%E5%BE%85%E6%A3%80%E6%9F%A5-yellow?style=flat-square" alt="Mihomo Real Core"></a>
+</p>
+
 
 <p align="center">
   <a href="#usage">用法</a> ·
