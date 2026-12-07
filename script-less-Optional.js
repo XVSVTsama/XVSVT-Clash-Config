@@ -665,13 +665,6 @@ const TEMPLATE = {
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Accademia/Additional_Rule_For_Clash/master/Gemini/Gemini_Domain.yaml",
       "path": "./ruleset/Gemini_Domain.yaml"
     },
-    "HijackingPlus": {
-      "type": "http",
-      "interval": 86400,
-      "behavior": "classical",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Accademia/Additional_Rule_For_Clash/refs/heads/main/HijackingPlus/HijackingPlus_No_Resolve.yaml",
-      "path": "./ruleset/HijackingPlus.yaml"
-    },
     "TikTok": {
       "type": "http",
       "interval": 86400,
@@ -1125,7 +1118,6 @@ const TEMPLATE = {
       "(NOT,((RULE-SET,microsoft-cn)))," +
       "(NOT,((RULE-SET,games-cn)))," +
       "(NOT,((RULE-SET,games)))),REJECT",
-    "RULE-SET,HijackingPlus,REJECT",
     "SUB-RULE,(PROCESS-NAME,com.dragon.read.oversea.gp),fanqie",
     "DOMAIN,gh-proxy.com,DIRECT",
     "DOMAIN-SUFFIX,alipayeshop.com,DIRECT",
@@ -2509,10 +2501,10 @@ function applySkkAdBlock(result) {
   if (!Array.isArray(result.rules)) {
     result.rules = [];
   }
-  const hijackingIndex = result.rules.findIndex(
-    (rule) => typeof rule === 'string' && rule.startsWith('RULE-SET,HijackingPlus,')
+  const andGuardIndex = result.rules.findIndex(
+    (rule) => typeof rule === 'string' && rule.startsWith('AND,')
   );
-  const insertRuleIndex = hijackingIndex >= 0 ? hijackingIndex + 1 : 0;
+  const insertRuleIndex = andGuardIndex >= 0 ? andGuardIndex + 1 : 0;
   result.rules.splice(insertRuleIndex, 0, ...SKK_RULES);
 }
 
