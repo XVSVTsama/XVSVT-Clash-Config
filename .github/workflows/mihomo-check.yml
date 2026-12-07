@@ -66,6 +66,7 @@ jobs:
       - name: Prepare config
         run: python .github/scripts/patch_config.py mihomo.yaml patched-mihomo.yaml
       - name: Test config with mihomo
+        shell: bash
         env:
           GITHUB_TOKEN: ${{ github.token }}
           MIHOMO_QEMU: ${{ matrix.qemu }}
