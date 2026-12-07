@@ -1060,8 +1060,10 @@ const TEMPLATE = {
       "type": "http",
       "interval": 86400,
       "behavior": "domain",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Accademia/Additional_Rule_For_Clash/master/Gemini/Gemini_Domain.yaml",
-      "path": "./ruleset/Gemini_Domain.yaml"
+      "format": "mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/google-gemini.mrs",
+      "path": "./ruleset/Gemini_Domain.mrs",
+      "path-in-bundle": "geo/geosite/google-gemini.mrs"
     },
     "TikTok": {
       "type": "http",
@@ -1247,8 +1249,10 @@ const TEMPLATE = {
       "type": "http",
       "interval": 86400,
       "behavior": "domain",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/google.txt",
-      "path": "./ruleset/google.yaml"
+      "format": "mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/google.mrs",
+      "path": "./ruleset/google.mrs",
+      "path-in-bundle": "geo/geosite/google.mrs"
     },
     "google-cn": {
       "type": "http",
