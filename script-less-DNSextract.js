@@ -2987,6 +2987,9 @@ function removeDisabledDnsNameserverPolicies(dns, disabledGroupNames) {
       REMOVE_ROUTING_RULES_FOR_DISABLED_GROUPS.has(name)
     )
   );
+  if (disabledGroupNames.has('📲 Telegram(兜底)')) {
+    managedDisabledGroups.add('📲 Telegram');
+  }
   if (managedDisabledGroups.size === 0) return;
   Object.keys(policy).forEach((rule) => {
     const original = policy[rule];
@@ -3219,6 +3222,10 @@ function main(config, profileName) {
     }
   });
 
+  if (disabledGroupNames.has('📲 Telegram(兜底)')) {
+    TGDC_PROXY_GROUP_DEFINITIONS.forEach(({ name }) => disabledGroupNames.add(name));
+  }
+
   // 过滤出启用的策略组
   result['proxy-groups'] = (result['proxy-groups'] || []).filter(
     group => group && group.name && !disabledGroupNames.has(group.name)
@@ -3267,6 +3274,10 @@ function main(config, profileName) {
     const routeRemovalGroupNames = new Set(
       Array.from(disabledGroupNames).filter((name) => REMOVE_ROUTING_RULES_FOR_DISABLED_GROUPS.has(name))
     );
+    if (disabledGroupNames.has('📲 Telegram(兜底)')) {
+      routeRemovalGroupNames.add('📲 Telegram(兜底)');
+      TGDC_PROXY_GROUP_DEFINITIONS.forEach(({ name }) => routeRemovalGroupNames.add(name));
+    }
     result.rules = result.rules.filter((rule) =>
       !Array.from(routeRemovalGroupNames).some((name) => ruleTargetsProxyGroup(rule, name))
     );
@@ -3349,6 +3360,13 @@ function main(config, profileName) {
 
   // ---- 10. 代理节点 DNS 使用 TCP：最后补协议，保留前序合并、hosts 与出口选择结果。 ----
   applyProxyDnsTcp(result);
+
+  if ((disabledGroupNames.has('📲 Telegram') || disabledGroupNames.has('📲 Telegram(兜底)')) &&
+    result.sniffer && Array.isArray(result.sniffer['skip-dst-address'])) {
+    result.sniffer['skip-dst-address'] = result.sniffer['skip-dst-address'].filter(
+      (address) => address !== 'rule-set:telegramcidr'
+    );
+  }
 
   // 仅删除在最终路由、DNS 或其他配置中都不再被引用的规则集。
   removeUnusedRuleProviders(result);
