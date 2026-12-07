@@ -883,9 +883,9 @@ const TEMPLATE = {
       "type": "http",
       "interval": 86400,
       "behavior": "domain",
-      "format": "text",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/DustinWin/domain-list-custom/domains/netflix.list",
-      "path": "./ruleset/netflix.list"
+      "format": "mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/netflix.mrs",
+      "path": "./ruleset/netflix.mrs"
     },
     "microsoft_ip": {
       "type": "http",
