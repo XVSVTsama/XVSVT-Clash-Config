@@ -406,7 +406,7 @@ venn-beta
 venn-beta
   set X["proxy（DustinWin 代理域名集）"]
   set G["gfw（GFW 域名集）"]
-  set O["google（Loyalsoldier Google 域名集）"]
+  set O["google（bett-rules Google 域名集）"]
   union X,G
   union X,O
   union G,O
