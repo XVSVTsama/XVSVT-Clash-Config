@@ -132,11 +132,6 @@ def main():
         log.write(output or "")
         print(output or "")
 
-    verdict_dir = Path("verdict")
-    verdict_dir.mkdir(exist_ok=True)
-    verdict = "pass" if status == 0 else ("timeout" if status == 124 else "fail")
-    (verdict_dir / ("%s.txt" % args.target)).write_text(verdict + "\n", encoding="utf-8")
-
     problems = [line for line in (output or "").splitlines()
                 if re.search(r"error|fatal|panic|warning", line, re.I)]
     summary = Path(os.environ.get("GITHUB_STEP_SUMMARY", "job-summary.md"))
