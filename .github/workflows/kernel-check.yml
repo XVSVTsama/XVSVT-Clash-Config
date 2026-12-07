@@ -1,0 +1,154 @@
+name: Meow Real Core Check
+
+on:
+  push:
+    branches: ["meow-rs/meow/tun"]
+    paths:
+      - mihomo.yaml
+      - .github/workflows/kernel-check.yml
+      - .github/scripts/meow_check.py
+      - .github/scripts/patch_config.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kernel-check-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-latest
+            target: linux-amd64
+            suffix: x86_64-unknown-linux-gnu.tar.gz
+            qemu: ""
+          - runner: ubuntu-latest
+            target: linux-arm64
+            suffix: aarch64-unknown-linux-gnu.tar.gz
+            qemu: qemu-aarch64
+          - runner: ubuntu-latest
+            target: linux-armv7
+            suffix: armv7-unknown-linux-gnueabihf.tar.gz
+            qemu: qemu-arm
+          - runner: windows-latest
+            target: windows-amd64
+            suffix: x86_64-pc-windows-msvc.zip
+            qemu: ""
+          - runner: macos-latest
+            target: darwin-arm64
+            suffix: aarch64-apple-darwin.tar.gz
+            qemu: ""
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install PyYAML
+        run: pip install pyyaml
+      - name: Install qemu
+        if: matrix.qemu != ''
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-user-binfmt binfmt-support
+      - name: Prepare config
+        run: python .github/scripts/patch_config.py mihomo.yaml patched-mihomo.yaml
+      - name: Test config with meow
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MEOW_QEMU: ${{ matrix.qemu }}
+        run: |
+          code=0
+          python .github/scripts/meow_check.py --target ${{ matrix.target }} --suffix "${{ matrix.suffix }}" --config patched-mihomo.yaml --timeout 300 || code=$?
+          echo "meow_check.py exited with $code; the verdict file it writes (only when the kernel test actually ran) is what the Verdict job judges."
+      - name: Upload verdict
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: verdict-${{ matrix.target }}
+          path: verdict/
+          if-no-files-found: ignore
+      - name: Upload log
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: meow-log-${{ matrix.target }}
+          path: meow-test.log
+          if-no-files-found: ignore
+
+  verdict:
+    name: Verdict
+    if: always()
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Download verdicts
+        continue-on-error: true
+        uses: actions/download-artifact@v6
+        with:
+          pattern: verdict-*
+          path: verdicts
+          merge-multiple: true
+      - name: Checkout badge branch
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+          path: badge-repo
+      - name: Publish badge
+        run: |
+          fail=0; pass=0; total=0
+          for f in verdicts/*.txt; do
+            [ -e "$f" ] || continue
+            total=$((total+1))
+            v=$(cat "$f")
+            echo "$f: $v"
+            if [ "$v" = "fail" ]; then fail=1; fi
+            if [ "$v" = "pass" ]; then pass=$((pass+1)); fi
+          done
+          if [ "$fail" = "1" ]; then
+            state=fail
+          elif [ "$total" = "5" ] && [ "$pass" = "5" ]; then
+            state=pass
+          else
+            state=pending
+          fi
+          echo "state=$state (pass $pass, total $total, expected 5)"
+          case "$state" in
+            pass) url="https://img.shields.io/badge/Meow%20Real%20Core-%E9%80%9A%E8%BF%87-success?style=flat-square" ;;
+            fail) url="https://img.shields.io/badge/Meow%20Real%20Core-%E4%B8%8D%E9%80%9A%E8%BF%87-critical?style=flat-square" ;;
+            *) url="https://img.shields.io/badge/Meow%20Real%20Core-%E5%BE%85%E6%A3%80%E6%9F%A5-yellow?style=flat-square" ;;
+          esac
+          cd badge-repo
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ok=0
+          for i in 1 2 3 4 5; do
+            git fetch origin "${{ github.ref_name }}"
+            git reset --hard "origin/${{ github.ref_name }}"
+            sed -i "/actions\/workflows\/kernel-check.yml/ s|img src=\"[^\"]*\"|img src=\"$url\"|" README.md
+            if git diff --quiet; then
+              echo "Badge already up to date."
+              ok=1
+              break
+            fi
+            git add README.md
+            git commit -m "badge: kernel-check -> $state"
+            if git push origin "HEAD:${{ github.ref_name }}"; then ok=1; break; fi
+          done
+          if [ "$ok" != "1" ]; then echo "::error::Could not publish badge update."; exit 1; fi
+          if [ "$state" = "fail" ]; then
+            echo "::error::A check explicitly failed."
+            exit 1
+          fi
