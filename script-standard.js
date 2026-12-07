@@ -2512,26 +2512,26 @@ function matchCountryRegionDefinitionsForJs(rawProxyName) {
 const TGDC_RULE_PROVIDERS = {
   dc1_mia: {
     type: 'http',
-    behavior: 'classical',
-    format: 'text',
-    url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/classical/dc1_mia.list',
-    path: './ruleset/dc1_mia.list',
+    behavior: 'ipcidr',
+    format: 'mrs',
+    url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/dc1_mia.mrs',
+    path: './ruleset/dc1_mia.mrs',
     interval: 86400
   },
   dc24_ams: {
     type: 'http',
-    behavior: 'classical',
-    format: 'text',
-    url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/classical/dc24_ams.list',
-    path: './ruleset/dc24_ams.list',
+    behavior: 'ipcidr',
+    format: 'mrs',
+    url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/dc24_ams.mrs',
+    path: './ruleset/dc24_ams.mrs',
     interval: 86400
   },
   dc5_sin: {
     type: 'http',
-    behavior: 'classical',
-    format: 'text',
-    url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/classical/dc5_sin.list',
-    path: './ruleset/dc5_sin.list',
+    behavior: 'ipcidr',
+    format: 'mrs',
+    url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/dc5_sin.mrs',
+    path: './ruleset/dc5_sin.mrs',
     interval: 86400
   }
 };
