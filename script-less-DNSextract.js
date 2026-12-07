@@ -207,7 +207,6 @@ const SWITCHES = {
   'IPv6优先': true,
   '关闭FCM直连': false,
   'TGDC实验分流': true,
-  '使用SKK广告拦截': false,
   '国家/地区分组': true,
   '剔除≥2x': false,
   '剔除≤0.5x': true,
@@ -2174,104 +2173,6 @@ function applyProviderOverrides(result) {
   });
 }
 
-// ============================================================================
-// SKK 广告拦截（仅在 SWITCHES['使用SKK广告拦截'] 为 true 时注入）
-// 规则集来自 SukkaW/Surge 的 reject 系列，只取核心四件：基础域名集、non_ip
-// 关键词/通配规则、reject-drop 遥测静默丢弃、ip 劫持/botnet 集。
-// 不含 reject_extra（源经上游降级，误杀与性能代价更高）、reject_phishing
-// （反钓鱼，非广告）与 reject-no-drop（PCDN，非广告且 mihomo 无对应策略）。
-// ============================================================================
-
-// 策略组图标：注入 SKK 广告拦截组时使用。
-const SKK_ADBLOCK_ICON =
-  'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/self-adblock.svg';
-
-const SKK_RULE_PROVIDERS = {
-  skk_reject: {
-    type: 'http',
-    interval: 43200,
-    behavior: 'domain',
-    format: 'text',
-    url: 'https://ruleset.skk.moe/Clash/domainset/reject.txt',
-    path: './ruleset/skk_reject.txt',
-  },
-  skk_reject_non_ip: {
-    type: 'http',
-    interval: 43200,
-    behavior: 'classical',
-    format: 'text',
-    url: 'https://ruleset.skk.moe/Clash/non_ip/reject.txt',
-    path: './ruleset/skk_reject_non_ip.txt',
-  },
-  skk_reject_drop: {
-    type: 'http',
-    interval: 43200,
-    behavior: 'classical',
-    format: 'text',
-    url: 'https://ruleset.skk.moe/Clash/non_ip/reject-drop.txt',
-    path: './ruleset/skk_reject_drop.txt',
-  },
-  skk_reject_ip: {
-    type: 'http',
-    interval: 43200,
-    behavior: 'classical',
-    format: 'text',
-    url: 'https://ruleset.skk.moe/Clash/ip/reject.txt',
-    path: './ruleset/skk_reject_ip.txt',
-  },
-};
-
-const SKK_PROXY_GROUP = {
-  name: '🛑 广告拦截',
-  type: 'select',
-  proxies: ['REJECT', 'REJECT-DROP', 'PASS'],
-  icon: SKK_ADBLOCK_ICON,
-};
-
-// drop 与 ip 不走广告拦截组：前者是会疯狂重试的遥测域名，必须静默丢弃；
-// 后者是劫持/botnet IP。二者在广告拦截组切 PASS 时也不应被放行。
-const SKK_RULES = [
-  'RULE-SET,skk_reject_drop,REJECT-DROP',
-  'RULE-SET,skk_reject,🛑 广告拦截',
-  'RULE-SET,skk_reject_non_ip,🛑 广告拦截',
-  'RULE-SET,skk_reject_ip,REJECT,no-resolve',
-];
-
-// ============================================================================
-// SKK 广告拦截：只在开关为 true 时修改 result。
-// ============================================================================
-function applySkkAdBlock(result) {
-  if (SWITCHES['使用SKK广告拦截'] !== true) {
-    return;
-  }
-
-  // 规则集插入全部 provider 之前，与规则同为 REJECT 守卫定位；保持其余 provider 原顺序。
-  const originalProviders = result['rule-providers'] || {};
-  const providersWithSkk = deepClone(SKK_RULE_PROVIDERS);
-  Object.keys(originalProviders).forEach((name) => {
-    providersWithSkk[name] = originalProviders[name];
-  });
-  result['rule-providers'] = providersWithSkk;
-
-  // 入口组已先按相同定位点插入；只按入口开关偏移，不检查 PROXY 或入口组是否存在。
-  const proxyGroups = result['proxy-groups'] || [];
-  const insertIndex = findPriorityGroupInsertionIndex(proxyGroups);
-  const reserveEntryGroupPosition = entryResolutionState() === 'Pass' ? 1 : 0;
-  proxyGroups.splice(insertIndex + reserveEntryGroupPosition, 0, deepClone(SKK_PROXY_GROUP));
-  result['proxy-groups'] = proxyGroups;
-
-  // 规则插入现有 REJECT 守卫之后：跳过开头的 AND 守卫，
-  // 使广告规则先于镜像直连与国内直连命中；找不到守卫锚点时放最前面。
-  if (!Array.isArray(result.rules)) {
-    result.rules = [];
-  }
-  const andGuardIndex = result.rules.findIndex(
-    (rule) => typeof rule === 'string' && rule.startsWith('AND,')
-  );
-  const insertRuleIndex = andGuardIndex >= 0 ? andGuardIndex + 1 : 0;
-  result.rules.splice(insertRuleIndex, 0, ...SKK_RULES);
-}
-
 // 只识别节点名称中明确标记的数值倍率（如 0.5x、2x、5×、x0.01、×0.5），不推断“高倍”等模糊标签；前缀式整数部分限两位数，避免 x264 一类编号被误读为倍率。
 function getExplicitProxyMultipliers(name) {
   if (typeof name !== 'string') return [];
@@ -3672,8 +3573,6 @@ function main(config, profileName) {
   // ---- 9. 国内入口解析：倍率筛选完成后，再追加各分类入口节点。 ----
   applyEntryResolution(result);
 
-  // ---- 9.5 广告屏蔽组：在入口组之后，按共享优先级定位。 ----
-  applySkkAdBlock(result);
 
   // ---- 10. 代理节点 DNS 使用 TCP：最后补协议，保留前序合并、hosts 与出口选择结果。 ----
   applyProxyDnsTcp(result);
