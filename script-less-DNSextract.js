@@ -2839,9 +2839,6 @@ function removeDisabledDnsNameserverPolicies(dns, disabledGroupNames) {
       REMOVE_ROUTING_RULES_FOR_DISABLED_GROUPS.has(name)
     )
   );
-  if (disabledGroupNames.has('📲 Telegram(兜底)')) {
-    managedDisabledGroups.add('📲 Telegram');
-  }
   if (managedDisabledGroups.size === 0) return;
   Object.keys(policy).forEach((rule) => {
     const original = policy[rule];
@@ -2898,35 +2895,6 @@ function collectRuleProviderReferences(value, references = new Set()) {
 function removeUnusedRuleProviders(result) {
   const providers = result && result['rule-providers'];
   if (!providers || typeof providers !== 'object' || Array.isArray(providers)) return;
-  if (result.sniffer && typeof result.sniffer === 'object') {
-    const referencedOutsideSniffer = new Set();
-    Object.entries(result).forEach(([key, value]) => {
-      if (key !== 'rule-providers' && key !== 'sniffer') {
-        collectRuleProviderReferences(key, referencedOutsideSniffer);
-        collectRuleProviderReferences(value, referencedOutsideSniffer);
-      }
-    });
-    const stripSnifferOnlyReferences = (node) => {
-      if (Array.isArray(node)) {
-        return node
-          .filter((item) => {
-            if (typeof item !== 'string') return true;
-            const names = collectRuleProviderReferences(item);
-            return names.size === 0 ||
-              Array.from(names).some((name) => referencedOutsideSniffer.has(name) ||
-                !Object.prototype.hasOwnProperty.call(providers, name));
-          })
-          .map((item) => stripSnifferOnlyReferences(item));
-      }
-      if (node && typeof node === 'object') {
-        Object.keys(node).forEach((key) => {
-          node[key] = stripSnifferOnlyReferences(node[key]);
-        });
-      }
-      return node;
-    };
-    stripSnifferOnlyReferences(result.sniffer);
-  }
   const referencedProviders = collectRuleProviderReferences(result);
   Object.keys(providers).forEach((name) => {
     if (!referencedProviders.has(name)) delete providers[name];
@@ -3102,10 +3070,6 @@ function main(config, profileName) {
     }
   });
 
-  if (disabledGroupNames.has('📲 Telegram(兜底)')) {
-    TGDC_PROXY_GROUP_DEFINITIONS.forEach(({ name }) => disabledGroupNames.add(name));
-  }
-
   // 过滤出启用的策略组
   result['proxy-groups'] = (result['proxy-groups'] || []).filter(
     group => group && group.name && !disabledGroupNames.has(group.name)
@@ -3154,10 +3118,6 @@ function main(config, profileName) {
     const routeRemovalGroupNames = new Set(
       Array.from(disabledGroupNames).filter((name) => REMOVE_ROUTING_RULES_FOR_DISABLED_GROUPS.has(name))
     );
-    if (disabledGroupNames.has('📲 Telegram(兜底)')) {
-      routeRemovalGroupNames.add('📲 Telegram(兜底)');
-      TGDC_PROXY_GROUP_DEFINITIONS.forEach(({ name }) => routeRemovalGroupNames.add(name));
-    }
     result.rules = result.rules.filter((rule) =>
       !Array.from(routeRemovalGroupNames).some((name) => ruleTargetsProxyGroup(rule, name))
     );
