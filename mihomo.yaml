@@ -514,40 +514,40 @@ proxy-groups:
       - DIRECT
 
 rule-providers:
-  TikTok: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/TikTok.mrs', path: ./ruleset/TikTok.mrs, path-in-bundle: 'geo/geosite/TikTok.mrs' }
+  TikTok: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/TikTok.mrs', path: ./ruleset/TikTok.mrs, path-in-bundle: 'geo/geosite/tiktok.mrs' }
   abema: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/abema.mrs', path: ./ruleset/abema.mrs, path-in-bundle: 'geo/geosite/abema.mrs' }
-  ai: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/ai.mrs', path: ./ruleset/ai.mrs, path-in-bundle: 'geo/geosite/ai.mrs' }
-  ai_ip: { <<: *ipcidr_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/ai_ip.mrs', path: ./ruleset/ai_ip.mrs, path-in-bundle: 'geo/geoip/ai_ip.mrs' }
+  ai: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/ai.mrs', path: ./ruleset/ai.mrs, path-in-bundle: 'geo/geosite/category-ai-!cn.mrs' }
+  ai_ip: { <<: *ipcidr_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/ai_ip.mrs', path: ./ruleset/ai_ip.mrs }
   apple: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/apple.mrs', path: ./ruleset/apple.mrs, path-in-bundle: 'geo/geosite/apple.mrs' }
-  apple_ip: { <<: *ipcidr_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/apple_ip.mrs', path: ./ruleset/apple_ip.mrs, path-in-bundle: 'geo/geoip/apple_ip.mrs' }
+  apple_ip: { <<: *ipcidr_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/apple_ip.mrs', path: ./ruleset/apple_ip.mrs, path-in-bundle: 'geo/geoip/apple.mrs' }
   bahamut: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/bahamut.mrs', path: ./ruleset/bahamut.mrs, path-in-bundle: 'geo/geosite/bahamut.mrs' }
   biliintl: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/biliintl.mrs', path: ./ruleset/biliintl.mrs, path-in-bundle: 'geo/geosite/biliintl.mrs' }
-  finance: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/finance.mrs', path: ./ruleset/finance.mrs, path-in-bundle: 'geo/geosite/finance.mrs' }
+  finance: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/finance.mrs', path: ./ruleset/finance.mrs }
   discord: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/discord.mrs', path: ./ruleset/discord.mrs, path-in-bundle: 'geo/geosite/discord.mrs' }
   douyin: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/douyin.mrs', path: ./ruleset/douyin.mrs, path-in-bundle: 'geo/geosite/douyin.mrs' }
   geolocation-cn: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/geolocation-cn.mrs', path: ./ruleset/geolocation-cn.mrs, path-in-bundle: 'geo/geosite/geolocation-cn.mrs' }
-  cn-additional: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/cn-additional.mrs', path: ./ruleset/cn-additional.mrs, path-in-bundle: 'geo/geosite/cn-additional.mrs' }
+  cn-additional: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/cn-additional.mrs', path: ./ruleset/cn-additional.mrs }
   apple-cn: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/apple-cn.mrs', path: ./ruleset/apple-cn.mrs, path-in-bundle: 'geo/geosite/apple-cn.mrs' }
-  microsoft-cn: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/microsoft-cn.mrs', path: ./ruleset/microsoft-cn.mrs, path-in-bundle: 'geo/geosite/microsoft-cn.mrs' }
-  games-cn: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/games-cn.mrs', path: ./ruleset/games-cn.mrs, path-in-bundle: 'geo/geosite/games-cn.mrs' }
-  echs_direct_ip: { <<: *ipcidr_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/echs_direct_ip.mrs', path: ./ruleset/echs_direct_ip.mrs, path-in-bundle: 'geo/geoip/echs_direct_ip.mrs' }
+  microsoft-cn: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/microsoft-cn.mrs', path: ./ruleset/microsoft-cn.mrs }
+  games-cn: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/games-cn.mrs', path: ./ruleset/games-cn.mrs }
+  echs_direct_ip: { <<: *ipcidr_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/echs_direct_ip.mrs', path: ./ruleset/echs_direct_ip.mrs }
   ehentai: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/ehentai.mrs', path: ./ruleset/ehentai.mrs, path-in-bundle: 'geo/geosite/ehentai.mrs' }
-  fakeip-filter_domain: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/fakeip-filter_domain.mrs', path: ./ruleset/fakeip-filter_domain.mrs, path-in-bundle: 'geo/geosite/fakeip-filter_domain.mrs' }
-  connectcheck: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/connectcheck.mrs', path: ./ruleset/connectcheck.mrs, path-in-bundle: 'geo/geosite/connectcheck.mrs' }
-  games: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/games.mrs', path: ./ruleset/games.mrs, path-in-bundle: 'geo/geosite/games.mrs' }
+  fakeip-filter_domain: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/fakeip-filter_domain.mrs', path: ./ruleset/fakeip-filter_domain.mrs, path-in-bundle: 'geo/geosite/fakeip-filter.mrs' }
+  connectcheck: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/connectcheck.mrs', path: ./ruleset/connectcheck.mrs, path-in-bundle: 'geo/geosite/connectivity-check.mrs' }
+  games: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/games.mrs', path: ./ruleset/games.mrs }
   # gfw: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/gfw.mrs', path: ./ruleset/gfw.mrs }
   google: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/google.mrs', path: ./ruleset/google.mrs, path-in-bundle: 'geo/geosite/google.mrs' }
   googlefcm: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/googlefcm.mrs', path: ./ruleset/googlefcm.mrs, path-in-bundle: 'geo/geosite/googlefcm.mrs' }
   line: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/line.mrs', path: ./ruleset/line.mrs, path-in-bundle: 'geo/geosite/line.mrs' }
   meta: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/meta.mrs', path: ./ruleset/meta.mrs, path-in-bundle: 'geo/geosite/meta.mrs' }
   netflix: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/netflix.mrs', path: ./ruleset/netflix.mrs, path-in-bundle: 'geo/geosite/netflix.mrs' }
-  microsoft_ip: { <<: *ipcidr_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/microsoft_ip.mrs', path: ./ruleset/microsoft_ip.mrs, path-in-bundle: 'geo/geoip/microsoft_ip.mrs' }
+  microsoft_ip: { <<: *ipcidr_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/microsoft_ip.mrs', path: ./ruleset/microsoft_ip.mrs, path-in-bundle: 'geo/geoip/microsoft.mrs' }
   microsoft: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/microsoft.mrs', path: ./ruleset/microsoft.mrs, path-in-bundle: 'geo/geosite/microsoft.mrs' }
   patreon: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/patreon.mrs', path: ./ruleset/patreon.mrs, path-in-bundle: 'geo/geosite/patreon.mrs' }
   pikpak: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/pikpak.mrs', path: ./ruleset/pikpak.mrs, path-in-bundle: 'geo/geosite/pikpak.mrs' }
   pixiv: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/pixiv.mrs', path: ./ruleset/pixiv.mrs, path-in-bundle: 'geo/geosite/pixiv.mrs' }
   private: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/private.mrs', path: ./ruleset/private.mrs, path-in-bundle: 'geo/geosite/private.mrs' }
-  private_ip: { <<: *ipcidr_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/private_ip.mrs', path: ./ruleset/private_ip.mrs, path-in-bundle: 'geo/geoip/private_ip.mrs' }
+  private_ip: { <<: *ipcidr_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/private_ip.mrs', path: ./ruleset/private_ip.mrs, path-in-bundle: 'geo/geoip/private.mrs' }
   # proxy: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/proxy.mrs', path: ./ruleset/proxy.mrs }
   proxy@direct: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/proxy@direct.mrs', path: ./ruleset/proxy@direct.mrs }
   reddit: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/reddit.mrs', path: ./ruleset/reddit.mrs, path-in-bundle: 'geo/geosite/reddit.mrs' }
@@ -555,7 +555,7 @@ rule-providers:
   category-speedtest: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/category-speedtest.mrs', path: ./ruleset/category-speedtest.mrs }
   category-ip-geo-detect: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/category-ip-geo-detect.mrs', path: ./ruleset/category-ip-geo-detect.mrs }
   category-speedtest@cn: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/category-speedtest@cn.mrs', path: ./ruleset/category-speedtest@cn.mrs }
-  steam_ip: { <<: *ipcidr_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/steam_ip.mrs', path: ./ruleset/steam_ip.mrs, path-in-bundle: 'geo/geoip/steam_ip.mrs' }
+  steam_ip: { <<: *ipcidr_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/steam_ip.mrs', path: ./ruleset/steam_ip.mrs, path-in-bundle: 'geo/geoip/steam.mrs' }
   steam: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/steam.mrs', path: ./ruleset/steam.mrs, path-in-bundle: 'geo/geosite/steam.mrs' }
   # Telegram DC 地区 CIDR 规则集：启用地区分流时取消注释本段。
   # dc1_mia:
@@ -579,10 +579,10 @@ rule-providers:
   #   url: https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/dc5_sin.mrs
   #   path: ./ruleset/dc5_sin.mrs
   #   interval: 86400
-  telegram_domain: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/telegram_domain.mrs', path: ./ruleset/telegram_domain.mrs, path-in-bundle: 'geo/geosite/telegram_domain.mrs' }
-  telegramcidr: { <<: *ipcidr_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/telegramcidr.mrs', path: ./ruleset/telegramcidr.mrs, path-in-bundle: 'geo/geoip/telegramcidr.mrs' }
-  twitter-x-domain: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/twitter-x-domain.mrs', path: ./ruleset/twitter-x-domain.mrs, path-in-bundle: 'geo/geosite/twitter-x-domain.mrs' }
-  twitter-x-ip: { <<: *ipcidr_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/twitter-x-ip.mrs', path: ./ruleset/twitter-x-ip.mrs, path-in-bundle: 'geo/geoip/twitter-x-ip.mrs' }
+  telegram_domain: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/telegram_domain.mrs', path: ./ruleset/telegram_domain.mrs, path-in-bundle: 'geo/geosite/telegram.mrs' }
+  telegramcidr: { <<: *ipcidr_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/telegramcidr.mrs', path: ./ruleset/telegramcidr.mrs, path-in-bundle: 'geo/geoip/telegram.mrs' }
+  twitter-x-domain: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/twitter-x-domain.mrs', path: ./ruleset/twitter-x-domain.mrs, path-in-bundle: 'geo/geosite/twitter.mrs' }
+  twitter-x-ip: { <<: *ipcidr_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/twitter-x-ip.mrs', path: ./ruleset/twitter-x-ip.mrs, path-in-bundle: 'geo/geoip/twitter.mrs' }
 sub-rules:
   fanqie:
     - DOMAIN,p6-ad-sign.byteimg.com,REJECT
