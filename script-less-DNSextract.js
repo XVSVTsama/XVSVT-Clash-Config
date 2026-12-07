@@ -1006,7 +1006,7 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/TikTok.mrs",
       "path": "./ruleset/TikTok.mrs",
-      "path-in-bundle": "geo/geosite/TikTok.mrs"
+      "path-in-bundle": "geo/geosite/tiktok.mrs"
     },
     "abema": {
       "type": "http",
@@ -1024,7 +1024,7 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/ai.mrs",
       "path": "./ruleset/ai.mrs",
-      "path-in-bundle": "geo/geosite/ai.mrs"
+      "path-in-bundle": "geo/geosite/category-ai-!cn.mrs"
     },
     "ai_ip": {
       "type": "http",
@@ -1032,8 +1032,7 @@ const TEMPLATE = {
       "behavior": "ipcidr",
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/ai_ip.mrs",
-      "path": "./ruleset/ai_ip.mrs",
-      "path-in-bundle": "geo/geoip/ai_ip.mrs"
+      "path": "./ruleset/ai_ip.mrs"
     },
     "apple": {
       "type": "http",
@@ -1051,7 +1050,7 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/apple_ip.mrs",
       "path": "./ruleset/apple_ip.mrs",
-      "path-in-bundle": "geo/geoip/apple_ip.mrs"
+      "path-in-bundle": "geo/geoip/apple.mrs"
     },
     "bahamut": {
       "type": "http",
@@ -1077,8 +1076,7 @@ const TEMPLATE = {
       "behavior": "domain",
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/finance.mrs",
-      "path": "./ruleset/finance.mrs",
-      "path-in-bundle": "geo/geosite/finance.mrs"
+      "path": "./ruleset/finance.mrs"
     },
     "discord": {
       "type": "http",
@@ -1113,8 +1111,7 @@ const TEMPLATE = {
       "behavior": "domain",
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/cn-additional.mrs",
-      "path": "./ruleset/cn-additional.mrs",
-      "path-in-bundle": "geo/geosite/cn-additional.mrs"
+      "path": "./ruleset/cn-additional.mrs"
     },
     "apple-cn": {
       "type": "http",
@@ -1131,8 +1128,7 @@ const TEMPLATE = {
       "behavior": "domain",
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/microsoft-cn.mrs",
-      "path": "./ruleset/microsoft-cn.mrs",
-      "path-in-bundle": "geo/geosite/microsoft-cn.mrs"
+      "path": "./ruleset/microsoft-cn.mrs"
     },
     "games-cn": {
       "type": "http",
@@ -1140,8 +1136,7 @@ const TEMPLATE = {
       "behavior": "domain",
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/games-cn.mrs",
-      "path": "./ruleset/games-cn.mrs",
-      "path-in-bundle": "geo/geosite/games-cn.mrs"
+      "path": "./ruleset/games-cn.mrs"
     },
     "echs_direct_ip": {
       "type": "http",
@@ -1149,8 +1144,7 @@ const TEMPLATE = {
       "behavior": "ipcidr",
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/echs_direct_ip.mrs",
-      "path": "./ruleset/echs_direct_ip.mrs",
-      "path-in-bundle": "geo/geoip/echs_direct_ip.mrs"
+      "path": "./ruleset/echs_direct_ip.mrs"
     },
     "ehentai": {
       "type": "http",
@@ -1168,7 +1162,7 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/fakeip-filter_domain.mrs",
       "path": "./ruleset/fakeip-filter_domain.mrs",
-      "path-in-bundle": "geo/geosite/fakeip-filter_domain.mrs"
+      "path-in-bundle": "geo/geosite/fakeip-filter.mrs"
     },
     "connectcheck": {
       "type": "http",
@@ -1177,7 +1171,7 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/connectcheck.mrs",
       "path": "./ruleset/connectcheck.mrs",
-      "path-in-bundle": "geo/geosite/connectcheck.mrs"
+      "path-in-bundle": "geo/geosite/connectivity-check.mrs"
     },
     "games": {
       "type": "http",
@@ -1185,8 +1179,7 @@ const TEMPLATE = {
       "behavior": "domain",
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/games.mrs",
-      "path": "./ruleset/games.mrs",
-      "path-in-bundle": "geo/geosite/games.mrs"
+      "path": "./ruleset/games.mrs"
     },
     "google": {
       "type": "http",
@@ -1240,7 +1233,7 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/microsoft_ip.mrs",
       "path": "./ruleset/microsoft_ip.mrs",
-      "path-in-bundle": "geo/geoip/microsoft_ip.mrs"
+      "path-in-bundle": "geo/geoip/microsoft.mrs"
     },
     "microsoft": {
       "type": "http",
@@ -1294,7 +1287,7 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/private_ip.mrs",
       "path": "./ruleset/private_ip.mrs",
-      "path-in-bundle": "geo/geoip/private_ip.mrs"
+      "path-in-bundle": "geo/geoip/private.mrs"
     },
     "proxy@direct": {
       "type": "http",
@@ -1356,7 +1349,7 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/steam_ip.mrs",
       "path": "./ruleset/steam_ip.mrs",
-      "path-in-bundle": "geo/geoip/steam_ip.mrs"
+      "path-in-bundle": "geo/geoip/steam.mrs"
     },
     "steam": {
       "type": "http",
@@ -1374,7 +1367,7 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/telegram_domain.mrs",
       "path": "./ruleset/telegram_domain.mrs",
-      "path-in-bundle": "geo/geosite/telegram_domain.mrs"
+      "path-in-bundle": "geo/geosite/telegram.mrs"
     },
     "telegramcidr": {
       "type": "http",
@@ -1383,7 +1376,7 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/telegramcidr.mrs",
       "path": "./ruleset/telegramcidr.mrs",
-      "path-in-bundle": "geo/geoip/telegramcidr.mrs"
+      "path-in-bundle": "geo/geoip/telegram.mrs"
     },
     "twitter-x-domain": {
       "type": "http",
@@ -1392,7 +1385,7 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/twitter-x-domain.mrs",
       "path": "./ruleset/twitter-x-domain.mrs",
-      "path-in-bundle": "geo/geosite/twitter-x-domain.mrs"
+      "path-in-bundle": "geo/geosite/twitter.mrs"
     },
     "twitter-x-ip": {
       "type": "http",
@@ -1401,7 +1394,7 @@ const TEMPLATE = {
       "format": "mrs",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/twitter-x-ip.mrs",
       "path": "./ruleset/twitter-x-ip.mrs",
-      "path-in-bundle": "geo/geoip/twitter-x-ip.mrs"
+      "path-in-bundle": "geo/geoip/twitter.mrs"
     },
     "wise": {
       "type": "http",
@@ -1857,7 +1850,6 @@ const TGDC_RULE_PROVIDERS = {
     format: 'mrs',
     url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/dc1_mia.mrs',
     path: './ruleset/dc1_mia.mrs',
-    'path-in-bundle': 'geo/geoip/dc1_mia.mrs',
     interval: 86400
   },
   dc24_ams: {
@@ -1866,7 +1858,6 @@ const TGDC_RULE_PROVIDERS = {
     format: 'mrs',
     url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/dc24_ams.mrs',
     path: './ruleset/dc24_ams.mrs',
-    'path-in-bundle': 'geo/geoip/dc24_ams.mrs',
     interval: 86400
   },
   dc5_sin: {
@@ -1875,7 +1866,6 @@ const TGDC_RULE_PROVIDERS = {
     format: 'mrs',
     url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/dc5_sin.mrs',
     path: './ruleset/dc5_sin.mrs',
-    'path-in-bundle': 'geo/geoip/dc5_sin.mrs',
     interval: 86400
   }
 };
