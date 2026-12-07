@@ -324,11 +324,7 @@ const TEMPLATE = {
       ],
       "rule-set:telegram_domain": ["https://1.1.1.1/dns-query?proxy=📲 Telegram#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=📲 Telegram#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=📲 Telegram&h3=false"],
       "rule-set:google": ["https://1.1.1.1/dns-query?proxy=🔎 Google#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🔎 Google#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🔎 Google&h3=false"],
-      "rule-set:google-cn": ["https://1.1.1.1/dns-query?proxy=🔎 Google#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🔎 Google#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🔎 Google&h3=false"],
-      "rule-set:Gemini_Domain": ["https://1.1.1.1/dns-query?proxy=🔎 Google#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🔎 Google#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🔎 Google&h3=false"],
       "rule-set:meta": ["https://1.1.1.1/dns-query?proxy=♾️ Meta#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=♾️ Meta#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=♾️ Meta&h3=false"],
-      "rule-set:meta-extra": ["https://1.1.1.1/dns-query?proxy=♾️ Meta#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=♾️ Meta#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=♾️ Meta&h3=false"],
-      "rule-set:ai-extra": ["https://1.1.1.1/dns-query?proxy=🤖 AI大模型#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🤖 AI大模型#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🤖 AI大模型&h3=false"],
       "rule-set:ai": ["https://1.1.1.1/dns-query?proxy=🤖 AI大模型#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🤖 AI大模型#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🤖 AI大模型&h3=false"],
       "rule-set:spotify": ["https://1.1.1.1/dns-query?proxy=🎧 Spotify#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🎧 Spotify#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🎧 Spotify&h3=false"],
       "rule-set:category-speedtest": ["https://1.1.1.1/dns-query?proxy=🚀 海外测速#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🚀 海外测速#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🚀 海外测速&h3=false"],
@@ -343,12 +339,7 @@ const TEMPLATE = {
       "rule-set:pikpak": ["https://1.1.1.1/dns-query?proxy=☁️ PikPak#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=☁️ PikPak#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=☁️ PikPak&h3=false"],
       "rule-set:line": ["https://1.1.1.1/dns-query?proxy=💬 LINE#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=💬 LINE#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=💬 LINE&h3=false"],
       "d3r7nsslvs6aaf.cloudfront.net": ["https://1.1.1.1/dns-query?proxy=💳 金融支付#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=💳 金融支付#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=💳 金融支付&h3=false"],
-      "rule-set:category-cryptocurrency": ["https://1.1.1.1/dns-query?proxy=💳 金融支付#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=💳 金融支付#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=💳 金融支付&h3=false"],
-      "rule-set:paypal": ["https://1.1.1.1/dns-query?proxy=💳 金融支付#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=💳 金融支付#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=💳 金融支付&h3=false"],
-      "rule-set:stripe": ["https://1.1.1.1/dns-query?proxy=💳 金融支付#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=💳 金融支付#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=💳 金融支付&h3=false"],
-      "rule-set:visa": ["https://1.1.1.1/dns-query?proxy=💳 金融支付#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=💳 金融支付#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=💳 金融支付&h3=false"],
-      "rule-set:mastercard": ["https://1.1.1.1/dns-query?proxy=💳 金融支付#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=💳 金融支付#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=💳 金融支付&h3=false"],
-      "rule-set:wise": ["https://1.1.1.1/dns-query?proxy=💳 金融支付#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=💳 金融支付#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=💳 金融支付&h3=false"],
+      "rule-set:finance": ["https://1.1.1.1/dns-query?proxy=💳 金融支付#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=💳 金融支付#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=💳 金融支付&h3=false"],
       "rule-set:twitter-x-domain": ["https://1.1.1.1/dns-query?proxy=✖️ Twitter#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=✖️ Twitter#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=✖️ Twitter&h3=false"],
       "rule-set:steam": ["https://1.1.1.1/dns-query?proxy=🎮 Steam平台（非下载/CDN）#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🎮 Steam平台（非下载/CDN）#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🎮 Steam平台（非下载/CDN）&h3=false"],
       "rule-set:games": ["https://1.1.1.1/dns-query?proxy=🎮 Games-Global#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🎮 Games-Global#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🎮 Games-Global&h3=false"],
@@ -848,28 +839,20 @@ const TEMPLATE = {
     }
   ],
   "rule-providers": {
-    "Gemini_Domain": {
-      "type": "http",
-      "interval": 86400,
-      "behavior": "domain",
-      "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/google-gemini.mrs",
-      "path": "./ruleset/Gemini_Domain.mrs"
-    },
     "TikTok": {
       "type": "http",
       "interval": 86400,
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/tiktok.mrs",
-      "path": "./ruleset/tiktok.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/TikTok.mrs",
+      "path": "./ruleset/TikTok.mrs",
     },
     "abema": {
       "type": "http",
       "interval": 86400,
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/abema.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/abema.mrs",
       "path": "./ruleset/abema.mrs",
     },
     "ai": {
@@ -877,16 +860,8 @@ const TEMPLATE = {
       "interval": 86400,
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/category-ai-!cn.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/ai.mrs",
       "path": "./ruleset/ai.mrs",
-    },
-    "ai-extra": {
-      "type": "http",
-      "interval": 86400,
-      "behavior": "domain",
-      "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/ai-extra.mrs",
-      "path": "./ruleset/ai-extra.mrs"
     },
     "ai-extra_ip": {
       "type": "http",
@@ -901,7 +876,7 @@ const TEMPLATE = {
       "interval": 86400,
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/apple.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/apple.mrs",
       "path": "./ruleset/apple.mrs",
     },
     "apple_ip": {
@@ -909,7 +884,7 @@ const TEMPLATE = {
       "interval": 86400,
       "behavior": "ipcidr",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geoip/apple.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/apple_ip.mrs",
       "path": "./ruleset/apple_ip.mrs",
     },
     "bahamut": {
@@ -917,7 +892,7 @@ const TEMPLATE = {
       "interval": 86400,
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/bahamut.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/bahamut.mrs",
       "path": "./ruleset/bahamut.mrs",
     },
     "biliintl": {
@@ -925,23 +900,23 @@ const TEMPLATE = {
       "interval": 86400,
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/biliintl.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/biliintl.mrs",
       "path": "./ruleset/biliintl.mrs",
     },
-    "category-cryptocurrency": {
+    "finance": {
       "type": "http",
       "interval": 86400,
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/category-cryptocurrency.mrs",
-      "path": "./ruleset/category-cryptocurrency.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/finance.mrs",
+      "path": "./ruleset/finance.mrs",
     },
     "discord": {
       "type": "http",
       "interval": 86400,
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/discord.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/discord.mrs",
       "path": "./ruleset/discord.mrs",
     },
     "douyin": {
@@ -949,7 +924,7 @@ const TEMPLATE = {
       "interval": 86400,
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/douyin.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/douyin.mrs",
       "path": "./ruleset/douyin.mrs",
     },
     "geolocation-cn": {
@@ -957,7 +932,7 @@ const TEMPLATE = {
       "interval": 86400,
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/geolocation-cn.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/geolocation-cn.mrs",
       "path": "./ruleset/geolocation-cn.mrs",
     },
     "cn-additional": {
@@ -965,7 +940,7 @@ const TEMPLATE = {
       "interval": 86400,
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://static-file-global.353355.xyz/rules/cn-additional-list.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/cn-additional.mrs",
       "path": "./ruleset/cn-additional.mrs",
     },
     "apple-cn": {
@@ -973,7 +948,7 @@ const TEMPLATE = {
       "interval": 86400,
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/apple-cn.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/apple-cn.mrs",
       "path": "./ruleset/apple-cn.mrs",
     },
     "microsoft-cn": {
@@ -981,7 +956,7 @@ const TEMPLATE = {
       "interval": 86400,
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/microsoft-cn.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/microsoft-cn.mrs",
       "path": "./ruleset/microsoft-cn.mrs",
     },
     "games-cn": {
@@ -989,7 +964,7 @@ const TEMPLATE = {
       "interval": 86400,
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/games-cn.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/games-cn.mrs",
       "path": "./ruleset/games-cn.mrs",
     },
     "echs_direct_ip": {
@@ -997,7 +972,7 @@ const TEMPLATE = {
       "interval": 86400,
       "behavior": "ipcidr",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/echs-top/proxy/main/mrs/ip/direct.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/echs_direct_ip.mrs",
       "path": "./ruleset/echs_direct_ip.mrs",
     },
     "ehentai": {
@@ -1005,7 +980,7 @@ const TEMPLATE = {
       "interval": 86400,
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/ehentai.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/ehentai.mrs",
       "path": "./ruleset/ehentai.mrs",
     },
     "fakeip-filter_domain": {
@@ -1013,7 +988,7 @@ const TEMPLATE = {
       "interval": 86400,
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/fakeip-filter.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/fakeip-filter_domain.mrs",
       "path": "./ruleset/fakeip-filter_domain.mrs",
     },
     "connectcheck": {
@@ -1021,7 +996,7 @@ const TEMPLATE = {
       "interval": 86400,
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://cdn.jsdmirror.com/gh/appshubcc/bett-rules@meta/geo/geosite/connectivity-check.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/connectcheck.mrs",
       "path": "./ruleset/connectcheck.mrs",
     },
     "games": {
@@ -1029,7 +1004,7 @@ const TEMPLATE = {
       "interval": 86400,
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/games.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/games.mrs",
       "path": "./ruleset/games.mrs",
     },
     "google": {
@@ -1037,23 +1012,15 @@ const TEMPLATE = {
       "interval": 86400,
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/google.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/google.mrs",
       "path": "./ruleset/google.mrs"
-    },
-    "google-cn": {
-      "type": "http",
-      "interval": 86400,
-      "behavior": "domain",
-      "format": "mrs",
-      "url": "https://gh-proxy.com/https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/google-cn.mrs",
-      "path": "./ruleset/google-cn.mrs",
     },
     "googlefcm": {
       "type": "http",
       "interval": 86400,
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/googlefcm.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/googlefcm.mrs",
       "path": "./ruleset/googlefcm.mrs",
     },
     "line": {
@@ -1061,39 +1028,23 @@ const TEMPLATE = {
       "interval": 86400,
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/line.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/line.mrs",
       "path": "./ruleset/line.mrs",
-    },
-    "mastercard": {
-      "type": "http",
-      "interval": 86400,
-      "behavior": "domain",
-      "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/mastercard.mrs",
-      "path": "./ruleset/mastercard.mrs",
     },
     "meta": {
       "type": "http",
       "interval": 86400,
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/meta.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/meta.mrs",
       "path": "./ruleset/meta.mrs",
-    },
-    "meta-extra": {
-      "type": "http",
-      "interval": 86400,
-      "behavior": "domain",
-      "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/meta-extra.mrs",
-      "path": "./ruleset/meta-extra.mrs"
     },
     "netflix": {
       "type": "http",
       "interval": 86400,
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/netflix.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/netflix.mrs",
       "path": "./ruleset/netflix.mrs"
     },
     "microsoft_ip": {
@@ -1101,7 +1052,7 @@ const TEMPLATE = {
       "interval": 86400,
       "behavior": "ipcidr",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geoip/microsoft.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/microsoft_ip.mrs",
       "path": "./ruleset/microsoft_ip.mrs",
     },
     "microsoft": {
@@ -1109,23 +1060,15 @@ const TEMPLATE = {
       "interval": 86400,
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/microsoft.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/microsoft.mrs",
       "path": "./ruleset/microsoft.mrs",
-    },
-    "paypal": {
-      "type": "http",
-      "interval": 86400,
-      "behavior": "domain",
-      "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/paypal.mrs",
-      "path": "./ruleset/paypal.mrs",
     },
     "patreon": {
       "type": "http",
       "interval": 86400,
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/patreon.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/patreon.mrs",
       "path": "./ruleset/patreon.mrs",
     },
     "pikpak": {
@@ -1133,7 +1076,7 @@ const TEMPLATE = {
       "interval": 86400,
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/pikpak.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/pikpak.mrs",
       "path": "./ruleset/pikpak.mrs",
     },
     "pixiv": {
@@ -1141,7 +1084,7 @@ const TEMPLATE = {
       "interval": 86400,
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/pixiv.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/pixiv.mrs",
       "path": "./ruleset/pixiv.mrs",
     },
     "private": {
@@ -1149,7 +1092,7 @@ const TEMPLATE = {
       "interval": 86400,
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/private.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/private.mrs",
       "path": "./ruleset/private.mrs"
     },
     "private_ip": {
@@ -1157,7 +1100,7 @@ const TEMPLATE = {
       "interval": 86400,
       "behavior": "ipcidr",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geoip/private.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/private_ip.mrs",
       "path": "./ruleset/private_ip.mrs"
     },
     "proxy@direct": {
@@ -1165,15 +1108,15 @@ const TEMPLATE = {
       "interval": 86400,
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/echs-top/proxy/main/mrs/domain/proxy@direct.mrs",
-      "path": "./rules/proxy@direct.mrs"
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/proxy@direct.mrs",
+      "path": "./ruleset/proxy@direct.mrs"
     },
     "reddit": {
       "type": "http",
       "interval": 86400,
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/reddit.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/reddit.mrs",
       "path": "./ruleset/reddit.mrs",
     },
     "spotify": {
@@ -1181,7 +1124,7 @@ const TEMPLATE = {
       "interval": 86400,
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/spotify.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/spotify.mrs",
       "path": "./ruleset/spotify.mrs",
     },
     "category-speedtest": {
@@ -1189,7 +1132,7 @@ const TEMPLATE = {
       "interval": 86400,
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/category-speedtest.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/category-speedtest.mrs",
       "path": "./ruleset/category-speedtest.mrs",
     },
     "category-ip-geo-detect": {
@@ -1197,7 +1140,7 @@ const TEMPLATE = {
       "interval": 86400,
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/category-ip-geo-detect.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/category-ip-geo-detect.mrs",
       "path": "./ruleset/category-ip-geo-detect.mrs",
     },
     "category-speedtest@cn": {
@@ -1205,7 +1148,7 @@ const TEMPLATE = {
       "interval": 86400,
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/category-speedtest@cn.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/category-speedtest@cn.mrs",
       "path": "./ruleset/category-speedtest@cn.mrs",
     },
     "steam_ip": {
@@ -1213,7 +1156,7 @@ const TEMPLATE = {
       "interval": 86400,
       "behavior": "ipcidr",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geoip/steam.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/steam_ip.mrs",
       "path": "./ruleset/steam_ip.mrs",
     },
     "steam": {
@@ -1221,31 +1164,23 @@ const TEMPLATE = {
       "interval": 86400,
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/steam.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/steam.mrs",
       "path": "./ruleset/steam.mrs",
-    },
-    "stripe": {
-      "type": "http",
-      "interval": 86400,
-      "behavior": "domain",
-      "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/stripe.mrs",
-      "path": "./ruleset/stripe.mrs",
     },
     "telegram_domain": {
       "type": "http",
       "interval": 86400,
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/telegram.mrs",
-      "path": "./rules/telegram_domain.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/telegram_domain.mrs",
+      "path": "./ruleset/telegram_domain.mrs",
     },
     "telegramcidr": {
       "type": "http",
       "interval": 86400,
       "behavior": "ipcidr",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/reddishJade/private_proxy/main/Mihomo/Provider/telegram%40ip.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/telegramcidr.mrs",
       "path": "./ruleset/telegramcidr.mrs",
     },
     "twitter-x-domain": {
@@ -1253,24 +1188,16 @@ const TEMPLATE = {
       "interval": 86400,
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/twitter.mrs",
-      "path": "./ruleset/twitter/x-domain.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/twitter-x-domain.mrs",
+      "path": "./ruleset/twitter-x-domain.mrs",
     },
     "twitter-x-ip": {
       "type": "http",
       "interval": 86400,
       "behavior": "ipcidr",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geoip/twitter.mrs",
-      "path": "./ruleset/twitter/x-ip.mrs",
-    },
-    "visa": {
-      "type": "http",
-      "interval": 86400,
-      "behavior": "domain",
-      "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/visa.mrs",
-      "path": "./ruleset/visa.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/twitter-x-ip.mrs",
+      "path": "./ruleset/twitter-x-ip.mrs",
     },
     "wise": {
       "type": "http",
@@ -1386,13 +1313,9 @@ const TEMPLATE = {
     "RULE-SET,telegram_domain,📲 Telegram",
     // Manus AI：覆盖 Manus Desktop、Manus Helper 及 Android 客户端进程
     "RULE-SET,google,🔎 Google",
-    "RULE-SET,google-cn,🔎 Google",
-    "RULE-SET,Gemini_Domain,🔎 Google",
     "RULE-SET,meta,♾️ Meta",
     // Muse：覆盖 Muse Android 客户端进程及官网与后端域名
-    "RULE-SET,meta-extra,♾️ Meta",
     "PROCESS-NAME,com.facebook.aura,♾️ Meta",
-    "RULE-SET,ai-extra,🤖 AI大模型",
     "RULE-SET,ai-extra_ip,🤖 AI大模型,no-resolve",
     "RULE-SET,ai,🤖 AI大模型",
     "PROCESS-NAME,com.hark.android,🤖 AI大模型",
@@ -1415,12 +1338,7 @@ const TEMPLATE = {
     "RULE-SET,line,💬 LINE",
     // 指定加密货币 API 仍走金融组；其余 cloudfront.net 域名按默认链路走。
     "DOMAIN,d3r7nsslvs6aaf.cloudfront.net,💳 金融支付",
-    "RULE-SET,category-cryptocurrency,💳 金融支付",
-    "RULE-SET,paypal,💳 金融支付",
-    "RULE-SET,stripe,💳 金融支付",
-    "RULE-SET,visa,💳 金融支付",
-    "RULE-SET,mastercard,💳 金融支付",
-    "RULE-SET,wise,💳 金融支付",
+    "RULE-SET,finance,💳 金融支付",
     "PROCESS-NAME,com.bitget.exchange,💳 金融支付",
     "PROCESS-NAME,pro.huobi,💳 金融支付",
     "PROCESS-NAME,com.bitkeep.wallet,💳 金融支付",
@@ -2587,48 +2505,29 @@ function matchCountryRegionDefinitionsForJs(rawProxyName) {
 // ============================================================================
 const TGDC_RULE_PROVIDERS = {
   dc1_mia: {
-    type: 'inline',
+    type: 'http',
     behavior: 'classical',
-    payload: [
-      // DC1 Pluto / DC3 Aurora — Miami, USA
-      'IP-CIDR,91.108.12.0/22,no-resolve',
-      'IP-CIDR,149.154.172.0/22,no-resolve',
-      'IP-CIDR6,2001:b28:f23d::/48,no-resolve',
-    ],
+    format: 'text',
+    url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/classical/dc1_mia.list',
+    path: './ruleset/dc1_mia.list',
+    interval: 86400
   },
   dc24_ams: {
-    type: 'inline',
+    type: 'http',
     behavior: 'classical',
-    payload: [
-      // DC2 Venus / DC4 Vesta — Amsterdam, Netherlands
-      'IP-CIDR,91.108.58.0/23,no-resolve',
-      'IP-CIDR,91.108.4.0/22,no-resolve',
-      'IP-CIDR,91.108.8.0/22,no-resolve',
-      'IP-CIDR,91.108.20.0/22,no-resolve',
-      'IP-CIDR,149.154.160.0/21,no-resolve',
-      'IP-CIDR,95.161.64.0/20,no-resolve',
-      'IP-CIDR,91.105.192.0/23,no-resolve',
-      'IP-CIDR,185.76.151.0/24,no-resolve',
-      'IP-CIDR,194.221.250.50/32,no-resolve',
-      // Akiker / entire6548 / RClogs 的 EU 补充候选。
-      'IP-CIDR,5.28.192.0/18,no-resolve',
-      'IP-CIDR,109.239.140.0/24,no-resolve',
-      'IP-CIDR6,2001:67c:4e8::/48,no-resolve',
-      'IP-CIDR6,2a0a:f280:203::/48,no-resolve',
-    ],
+    format: 'text',
+    url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/classical/dc24_ams.list',
+    path: './ruleset/dc24_ams.list',
+    interval: 86400
   },
   dc5_sin: {
-    type: 'inline',
+    type: 'http',
     behavior: 'classical',
-    payload: [
-      // DC5 Flora — Singapore
-      'IP-CIDR,91.108.16.0/22,no-resolve',
-      'IP-CIDR,91.108.56.0/23,no-resolve',
-      'IP-CIDR,149.154.168.0/22,no-resolve',
-      'IP-CIDR6,2001:b28:f23c::/48,no-resolve',
-      'IP-CIDR6,2001:b28:f23f::/48,no-resolve',
-    ],
-  },
+    format: 'text',
+    url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/classical/dc5_sin.list',
+    path: './ruleset/dc5_sin.list',
+    interval: 86400
+  }
 };
 
 const TGDC_FALLBACK_ADDITIONAL_EXCLUDE_FILTER = /国内/iu;
