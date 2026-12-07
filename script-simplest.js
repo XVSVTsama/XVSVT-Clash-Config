@@ -630,13 +630,13 @@ const TEMPLATE = {
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/ai.mrs",
       "path": "./ruleset/ai.mrs",
     },
-    "ai-extra_ip": {
+    "ai_ip": {
       "type": "http",
       "interval": 86400,
       "behavior": "ipcidr",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/ai-extra_ip.mrs",
-      "path": "./ruleset/ai-extra_ip.mrs"
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/ai_ip.mrs",
+      "path": "./ruleset/ai_ip.mrs"
     },
     "apple": {
       "type": "http",
@@ -1082,7 +1082,7 @@ const TEMPLATE = {
     "RULE-SET,meta,♾️ Meta",
 
     "PROCESS-NAME,com.facebook.aura,♾️ Meta",
-    "RULE-SET,ai-extra_ip,🤖 AI大模型,no-resolve",
+    "RULE-SET,ai_ip,🤖 AI大模型,no-resolve",
     "RULE-SET,ai,🤖 AI大模型",
     "PROCESS-NAME,com.hark.android,🤖 AI大模型",
     "PROCESS-NAME,ai.wabi.android.app,🤖 AI大模型",
