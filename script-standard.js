@@ -1245,15 +1245,6 @@ const TEMPLATE = {
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/twitter-x-ip.mrs",
       "path": "./ruleset/twitter-x-ip.mrs",
       "path-in-bundle": "geo/geoip/twitter.mrs"
-    },
-    "wise": {
-      "type": "http",
-      "interval": 86400,
-      "behavior": "domain",
-      "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/wise.mrs",
-      "path": "./ruleset/wise.mrs",
-      "path-in-bundle": "geo/geosite/wise.mrs"
     }
   },
   "sub-rules": {
