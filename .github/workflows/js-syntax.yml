@@ -1,0 +1,126 @@
+name: JavaScript Syntax
+
+on:
+  push:
+    branches: ["MetaCubeX/mihomo/listener(Tproxy)"]
+    paths:
+      - script-standard.js
+      - script-less-Optional.js
+      - script-less-DNSextract.js
+      - script-simplest.js
+      - .github/workflows/js-syntax.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: js-syntax-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check ${{ matrix.script }}
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        script:
+          - script-standard.js
+          - script-less-Optional.js
+          - script-less-DNSextract.js
+          - script-simplest.js
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "20"
+      - name: Check syntax
+        run: |
+          mkdir -p verdict
+          if node --check "${{ matrix.script }}" 2> syntax-error.log; then
+            echo pass > "verdict/${{ matrix.script }}.txt"
+          elif grep -q "SyntaxError" syntax-error.log; then
+            echo fail > "verdict/${{ matrix.script }}.txt"
+            cat syntax-error.log
+          else
+            cat syntax-error.log
+          fi
+      - name: Upload verdict
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: verdict-${{ matrix.script }}
+          path: verdict/
+          if-no-files-found: ignore
+
+  verdict:
+    name: Verdict
+    if: always()
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Download verdicts
+        continue-on-error: true
+        uses: actions/download-artifact@v6
+        with:
+          pattern: verdict-*
+          path: verdicts
+          merge-multiple: true
+      - name: Checkout badge branch
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+          path: badge-repo
+      - name: Publish badge
+        run: |
+          fail=0; pass=0; total=0
+          for f in verdicts/*.txt; do
+            [ -e "$f" ] || continue
+            total=$((total+1))
+            v=$(cat "$f")
+            echo "$f: $v"
+            if [ "$v" = "fail" ]; then fail=1; fi
+            if [ "$v" = "pass" ]; then pass=$((pass+1)); fi
+          done
+          if [ "$fail" = "1" ]; then
+            state=fail
+          elif [ "$total" = "4" ] && [ "$pass" = "4" ]; then
+            state=pass
+          else
+            state=pending
+          fi
+          echo "state=$state (pass $pass, total $total, expected 4)"
+          case "$state" in
+            pass) url="https://img.shields.io/badge/JS%20Syntax-%E9%80%9A%E8%BF%87-success?style=flat-square" ;;
+            fail) url="https://img.shields.io/badge/JS%20Syntax-%E4%B8%8D%E9%80%9A%E8%BF%87-critical?style=flat-square" ;;
+            *) url="https://img.shields.io/badge/JS%20Syntax-%E5%BE%85%E6%A3%80%E6%9F%A5-yellow?style=flat-square" ;;
+          esac
+          cd badge-repo
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ok=0
+          for i in 1 2 3 4 5; do
+            git fetch origin "${{ github.ref_name }}"
+            git reset --hard "origin/${{ github.ref_name }}"
+            sed -i "/actions\/workflows\/js-syntax.yml/ s|img src=\"[^\"]*\"|img src=\"$url\"|" README.md
+            if git diff --quiet; then
+              echo "Badge already up to date."
+              ok=1
+              break
+            fi
+            git add README.md
+            git commit -m "badge: js-syntax -> $state"
+            if git push origin "HEAD:${{ github.ref_name }}"; then ok=1; break; fi
+          done
+          if [ "$ok" != "1" ]; then echo "::error::Could not publish badge update."; exit 1; fi
+          if [ "$state" = "fail" ]; then
+            echo "::error::A check explicitly failed."
+            exit 1
+          fi
