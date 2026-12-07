@@ -2690,6 +2690,35 @@ function collectRuleProviderReferences(value, references = new Set()) {
 function removeUnusedRuleProviders(result) {
   const providers = result && result['rule-providers'];
   if (!providers || typeof providers !== 'object' || Array.isArray(providers)) return;
+  if (result.sniffer && typeof result.sniffer === 'object') {
+    const referencedOutsideSniffer = new Set();
+    Object.entries(result).forEach(([key, value]) => {
+      if (key !== 'rule-providers' && key !== 'sniffer') {
+        collectRuleProviderReferences(key, referencedOutsideSniffer);
+        collectRuleProviderReferences(value, referencedOutsideSniffer);
+      }
+    });
+    const stripSnifferOnlyReferences = (node) => {
+      if (Array.isArray(node)) {
+        return node
+          .filter((item) => {
+            if (typeof item !== 'string') return true;
+            const names = collectRuleProviderReferences(item);
+            return names.size === 0 ||
+              Array.from(names).some((name) => referencedOutsideSniffer.has(name) ||
+                !Object.prototype.hasOwnProperty.call(providers, name));
+          })
+          .map((item) => stripSnifferOnlyReferences(item));
+      }
+      if (node && typeof node === 'object') {
+        Object.keys(node).forEach((key) => {
+          node[key] = stripSnifferOnlyReferences(node[key]);
+        });
+      }
+      return node;
+    };
+    stripSnifferOnlyReferences(result.sniffer);
+  }
   const referencedProviders = collectRuleProviderReferences(result);
   Object.keys(providers).forEach((name) => {
     if (!referencedProviders.has(name)) delete providers[name];
