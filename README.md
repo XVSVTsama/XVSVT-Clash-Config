@@ -91,7 +91,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/liuran
 - `mode` 与 `local.enable` 只能二选一，同时写会被内核拒绝。
 - `bypass-rule-set` 只认 `behavior: ipcidr` 的规则集；顶层列表对所有角色生效，角色级列表只追加该角色。规则集内容更新不用重载。
 - `exclude-uid` 由客户端注入；`local.enable` 已由脚本与 YAML 模板显式写明 `true`，纯 mihomo 环境不必再补。
-- 放行发生在规则之前：命中放行表的目标不再经过任何规则，`REJECT` 类规则（`HijackingPlus`、`SKK` 的 reject 规则集等）对它们无效，这些连接也不进连接列表与流量统计；走 fake-IP 的流程不受影响，fake-IP 段本身始终强制拦截。
+- 放行发生在规则之前：命中放行表的目标不再经过任何规则，`REJECT` 类规则（`SKK` 的 reject 规则集等）对它们无效，这些连接也不进连接列表与流量统计；走 fake-IP 的流程不受影响，fake-IP 段本身始终强制拦截。
 - 换回主线内核时，`listeners` 里的 eBPF 项必须一起去掉，否则核心起不来。
 
 ### liuran001/mihomo 与 mihomo 的已知差异
