@@ -517,7 +517,7 @@ rule-providers:
   TikTok: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/TikTok.mrs', path: ./ruleset/TikTok.mrs, path-in-bundle: 'geo/geosite/TikTok.mrs' }
   abema: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/abema.mrs', path: ./ruleset/abema.mrs, path-in-bundle: 'geo/geosite/abema.mrs' }
   ai: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/ai.mrs', path: ./ruleset/ai.mrs, path-in-bundle: 'geo/geosite/ai.mrs' }
-  ai-extra_ip: { <<: *ipcidr_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/ai-extra_ip.mrs', path: ./ruleset/ai-extra_ip.mrs, path-in-bundle: 'geo/geoip/ai-extra_ip.mrs' }
+  ai_ip: { <<: *ipcidr_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/ai_ip.mrs', path: ./ruleset/ai_ip.mrs, path-in-bundle: 'geo/geoip/ai_ip.mrs' }
   apple: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/apple.mrs', path: ./ruleset/apple.mrs, path-in-bundle: 'geo/geosite/apple.mrs' }
   apple_ip: { <<: *ipcidr_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geoip/apple_ip.mrs', path: ./ruleset/apple_ip.mrs, path-in-bundle: 'geo/geoip/apple_ip.mrs' }
   bahamut: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/bahamut.mrs', path: ./ruleset/bahamut.mrs, path-in-bundle: 'geo/geosite/bahamut.mrs' }
@@ -698,7 +698,7 @@ rules:
   # ♾️ Meta 域名与 Meta AI 规则统一由本组接管。
   - RULE-SET,meta,♾️ Meta
   - PROCESS-NAME,com.facebook.aura,♾️ Meta
-  - RULE-SET,ai-extra_ip,🤖 AI大模型,no-resolve
+  - RULE-SET,ai_ip,🤖 AI大模型,no-resolve
   - RULE-SET,ai,🤖 AI大模型
   - PROCESS-NAME,com.hark.android,🤖 AI大模型
   - PROCESS-NAME,ai.wabi.android.app,🤖 AI大模型
