@@ -736,7 +736,8 @@ rules:
   - RULE-SET,pikpak,☁️ PikPak
   - RULE-SET,line,💬 LINE
   - DOMAIN,d3r7nsslvs6aaf.cloudfront.net,💳 金融支付
-  - RULE-SET,finance,💳 金融支付  - PROCESS-NAME,com.bitget.exchange,💳 金融支付
+  - RULE-SET,finance,💳 金融支付
+  - PROCESS-NAME,com.bitget.exchange,💳 金融支付
   - PROCESS-NAME,pro.huobi,💳 金融支付
   - PROCESS-NAME,com.bitkeep.wallet,💳 金融支付
   - PROCESS-NAME,com.bybit.app,💳 金融支付
