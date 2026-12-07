@@ -51,8 +51,8 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Install PyYAML
@@ -71,7 +71,7 @@ jobs:
         run: python .github/scripts/mihomo_check.py --target ${{ matrix.target }} --prefix ${{ matrix.prefix }} --archive ${{ matrix.archive }} --config patched-mihomo.yaml --timeout 300
       - name: Upload log
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: mihomo-test-${{ matrix.target }}
           path: |
