@@ -28,7 +28,6 @@ const SWITCHES = {
   '🌐 IP属性检查': false,
   '试开启节点UDP': true,
   'IPv6优先': true,
-  '使用SKK广告拦截': false,
   '国家/地区分组': true,
   '剔除≥2x': false,
   '剔除≤0.5x': true,
@@ -2411,85 +2410,6 @@ function applyProviderOverrides(result) {
   });
 }
 
-const SKK_ADBLOCK_ICON =
-  'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/self-adblock.svg';
-
-const SKK_RULE_PROVIDERS = {
-  skk_reject: {
-    type: 'http',
-    interval: 43200,
-    behavior: 'domain',
-    format: 'text',
-    url: 'https://ruleset.skk.moe/Clash/domainset/reject.txt',
-    path: './ruleset/skk_reject.txt',
-  },
-  skk_reject_non_ip: {
-    type: 'http',
-    interval: 43200,
-    behavior: 'classical',
-    format: 'text',
-    url: 'https://ruleset.skk.moe/Clash/non_ip/reject.txt',
-    path: './ruleset/skk_reject_non_ip.txt',
-  },
-  skk_reject_drop: {
-    type: 'http',
-    interval: 43200,
-    behavior: 'classical',
-    format: 'text',
-    url: 'https://ruleset.skk.moe/Clash/non_ip/reject-drop.txt',
-    path: './ruleset/skk_reject_drop.txt',
-  },
-  skk_reject_ip: {
-    type: 'http',
-    interval: 43200,
-    behavior: 'classical',
-    format: 'text',
-    url: 'https://ruleset.skk.moe/Clash/ip/reject.txt',
-    path: './ruleset/skk_reject_ip.txt',
-  },
-};
-
-const SKK_PROXY_GROUP = {
-  name: '🛑 广告拦截',
-  type: 'select',
-  proxies: ['REJECT', 'REJECT-DROP', 'PASS'],
-  icon: SKK_ADBLOCK_ICON,
-};
-
-const SKK_RULES = [
-  'RULE-SET,skk_reject_drop,REJECT-DROP',
-  'RULE-SET,skk_reject,🛑 广告拦截',
-  'RULE-SET,skk_reject_non_ip,🛑 广告拦截',
-  'RULE-SET,skk_reject_ip,REJECT,no-resolve',
-];
-
-function applySkkAdBlock(result) {
-  if (SWITCHES['使用SKK广告拦截'] !== true) {
-    return;
-  }
-
-  const originalProviders = result['rule-providers'] || {};
-  const providersWithSkk = deepClone(SKK_RULE_PROVIDERS);
-  Object.keys(originalProviders).forEach((name) => {
-    providersWithSkk[name] = originalProviders[name];
-  });
-  result['rule-providers'] = providersWithSkk;
-
-  const proxyGroups = result['proxy-groups'] || [];
-  const insertIndex = findPriorityGroupInsertionIndex(proxyGroups);
-  proxyGroups.splice(insertIndex, 0, deepClone(SKK_PROXY_GROUP));
-  result['proxy-groups'] = proxyGroups;
-
-  if (!Array.isArray(result.rules)) {
-    result.rules = [];
-  }
-  const andGuardIndex = result.rules.findIndex(
-    (rule) => typeof rule === 'string' && rule.startsWith('AND,')
-  );
-  const insertRuleIndex = andGuardIndex >= 0 ? andGuardIndex + 1 : 0;
-  result.rules.splice(insertRuleIndex, 0, ...SKK_RULES);
-}
-
 function getExplicitProxyMultipliers(name) {
   if (typeof name !== 'string') return [];
   const multipliers = [];
@@ -3096,8 +3016,6 @@ function main(config, profileName) {
     originalProxies.filter((proxy) => !(proxy && removedProxyNames.has(proxy.name)))
   );
 
-
-  applySkkAdBlock(result);
 
   removeUnusedRuleProviders(result);
 
