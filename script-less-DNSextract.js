@@ -3130,9 +3130,6 @@ function main(config, profileName) {
     }
   });
 
-  if (disabledGroupNames.has('📲 Telegram(兜底)')) {
-    TGDC_PROXY_GROUP_DEFINITIONS.forEach(({ name }) => disabledGroupNames.add(name));
-  }
 
   // 过滤出启用的策略组
   result['proxy-groups'] = (result['proxy-groups'] || []).filter(
@@ -3184,7 +3181,6 @@ function main(config, profileName) {
     );
     if (disabledGroupNames.has('📲 Telegram(兜底)')) {
       routeRemovalGroupNames.add('📲 Telegram(兜底)');
-      TGDC_PROXY_GROUP_DEFINITIONS.forEach(({ name }) => routeRemovalGroupNames.add(name));
     }
     result.rules = result.rules.filter((rule) =>
       !Array.from(routeRemovalGroupNames).some((name) => ruleTargetsProxyGroup(rule, name))
