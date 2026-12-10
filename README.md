@@ -18,7 +18,7 @@
 
 <p align="center">
   <a href="mihomo.yaml"><img src="https://img.shields.io/badge/YAML-%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6-yellow?style=flat-square&logo=yaml&logoColor=white" alt="YAML"></a>
-  <a href="https://github.com/XVSVTsama/XVSVT-Clash-Config/actions/workflows/yaml-syntax.yml"><img src="https://img.shields.io/badge/YAML%20Syntax-%E9%80%9A%E8%BF%87-success?style=flat-square" alt="YAML Syntax"></a>
+  <a href="https://github.com/XVSVTsama/XVSVT-Clash-Config/actions/workflows/yaml-syntax.yml"><img src="https://img.shields.io/badge/YAML%20Syntax-%E5%BE%85%E6%A3%80%E6%9F%A5-yellow?style=flat-square" alt="YAML Syntax"></a>
   <a href="script-standard.js"><img src="https://img.shields.io/badge/JavaScript-%E8%A6%86%E5%86%99%E8%84%9A%E6%9C%AC-yellow?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript"></a>
   <a href="https://github.com/XVSVTsama/XVSVT-Clash-Config/actions/workflows/js-syntax.yml"><img src="https://img.shields.io/badge/JS%20Syntax-%E9%80%9A%E8%BF%87-success?style=flat-square" alt="JavaScript Syntax"></a>
   <a href="https://github.com/XVSVTsama/XVSVT-Clash-Config/actions/workflows/mihomo-check.yml"><img src="https://img.shields.io/badge/Mihomo%20Real%20Core-%E5%BE%85%E6%A3%80%E6%9F%A5-yellow?style=flat-square" alt="Mihomo Real Core"></a>
