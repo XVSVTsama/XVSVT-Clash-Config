@@ -403,7 +403,7 @@ const TEMPLATE = {
   "proxy-groups": [
     {
       "name": "🌍 PROXY",
-      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-DustinWin-ruleset_geodata-proxy.png",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-DustinWin-ruleset_geodata-proxy.png",
       "type": "select",
       "proxies": [
         "👉 手动选择",
@@ -414,7 +414,7 @@ const TEMPLATE = {
     },
     {
       "name": "👉 手动选择",
-      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-DustinWin-ruleset_geodata-select.png",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-DustinWin-ruleset_geodata-select.png",
       "type": "select",
       // Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
       "include-all": true,
@@ -422,7 +422,7 @@ const TEMPLATE = {
     },
     {
       "name": "♻️ 自动选择",
-      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-DustinWin-ruleset_geodata-auto.png",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-DustinWin-ruleset_geodata-auto.png",
       "type": "url-test",
       "url": "https://g.cn/generate_204",
       "interval": 300,
@@ -434,7 +434,7 @@ const TEMPLATE = {
     },
     {
       "name": "🔄 负载均衡",
-      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-clash-verge-rev-balance.svg",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-clash-verge-rev-balance.svg",
       "type": "select",
       "proxies": [
         "consistent-hashing",
@@ -480,7 +480,7 @@ const TEMPLATE = {
     },
     {
       "name": "🔎 Google",
-      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-simple-icons-google.svg",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-simple-icons-google.svg",
       "type": "select",
       "proxies": [
         "👉 手动选择",
@@ -494,7 +494,7 @@ const TEMPLATE = {
     },
     {
       "name": "♾️ Meta",
-      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-simple-icons-meta.svg",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-simple-icons-meta.svg",
       "type": "select",
       "proxies": [
         "👉 手动选择",
@@ -508,7 +508,7 @@ const TEMPLATE = {
     },
     {
       "name": "🤖 AI大模型",
-      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-DustinWin-ruleset_geodata-ai.png",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-DustinWin-ruleset_geodata-ai.png",
       "type": "select",
       "proxies": [
         "👉 手动选择",
@@ -522,7 +522,7 @@ const TEMPLATE = {
     },
     {
       "name": "📲 Telegram",
-      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-DustinWin-ruleset_geodata-telegram.png",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-DustinWin-ruleset_geodata-telegram.png",
       "type": "select",
       "proxies": [
         "👉 手动选择",
@@ -536,7 +536,7 @@ const TEMPLATE = {
     },
     {
       "name": "✖️ Twitter",
-      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-clash-verge-rev-twitter.svg",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-clash-verge-rev-twitter.svg",
       "type": "select",
       "proxies": [
         "👉 手动选择",
@@ -550,7 +550,7 @@ const TEMPLATE = {
     },
     {
       "name": "💬 Discord",
-      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-simple-icons-discord.svg",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-simple-icons-discord.svg",
       "type": "select",
       "proxies": [
         "👉 手动选择",
@@ -564,7 +564,7 @@ const TEMPLATE = {
     },
     {
       "name": "👽 Reddit",
-      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-simple-icons-reddit.svg",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-simple-icons-reddit.svg",
       "type": "select",
       "proxies": [
         "👉 手动选择",
@@ -578,7 +578,7 @@ const TEMPLATE = {
     },
     {
       "name": "💬 LINE",
-      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-simple-icons-line.svg",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-simple-icons-line.svg",
       "type": "select",
       "proxies": [
         "👉 手动选择",
@@ -592,7 +592,7 @@ const TEMPLATE = {
     },
     {
       "name": "🎵 TikTok",
-      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-DustinWin-ruleset_geodata-tiktok.png",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-DustinWin-ruleset_geodata-tiktok.png",
       "type": "select",
       "proxies": [
         "👉 手动选择",
@@ -606,7 +606,7 @@ const TEMPLATE = {
     },
     {
       "name": "🎥 Netflix",
-      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-simple-icons-netflix.svg",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-simple-icons-netflix.svg",
       "type": "select",
       "proxies": [
         "👉 手动选择",
@@ -620,7 +620,7 @@ const TEMPLATE = {
     },
     {
       "name": "📺 Abema",
-      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-Qure-Style-SVG-AbemaTV.svg",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-Qure-Style-SVG-AbemaTV.svg",
       "type": "select",
       "proxies": [
         "👉 手动选择",
@@ -634,7 +634,7 @@ const TEMPLATE = {
     },
     {
       "name": "🐲 Bahamut",
-      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-Qure-Style-SVG-Bahamut.svg",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-Qure-Style-SVG-Bahamut.svg",
       "type": "select",
       "proxies": [
         "👉 手动选择",
@@ -648,7 +648,7 @@ const TEMPLATE = {
     },
     {
       "name": "🅱️ BiliIntl",
-      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-Qure-Style-SVG-bilibili.svg",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-Qure-Style-SVG-bilibili.svg",
       "type": "select",
       "proxies": [
         "👉 手动选择",
@@ -662,7 +662,7 @@ const TEMPLATE = {
     },
     {
       "name": "🎧 Spotify",
-      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-simple-icons-spotify.svg",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-simple-icons-spotify.svg",
       "type": "select",
       "proxies": [
         "👉 手动选择",
@@ -676,7 +676,7 @@ const TEMPLATE = {
     },
     {
       "name": "🎬 Emby",
-      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-simple-icons-emby.svg",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-simple-icons-emby.svg",
       "type": "select",
       "proxies": [
         "👉 手动选择",
@@ -690,7 +690,7 @@ const TEMPLATE = {
     },
     {
       "name": "🍎 海外苹果",
-      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-AIsouler-MyClash-Apple.svg",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-AIsouler-MyClash-Apple.svg",
       "type": "select",
       "proxies": [
         "👉 手动选择",
@@ -704,7 +704,7 @@ const TEMPLATE = {
     },
     {
       "name": "💠 海外微软",
-      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/self-Microsoft.svg",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/self-Microsoft.svg",
       "type": "select",
       "proxies": [
         "👉 手动选择",
@@ -718,7 +718,7 @@ const TEMPLATE = {
     },
     {
       "name": "🎮 Steam平台（非下载/CDN）",
-      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-AIsouler-MyClash-Steam.svg",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-AIsouler-MyClash-Steam.svg",
       "type": "select",
       "proxies": [
         "👉 手动选择",
@@ -732,7 +732,7 @@ const TEMPLATE = {
     },
     {
       "name": "🎮 Games-Global",
-      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-DustinWin-ruleset_geodata-games-cn.png",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-DustinWin-ruleset_geodata-games-cn.png",
       "type": "select",
       "proxies": [
         "🎮 Steam平台（非下载/CDN）"
@@ -743,7 +743,7 @@ const TEMPLATE = {
     },
     {
       "name": "💳 金融支付",
-      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-simple-icons-bitcoin.svg",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-simple-icons-bitcoin.svg",
       "type": "select",
       "proxies": [
         "👉 手动选择",
@@ -757,7 +757,7 @@ const TEMPLATE = {
     },
     {
       "name": "💝 Patreon",
-      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-simple-icons-patreon.svg",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-simple-icons-patreon.svg",
       "type": "select",
       "proxies": [
         "👉 手动选择",
@@ -771,7 +771,7 @@ const TEMPLATE = {
     },
     {
       "name": "📚 EHentai",
-      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/self-EHentai.svg",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/self-EHentai.svg",
       "type": "select",
       "proxies": [
         "👉 手动选择",
@@ -785,7 +785,7 @@ const TEMPLATE = {
     },
     {
       "name": "☁️ PikPak",
-      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-Qure-Style-SVG-PikPak.svg",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-Qure-Style-SVG-PikPak.svg",
       "type": "select",
       "proxies": [
         "👉 手动选择",
@@ -799,7 +799,7 @@ const TEMPLATE = {
     },
     {
       "name": "🚀 海外测速",
-      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-Qure-Style-SVG-Speedtest.svg",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-Qure-Style-SVG-Speedtest.svg",
       "type": "select",
       "proxies": [
         "👉 手动选择",
@@ -813,7 +813,7 @@ const TEMPLATE = {
     },
     {
       "name": "🌐 IP属性检查",
-      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-AIsouler-MyClash-WorldMap.svg",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-AIsouler-MyClash-WorldMap.svg",
       "type": "select",
       "proxies": [
         "👉 手动选择",
@@ -827,7 +827,7 @@ const TEMPLATE = {
     },
     {
       "hidden": true,
-      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-Qure-Style-SVG-FCM.svg",
+      "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-Qure-Style-SVG-FCM.svg",
       "name": "FCM",
       "proxies": [
         "👉 手动选择",
@@ -2534,19 +2534,19 @@ const TGDC_PROXY_GROUP_DEFINITIONS = [
   {
     name: '📲 DC1-MIA',
     regionKeys: ['us'],
-    icon: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-Qure-Style-SVG-United_States.svg',
+    icon: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-Qure-Style-SVG-United_States.svg',
   },
   {
     name: '📲 DC24-AMS',
     regionKeys: ['nl'],
     // 阿姆斯特丹组使用荷兰地区 SVG 旗帜图标。
-    icon: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-Qure-Style-SVG-Netherlands.svg',
+    icon: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-Qure-Style-SVG-Netherlands.svg',
   },
   {
     name: '📲 DC5-SIN',
     // 根据实际互联情况，DC5 组同时纳入香港与新加坡节点。
     regionKeys: ['sg', 'hk'],
-    icon: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-Qure-Style-SVG-Singapore.svg',
+    icon: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-Qure-Style-SVG-Singapore.svg',
   },
 ];
 
@@ -3384,7 +3384,7 @@ function countryRegionChildGroupName(parentName, suffix) {
 
 // 国家/地区父组图标。
 const COUNTRY_REGION_PARENT_ICON =
-  'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-Qure-Style-SVG-Global.svg';
+  'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-Qure-Style-SVG-Global.svg';
 
 // 候选只来自订阅顶层 proxies；provider 节点此阶段尚未加载，不参与地区分组。
 function buildCountryRegionProxyGroups(originalProxies) {
@@ -3720,7 +3720,7 @@ function applyEntryResolution(result) {
     proxies: proxyNames,
     url: 'https://connect.rom.miui.com/generate_204',
     'expected-status': '204',
-    icon: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/upstream-Qure-Style-SVG-Domestic.svg'
+    icon: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-Qure-Style-SVG-Domestic.svg'
   };
   const proxyGroups = result['proxy-groups'] || [];
   const existingDisplayGroupIndex = proxyGroups.findIndex(
