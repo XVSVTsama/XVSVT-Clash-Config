@@ -33,7 +33,3 @@ __pycache__/
 .env
 .env.*
 
-# CI test artifacts
-mihomo-download/
-patched-mihomo.yaml
-job-summary.md
