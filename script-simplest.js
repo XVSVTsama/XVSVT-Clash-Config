@@ -53,12 +53,6 @@ const NAMESERVER_POLICY_QUIC_EXEMPT_KEYS = new Set([
 const TEMPLATE = {
   "mode": "rule",
   "find-process-mode": "strict",
-  "allow-lan": true,
-  "bind-address": "*",
-  "lan-allowed-ips": [
-    "0.0.0.0/0",
-    "::/0"
-  ],
   "ipv6": true,
   "log-level": "info",
   
