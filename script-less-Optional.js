@@ -2279,25 +2279,26 @@ function fnv1aHex(text) {
 }
 
 function deriveStableSecret(config) {
-  const seeds = new Set();
-  (Array.isArray(config.proxies) ? config.proxies : []).forEach((proxy) => {
-    if (!proxy || typeof proxy !== 'object' || typeof proxy.name !== 'string') return;
-    const name = normalizeNameForJsMatching(proxy.name).trim();
-    if (!OFFICIAL_SITE_NODE_REGEX.test(name) || VOLATILE_NODE_INFO_REGEX.test(name)) return;
-    const server = typeof proxy.server === 'string' ? proxy.server.trim() : '';
-    const port = typeof proxy.port === 'number' || typeof proxy.port === 'string' ? String(proxy.port) : '';
-    if (server || port) seeds.add(JSON.stringify([name, server, port]));
-  });
-  let seed = seeds.size > 0 ? JSON.stringify(Array.from(seeds).sort()) : '';
+  let seed = '';
+  const providers = config['proxy-providers'];
+  if (providers && typeof providers === 'object' && !Array.isArray(providers)) {
+    const first = Object.values(providers).find(
+      (provider) => provider && typeof provider === 'object' &&
+        typeof provider.url === 'string' && provider.url.trim()
+    );
+    if (first) seed = first.url.trim();
+  }
   if (!seed) {
-    const providers = config['proxy-providers'];
-    if (providers && typeof providers === 'object' && !Array.isArray(providers)) {
-      const first = Object.values(providers).find(
-        (provider) => provider && typeof provider === 'object' &&
-          typeof provider.url === 'string' && provider.url.trim()
-      );
-      if (first) seed = first.url.trim();
-    }
+    const seeds = new Set();
+    (Array.isArray(config.proxies) ? config.proxies : []).forEach((proxy) => {
+      if (!proxy || typeof proxy !== 'object' || typeof proxy.name !== 'string') return;
+      const name = normalizeNameForJsMatching(proxy.name).trim();
+      if (!OFFICIAL_SITE_NODE_REGEX.test(name) || VOLATILE_NODE_INFO_REGEX.test(name)) return;
+      const server = typeof proxy.server === 'string' ? proxy.server.trim() : '';
+      const port = typeof proxy.port === 'number' || typeof proxy.port === 'string' ? String(proxy.port) : '';
+      if (server || port) seeds.add(JSON.stringify([name, server, port]));
+    });
+    if (seeds.size > 0) seed = JSON.stringify(Array.from(seeds).sort());
   }
   return seed ? `${fnv1aHex(seed)}${fnv1aHex(`${seed}|xvsvt`)}` : '';
 }
