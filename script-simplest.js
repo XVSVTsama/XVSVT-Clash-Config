@@ -143,8 +143,8 @@ const TEMPLATE = {
   "ipv6": true,
   "log-level": "info",
   
-  // 安全警告：管理 API 默认仅本机监听；填入内置密码并打开「管理API局域网监听」
-  // 开关后改为 0.0.0.0:9090，详见 BUILTIN_CONTROLLER_SECRET。
+  // 安全警告：管理 API 默认仅本机监听；填入下方 secret 并打开「管理API局域网监听」
+  // 开关后改为 0.0.0.0:9090。
   "external-controller": "127.0.0.1:9090",
   "external-controller-cors": {
     "allow-origins": [
@@ -153,6 +153,9 @@ const TEMPLATE = {
     "allow-private-network": true
   },
   
+  // 内置密码：默认为空，用户在本地填值后直接使用，同时作为 authentication 的 xvsvt: 密码；
+  // 留空时不写 secret/authentication，管理 API 与代理监听均限制为本机。
+  "secret": "",
   "external-ui": "dashboard",
   "external-ui-name": "metacubexd",
   "external-ui-url": "https://github.com/MetaCubeX/metacubexd/archive/refs/heads/gh-pages.zip",
@@ -1325,13 +1328,11 @@ function normalizeNameForJsMatching(name) {
 }
 
 // ---- 管理 API 与代理凭据 --------------------------------------------------
-// 内置密码默认为空；用户在本地填值后直接使用，不做派生。
+// 密码取模板原生 secret 处的值：默认为空，用户在本地填值后直接使用，不做派生。
 // 留空时不写 secret/authentication，管理 API 与代理监听均限制为本机，
 // 「管理API局域网监听」开关不生效；填值后开关控制管理 API 是否监听局域网。
-const BUILTIN_CONTROLLER_SECRET = '';
-
 function applyControllerCredentials(result) {
-  const secret = BUILTIN_CONTROLLER_SECRET;
+  const secret = typeof result.secret === 'string' ? result.secret : '';
   if (!secret) {
     result['external-controller'] = '127.0.0.1:9090';
     // authentication 控制代理端口，不是面板；无密码时一并限制为本机。
