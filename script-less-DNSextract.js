@@ -246,7 +246,6 @@ const ruleOptionsEnable = {
   '开启Sniffer': true,
   '代理组interval改为5': false,
   '国内DNS改用系统': false,
-  // 默认关闭：管理 API 仅监听 127.0.0.1；打开且内置密码已填值时监听 0.0.0.0。
   '管理API局域网监听': false,
 };
 
@@ -292,8 +291,6 @@ const TEMPLATE = {
   "etag-support": true,
   "ipv6": true,
   "log-level": "info",
-  // 安全警告：管理 API 默认仅本机监听；填入下方 secret 并打开「管理API局域网监听」
-  // 开关后改为 0.0.0.0:9090。
   "external-controller": "127.0.0.1:9090",
   "external-controller-cors": {
     "allow-origins": [
@@ -301,8 +298,6 @@ const TEMPLATE = {
     ],
     "allow-private-network": true
   },
-  // 内置密码：默认为空，用户在本地填值后直接使用，同时作为 authentication 的 xvsvt: 密码；
-  // 留空时不写 secret/authentication，管理 API 与代理监听均限制为本机。
   "secret": "",
   "external-ui": "dashboard",
   "external-ui-name": "metacubexd",
@@ -1776,27 +1771,6 @@ function normalizeNameForJsMatching(name) {
   return typeof name === 'string'
     ? name.replace(JS_INVISIBLE_CHARACTER_NORMALIZATION_REGEX, '')
     : name;
-}
-
-// ---- 管理 API 与代理凭据 --------------------------------------------------
-// 密码取模板原生 secret 处的值：默认为空，用户在本地填值后直接使用，不做派生。
-// 留空时不写 secret/authentication，管理 API 与代理监听均限制为本机，
-// 「管理API局域网监听」开关不生效；填值后开关控制管理 API 是否监听局域网。
-function applyControllerCredentials(result) {
-  const secret = typeof result.secret === 'string' ? result.secret : '';
-  if (!secret) {
-    result['external-controller'] = '127.0.0.1:9090';
-    // authentication 控制代理端口，不是面板；无密码时一并限制为本机。
-    result['allow-lan'] = false;
-    result['bind-address'] = '127.0.0.1';
-    delete result.secret;
-    delete result.authentication;
-    return;
-  }
-  result['external-controller'] =
-    ruleOptionsEnable['管理API局域网监听'] === true ? '0.0.0.0:9090' : '127.0.0.1:9090';
-  result.secret = secret;
-  result.authentication = [`xvsvt:${secret}`];
 }
 
 // 国家/地区分组与 TGDC 共用此 JS 候选节点排除规则。
@@ -3589,7 +3563,17 @@ function main(config, profileName) {
   // ---- 12. 国内 DNS 改用系统：默认关闭，开启后只替换国内公共加密 DNS ----
   applyDnsSwitch(result);
 
-  applyControllerCredentials(result);
+  if (typeof result.secret === 'string' && result.secret) {
+    result['external-controller'] =
+      ruleOptionsEnable['管理API局域网监听'] === true ? '0.0.0.0:9090' : '127.0.0.1:9090';
+    result.authentication = [`xvsvt:${result.secret}`];
+  } else {
+    result['external-controller'] = '127.0.0.1:9090';
+    result['allow-lan'] = false;
+    result['bind-address'] = '127.0.0.1';
+    delete result.secret;
+    delete result.authentication;
+  }
 
   return result;
 }
