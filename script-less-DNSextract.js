@@ -224,6 +224,7 @@ const SWITCHES = {
   'TUN MTU改为9000': false,
   '开启端点独立NAT': false,
   '国内DNS改用系统': false,
+  '局域网公开面板': false,
 };
 
 // 关闭这些业务组时删除指向它们的路由规则，而不是把规则改写到全局兜底。
@@ -262,7 +263,7 @@ const TEMPLATE = {
     "::/0"
   ],
   "authentication": [
-    "xvsvt:132e6671f6c386a7"
+    "xvsvt:"
   ],
   "skip-auth-prefixes": [
     "127.0.0.1/8",
@@ -271,16 +272,14 @@ const TEMPLATE = {
   "etag-support": true,
   "ipv6": true,
   "log-level": "info",
-  // 安全警告：管理 API 绑定所有网络接口，且 CORS 允许任意来源；请仅在可信网络使用，并通过防火墙限制访问。
-  "external-controller": "0.0.0.0:9090",
+  "external-controller": "127.0.0.1:9090",
   "external-controller-cors": {
     "allow-origins": [
       "*"
     ],
     "allow-private-network": true
   },
-  // 安全警告：此固定值随公开模板发布；部署前请替换为自己的独有强随机密钥。
-  "secret": "318a2fbc9f4836b114c0ada7e6d5f36e",
+  "secret": "",
   "external-ui": "dashboard",
   "external-ui-name": "metacubexd",
   "external-ui-url": "https://github.com/MetaCubeX/metacubexd/archive/refs/heads/gh-pages.zip",
@@ -1633,6 +1632,27 @@ function normalizeNameForJsMatching(name) {
   return typeof name === 'string'
     ? name.replace(JS_INVISIBLE_CHARACTER_NORMALIZATION_REGEX, '')
     : name;
+}
+
+const OFFICIAL_SITE_NODE_REGEX =
+  /^(?=.*(?:官网|官方网站|订阅地址|订阅链接))(?!.*(?:流量|到期|剩余|已用|过期|时间|下次|倍|额度|套餐))/iu;
+
+function deriveStableSecret(config) {
+  const provider = Object.values(config['proxy-providers'] || {}).find((p) => p.url?.trim());
+  let seed = provider?.url.trim() || '';
+  if (!seed) {
+    const seeds = (config.proxies || [])
+      .map((p) => [normalizeNameForJsMatching(p.name).trim(), (p.server || '').trim(), p.port ? String(p.port) : ''])
+      .filter(([name, server, port]) => OFFICIAL_SITE_NODE_REGEX.test(name) && (server || port))
+      .map((item) => JSON.stringify(item));
+    if (seeds.length) seed = JSON.stringify([...new Set(seeds)].sort());
+  }
+  const fnv = (text) => {
+    let hash = 0x811c9dc5;
+    for (let i = 0; i < text.length; i += 1) hash = Math.imul(hash ^ text.charCodeAt(i), 0x01000193);
+    return (hash >>> 0).toString(16).padStart(8, '0');
+  };
+  return seed ? fnv(seed) + fnv(seed + '|xvsvt') : '';
 }
 
 // 国家/地区分组与 TGDC 共用此 JS 候选节点排除规则。
@@ -3163,6 +3183,7 @@ function applyDnsSwitch(result) {
 
 function main(config, profileName) {
   config = config || {};
+  const derivedControllerSecret = deriveStableSecret(config);
 
   // ---- 1. 从订阅原始配置里取出会被模板覆盖、但需要保留/合并的动态数据 ----
   // 启用入口解析时保留强制命名空间给维护区；同时避免重载已有输出时污染 TGDC 保底及默认选择。
@@ -3446,6 +3467,15 @@ function main(config, profileName) {
 
   // ---- 12. 国内 DNS 改用系统：默认关闭，开启后只替换国内公共加密 DNS ----
   applyDnsSwitch(result);
+
+  const controllerSecret = result.secret || derivedControllerSecret;
+  const authenticationPassword = result.authentication && (result.authentication[0].slice(6) || derivedControllerSecret);
+  result['external-controller'] =
+    SWITCHES['局域网公开面板'] ? '0.0.0.0:9090' : '127.0.0.1:9090';
+  if (controllerSecret) result.secret = controllerSecret;
+  else delete result.secret;
+  if (authenticationPassword) result.authentication = [`xvsvt:${authenticationPassword}`];
+  else delete result.authentication;
 
   return result;
 }

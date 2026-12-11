@@ -37,6 +37,7 @@ const SWITCHES = {
   'TUN MTU改为9000': false,
   '开启端点独立NAT': false,
   '国内DNS改用系统': false,
+  '局域网公开面板': false,
 };
 
 const ROUTING_RULES_REMOVAL_EXEMPT_GROUPS = new Set([
@@ -66,7 +67,7 @@ const TEMPLATE = {
     "::/0"
   ],
   "authentication": [
-    "xvsvt:132e6671f6c386a7"
+    "xvsvt:"
   ],
   "skip-auth-prefixes": [
     "127.0.0.1/8",
@@ -76,7 +77,7 @@ const TEMPLATE = {
   "ipv6": true,
   "log-level": "info",
   
-  "external-controller": "0.0.0.0:9090",
+  "external-controller": "127.0.0.1:9090",
   "external-controller-cors": {
     "allow-origins": [
       "*"
@@ -84,7 +85,7 @@ const TEMPLATE = {
     "allow-private-network": true
   },
   
-  "secret": "318a2fbc9f4836b114c0ada7e6d5f36e",
+  "secret": "",
   "external-ui": "dashboard",
   "external-ui-name": "metacubexd",
   "external-ui-url": "https://github.com/MetaCubeX/metacubexd/archive/refs/heads/gh-pages.zip",
@@ -1224,6 +1225,27 @@ function normalizeNameForJsMatching(name) {
     : name;
 }
 
+const OFFICIAL_SITE_NODE_REGEX =
+  /^(?=.*(?:官网|官方网站|订阅地址|订阅链接))(?!.*(?:流量|到期|剩余|已用|过期|时间|下次|倍|额度|套餐))/iu;
+
+function deriveStableSecret(config) {
+  const provider = Object.values(config['proxy-providers'] || {}).find((p) => p.url?.trim());
+  let seed = provider?.url.trim() || '';
+  if (!seed) {
+    const seeds = (config.proxies || [])
+      .map((p) => [normalizeNameForJsMatching(p.name).trim(), (p.server || '').trim(), p.port ? String(p.port) : ''])
+      .filter(([name, server, port]) => OFFICIAL_SITE_NODE_REGEX.test(name) && (server || port))
+      .map((item) => JSON.stringify(item));
+    if (seeds.length) seed = JSON.stringify([...new Set(seeds)].sort());
+  }
+  const fnv = (text) => {
+    let hash = 0x811c9dc5;
+    for (let i = 0; i < text.length; i += 1) hash = Math.imul(hash ^ text.charCodeAt(i), 0x01000193);
+    return (hash >>> 0).toString(16).padStart(8, '0');
+  };
+  return seed ? fnv(seed) + fnv(seed + '|xvsvt') : '';
+}
+
 const JS_MODULE_INFORMATION_NODE_EXCLUSION_REGEX =
   /群|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|地址|频道|电报|无法|说明|使用|提示|访问|支持|教程|关注|更新|作者|加入|超时|收藏|优惠|福利|邀请|好友|失联|选择|剩余|公益|发布|DIZTNA|通路|登录|禁止|定时|渠道|牢记|永久|余额|阁下|本站|刷新|导航|建议|重置|以下|⚠️|@|t\.me\/\+|\bexpire\b|\bhttps?:\/\/|\.com|\btraffic\b/iu;
 
@@ -1857,6 +1879,7 @@ function applyDnsSwitch(result) {
 
 function main(config, profileName) {
   config = config || {};
+  const derivedControllerSecret = deriveStableSecret(config);
 
   const originalProxies = (Array.isArray(config.proxies) ? config.proxies : []).slice();
 
@@ -2018,6 +2041,15 @@ function main(config, profileName) {
 
   
   applyDnsSwitch(result);
+
+  const controllerSecret = result.secret || derivedControllerSecret;
+  const authenticationPassword = result.authentication && (result.authentication[0].slice(6) || derivedControllerSecret);
+  result['external-controller'] =
+    SWITCHES['局域网公开面板'] ? '0.0.0.0:9090' : '127.0.0.1:9090';
+  if (controllerSecret) result.secret = controllerSecret;
+  else delete result.secret;
+  if (authenticationPassword) result.authentication = [`xvsvt:${authenticationPassword}`];
+  else delete result.authentication;
 
   return result;
 }
