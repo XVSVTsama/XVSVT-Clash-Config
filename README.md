@@ -351,6 +351,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/liuran
 <tr><td><code>禁用端口入站</code></td><td>开启</td><td>`禁用端口入站` 默认开启，开启时删除顶层 `port`、`socks-port`、`mixed-port`、`authentication`、`skip-auth-prefixes`；Mihomo 会把缺失端口按 `0` 处理并跳过对应监听器。`ebpf-in` listener 不受影响；关闭后保留模板中的 HTTP、SOCKS、Mixed 端口与认证配置。</td></tr>
 <tr><td><code>代理组interval改为5</code></td><td>关闭</td><td>关闭时不做任何处理，代理组 <code>interval</code> 保持 300；开启时将模板代理组（自动选择与 3 个负载均衡组）及国家/地区生成子组（自动选择、自动回退、负载均衡）的 <code>interval</code> 改为 5；不改其他 <code>interval</code></td></tr>
 <tr><td><code>自动选择改用Smart</code></td><td>开启</td><td>关闭时把模板中的 <code>smart</code> 组还原为 <code>url-test</code>、显式置 <code>lgbm-auto-update: false</code> 并删除顶层 <code>geox-url</code>；开启时把最终输出中所有 <code>type: url-test</code> 的代理组（模板的 <code>♻️ 自动选择</code> 与国家/地区子组 <code>· 自动选择</code>）改为 <code>type: smart</code>，并写入 <code>prefer-asn: true</code>、<code>uselightgbm: true</code>、<code>collectdata: true</code>、<code>sample-rate: 0.8</code>；<code>prefer-ipv6</code> 随 <code>IPv6优先</code> 开关、<code>prefer-udp</code> 随 <code>试开启节点UDP</code> 开关决定是否写入；<code>tolerance</code> 等原有字段原样保留。同时三个筛选开关（<code>降权或剔除≥2x</code>、<code>降权或剔除≤0.5x</code>、<code>降权或剔除免费</code>）不再删除节点，改为生成 smart 组的 <code>policy-priority</code>：命中已开启项判据的节点降权（系数 0.5），命中未开启项判据的节点升权（系数 1.5），三项全关时不生成、全开时只有降权；<code>实验剔除指定类型</code> 不受本开关影响，照旧删除节点。模板顶层同时写明 <code>geox-url.asn</code>（bett-rules 源，与 BettBox 外部资源中的 ASN 同源）、<code>lgbm-url</code> 与 <code>lgbm-auto-update</code>（默认开启，随本开关关闭而显式关闭），供内核下载与自动更新 ASN 数据库与 LightGBM 模型时经 gh-proxy 拉取。本开关仅适用于本分支的 liuran001 smart 内核，其他内核不支持 <code>smart</code> 类型</td></tr>
+<tr><td><code>管理API局域网监听</code></td><td>关闭</td><td>关闭时管理 API（<code>external-controller</code>）仅监听 <code>127.0.0.1:9090</code>；密码来源按优先级：模板原生 <code>secret</code> 处用户本地填值（直接使用）&gt; 首个带 <code>url</code> 的 proxy-provider 的 url 派生 &gt; 官网类信息节点派生，派生值为 16 位稳定标识（同机场用户可能共用、可被推算）；所得密码同时作为 <code>secret</code> 与 <code>authentication</code> 的 <code>xvsvt:</code> 密码，此时打开本开关改为监听 <code>0.0.0.0:9090</code>；三者皆无时不写 <code>secret</code>/<code>authentication</code>，管理 API 仅监听本机，本开关不生效</td></tr>
 </tbody>
 </table>
 
@@ -427,7 +428,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/liuran
 
 - `实验剔除指定类型` 的协议表默认取值全为 false，等效于不生效，需用户手动调整相关取值才起作用；若已实际使用该功能，后续更新脚本前请先自行记录当前取值，获取新版脚本后再改回。
 - 本仓库没有计划安排链式代理和免流，需要链式代理和免流的用户请自行安排。
-- 管理 API 默认绑定所有网络接口，公开模板也使用固定密钥；部署前请限制管理端口访问，并更换为独有强随机密钥。
+- 管理 API 默认仅监听本机，模板 `secret` 默认为空；填入密码并打开局域网监听后，请限制管理端口访问，并使用独有强随机密钥。
 - blackmatrix7/ios_rule_script 的作者已在 [#1747](https://github.com/blackmatrix7/ios_rule_script/issues/1747) 宣布迁移至 [magical404/MagicRule](https://github.com/magical404/MagicRule)（随缘更新），原仓库将于 2026 年底彻底停止自动更新；本仓库当前配置未直接引用该规则源，致谢保留仅作来源记录。
 - `入口解析` 的维护区默认为空，等效于不生效，需用户手动在维护区填入节点才起作用；若已实际使用该功能，后续更新脚本前请先自行记录当前填入的节点，获取新版脚本后再填回。
 
