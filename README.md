@@ -225,7 +225,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
   - 四种剔除（`剔除≥2x`、`剔除≤0.5x`、`剔除免费`、`实验剔除指定类型`）执行前预扫 `dialer-proxy`：被指向的节点与自带 `dialer-proxy` 的节点一律不剔除
 - **DNS**：动态合并出 `dns.proxy-server-nameserver-policy`（模板不预置该键，以脚本计算结果为准），细节见下方流程图。
 
-- **开关**：全部开关统一在脚本顶部的 `SWITCHES` 表中编辑，共 49 个，与默认主分支 `MetaCubeX/mihomo/tun` 的 49 个对应（28 个策略组开关与 21 个功能开关，其中 `国内DNS改用明文` 对应默认主分支 `MetaCubeX/mihomo/tun` 的 `国内DNS改用系统`），只是改值位置不同。本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs`。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
+- **开关**：全部开关统一在脚本顶部的 `SWITCHES` 表中编辑，共 50 个，与默认主分支 `MetaCubeX/mihomo/tun` 的 49 个对应并加本分支的 `开启局域网共享`（28 个策略组开关与 21 个功能开关，其中 `国内DNS改用明文` 对应默认主分支 `MetaCubeX/mihomo/tun` 的 `国内DNS改用系统`），只是改值位置不同。本分支不声明 Bettbox 开关面板，也不生成 `serviceConfigs`。`🌍 PROXY` 始终保留为基础/兜底组，不提供关闭开关。
 
 ### 🧩 本分支下四个 JS 变体的区别
 
@@ -270,7 +270,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 
 ### 🗂 代理组与开关（脚本合并后）
 
-本分支的开关与默认主分支 `MetaCubeX/mihomo/tun` 对应：28 个策略组开关、由功能开关控制存在形态的组、16 个纯功能开关，名称与默认值均与默认主分支 `MetaCubeX/mihomo/tun` 一致，唯一例外是 `国内DNS改用明文`（对应默认主分支 `MetaCubeX/mihomo/tun` 的 `国内DNS改用系统`，因 meow 没有 system 解析器而单独命名，见下方开关表），只是改值位置从 `ruleOptionsEnable` 换成 `SWITCHES` 表。
+本分支的开关与默认主分支 `MetaCubeX/mihomo/tun` 对应：28 个策略组开关、由功能开关控制存在形态的组、15 个纯功能开关，名称与默认值均与默认主分支 `MetaCubeX/mihomo/tun` 一致，唯一例外是 `国内DNS改用明文`（对应默认主分支 `MetaCubeX/mihomo/tun` 的 `国内DNS改用系统`，因 meow 没有 system 解析器而单独命名，见下方开关表），只是改值位置从 `ruleOptionsEnable` 换成 `SWITCHES` 表。
 
 **策略组开关（28 个）**
 
@@ -347,6 +347,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 <tr><td><code>代理节点 DNS 使用 TCP</code></td><td>关闭</td><td>为代理节点解析 DNS 中未标协议的地址启用 TCP；显式协议不变</td></tr>
 <tr><td><code>代理节点 DNS 使用国内</code></td><td>关闭</td><td>关闭时不做任何处理；开启时将 <code>proxy-server-nameserver</code> 由默认的 Cloudflare Gateway DoH 替换为 <code>114.114.114.114</code>、<code>tls://223.5.5.5</code>、<code>https://1.12.12.12/dns-query</code>；后续的兜底比对、入口解析后缀与「代理节点 DNS 使用 TCP」处理同样作用于替换后的值</td></tr>
 <tr><td><code>国内DNS改用明文</code></td><td>关闭</td><td>关闭时不做任何处理；开启时把上述国内公共加密 DNS 逐条换成对应的明文 IP（<code>223.5.5.5</code>、<code>119.29.29.29</code>、<code>101.226.4.6</code>、<code>1.12.12.12</code>）；meow 内核没有 system 解析器，因此单独命名，并把 <code>?proxy=</code> 出口写法转成 <code>#</code></td></tr>
+<tr><td><code>开启局域网共享</code></td><td>关闭</td><td>关闭时 <code>allow-lan</code> 为 <code>false</code>，端口入站仅本机可用；开启后局域网设备可连入站端口，仍需 <code>authentication</code> 密码（模板填值或派生）把关</td></tr>
 <tr><td><code>局域网公开面板</code></td><td>关闭</td><td>关闭时管理 API（<code>external-controller</code>）仅监听 <code>127.0.0.1:9090</code>；<code>secret</code> 与 <code>authentication</code> 的 <code>xvsvt:</code> 密码各自独立，来源同按优先级：模板对应处用户本地填值（非空时直接使用）&gt; 首个带 <code>url</code> 的 proxy-provider 的 url 派生 &gt; 官网类信息节点派生，派生部分两者共用，派生值为 16 位稳定标识（同机场用户可能共用、可被推算）；打开本开关改为监听 <code>0.0.0.0:9090</code>（不看 <code>secret</code> 是否存在）；某项三者皆无时输出不存在该项，相关字段保留</td></tr>
 <tr><td><code>关闭WebRTC阻断</code></td><td>关闭</td><td>默认关闭时保持模板规则不变；打开后移除所有同时包含 <code>NETWORK,UDP</code> 与 <code>DST-PORT,3478-3479/5349-5350/19302-19309</code> 的规则</td></tr>
 <tr><td><code>QUIC阻断</code></td><td>关闭</td><td>关闭时不做任何处理；开启时阻断非国内、非游戏的 UDP 443（QUIC），并移除全部海外业务 <code>nameserver-policy</code>（77 条，被移除的域名改走默认 <code>nameserver</code>）：若 <code>关闭WebRTC阻断</code> 未开启，直接在 WebRTC 阻断规则的 <code>DST-PORT</code> 中追加 <code>443</code>；若已开启，则按 WebRTC 阻断规则的同一组 <code>NOT</code> 条件另建一条 <code>AND,((NETWORK,UDP),(DST-PORT,443),…),REJECT</code> 并置顶</td></tr>
