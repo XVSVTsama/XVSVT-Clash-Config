@@ -36,22 +36,19 @@ bind-address: "*"
 lan-allowed-ips:
   - 0.0.0.0/0
   - ::/0
-authentication:
-  - "xvsvt:132e6671f6c386a7"
 skip-auth-prefixes:
   - 127.0.0.1/8
   - ::1/128
 etag-support: true
 ipv6: true
 log-level: info
-# 安全警告：管理 API 绑定所有网络接口，且 CORS 允许任意来源；请仅在可信网络使用，并通过防火墙限制访问。
-external-controller: 0.0.0.0:9090
+external-controller: 127.0.0.1:9090
+# external-controller: 0.0.0.0:9090
 external-controller-cors:
   allow-origins:
     - '*'
   allow-private-network: true
-# 安全警告：此固定值随公开模板发布；部署前请替换为自己的独有强随机密钥。
-secret: "318a2fbc9f4836b114c0ada7e6d5f36e"
+secret: ""
 external-ui: dashboard
 external-ui-name: metacubexd
 external-ui-url: "https://github.com/MetaCubeX/metacubexd/archive/refs/heads/gh-pages.zip"
