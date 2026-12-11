@@ -34,7 +34,7 @@
 
 ---
 
-本配置不设置 TUN、端口入站或其他入站。脚本以 `mihomo.yaml` 为模板生成配置，订阅自带的 `tun` 及端口字段不会保留；实际入站由客户端或其他组件提供。`IPv6优先` 仅控制核心侧 IPv6 配置。
+本配置不设置 TUN、端口入站或其他入站。脚本以 `mihomo.yaml` 为模板生成配置，订阅自带的 `tun` 及端口字段不会保留；实际入站由客户端或其他组件提供，局域网共享同样由客户端或其他组件决定，本配置不设置。`IPv6优先` 仅控制核心侧 IPv6 配置。
 
 <a id="usage"></a>
 
@@ -73,12 +73,13 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-an
 | TUN | 模板不定义 `tun`，订阅自带的 `tun` 不会保留 |
 | 端口入站 | YAML 与 JS 模板均不定义 `port`、`socks-port`、`mixed-port`、`authentication`、`skip-auth-prefixes`；没有对应 JS 开关 |
 | 入站 | 不设置任何 listener；入站由客户端或其他组件提供 |
+| 局域网共享 | 本配置不设置；由客户端或其他组件决定 |
 | `IPv6优先` | 仅控制核心侧 `ipv6`、`dns.ipv6` 与 `fake-ip-range6` |
 
 ### 已知约束
 
 - 脚本以模板为主体生成配置，模板没有 `tun`，订阅自带的 `tun` 也不会被保留。
-- 本配置不建立任何入站；TUN、TPROXY、eBPF 都要由客户端或其他组件提供，否则生成的配置没有入站。
+- 本配置不建立任何入站；TUN、TPROXY 都要由客户端或其他组件提供，否则生成的配置没有入站。
 - Mihomo 把缺失端口按 `0` 处理并跳过 HTTP、SOCKS、Mixed 监听器；模板不提供可重新开启这些端口的 JS 开关。
 
 <a id="yaml-config"></a>
@@ -399,7 +400,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/not-an
 
 - `实验剔除指定类型` 的协议表默认取值全为 false，等效于不生效，需用户手动调整相关取值才起作用；若已实际使用该功能，后续更新脚本前请先自行记录当前取值，获取新版脚本后再改回。
 - 本仓库没有计划安排链式代理和免流，需要链式代理和免流的用户请自行安排。
-- 管理 API 默认仅监听本机，模板 `secret` 默认为空；填入密码并改为局域网监听后，请限制管理端口访问，并使用独有强随机密钥。
+- 管理 API 默认仅监听本机，模板 `secret` 默认为空；如需填入密码，请使用独有强随机密钥。
 - blackmatrix7/ios_rule_script 的作者已在 [#1747](https://github.com/blackmatrix7/ios_rule_script/issues/1747) 宣布迁移至 [magical404/MagicRule](https://github.com/magical404/MagicRule)（随缘更新），原仓库将于 2026 年底彻底停止自动更新；本仓库当前配置未直接引用该规则源，致谢保留仅作来源记录。
 - `入口解析` 的维护区默认为空，等效于不生效，需用户手动在维护区填入节点才起作用；若已实际使用该功能，后续更新脚本前请先自行记录当前填入的节点，获取新版脚本后再填回。
 

@@ -28,16 +28,10 @@
 
 mode: rule
 find-process-mode: strict
-allow-lan: true
-bind-address: "*"
-lan-allowed-ips:
-  - 0.0.0.0/0
-  - ::/0
 etag-support: true
 ipv6: true
 log-level: info
 external-controller: 127.0.0.1:9090
-# external-controller: 0.0.0.0:9090
 external-controller-cors:
   allow-origins:
     - '*'
@@ -88,7 +82,7 @@ sniffer:
     - 'pixshaft.com'
     - 'gh-proxy.com'
   skip-dst-address:
-    # 直连 / 局域网 IP
+    # 直连 IP
     - 'rule-set:echs_direct_ip'
     # 业务 IP 规则集（与 rules 顺序一致）
     - 'rule-set:microsoft_ip'
