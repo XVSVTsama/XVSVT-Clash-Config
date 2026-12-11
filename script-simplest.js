@@ -133,9 +133,6 @@ const TEMPLATE = {
     "0.0.0.0/0",
     "::/0"
   ],
-  "authentication": [
-    "xvsvt:132e6671f6c386a7"
-  ],
   "skip-auth-prefixes": [
     "127.0.0.1/8",
     "::1/128"
@@ -144,7 +141,9 @@ const TEMPLATE = {
   "ipv6": true,
   "log-level": "info",
   
-  "external-controller": "0.0.0.0:9090",
+  // 安全警告：管理 API 默认仅本机监听；当订阅内存在官网类信息节点时，
+  // 脚本会派生稳定 secret 并改为 0.0.0.0:9090，详见 deriveStableSecret()。
+  "external-controller": "127.0.0.1:9090",
   "external-controller-cors": {
     "allow-origins": [
       "*"
@@ -152,7 +151,6 @@ const TEMPLATE = {
     "allow-private-network": true
   },
   
-  "secret": "318a2fbc9f4836b114c0ada7e6d5f36e",
   "external-ui": "dashboard",
   "external-ui-name": "metacubexd",
   "external-ui-url": "https://github.com/MetaCubeX/metacubexd/archive/refs/heads/gh-pages.zip",
@@ -1324,6 +1322,62 @@ function normalizeNameForJsMatching(name) {
     : name;
 }
 
+// ---- 官网信息节点凭据派生 ------------------------------------------------
+// 相同的官网节点信息得到相同凭据；同机场用户可能共用，且可被推算。
+// 这是稳定标识，不是安全随机密码；官网信息变更时凭据也会改变。
+const OFFICIAL_SITE_NODE_REGEX = /官网|官方网站|订阅地址|订阅链接/iu;
+const VOLATILE_NODE_INFO_REGEX = /流量|到期|剩余|已用|过期|时间|下次|倍|额度|套餐/iu;
+
+function collectOfficialSiteProxySeed(proxies) {
+  const list = Array.isArray(proxies) ? proxies : [];
+  const seeds = new Set();
+  list.forEach((proxy) => {
+    if (!proxy || typeof proxy !== 'object' || typeof proxy.name !== 'string') return;
+    const name = normalizeNameForJsMatching(proxy.name).trim();
+    if (!OFFICIAL_SITE_NODE_REGEX.test(name) || VOLATILE_NODE_INFO_REGEX.test(name)) return;
+    const server = typeof proxy.server === 'string' ? proxy.server.trim() : '';
+    const port = typeof proxy.port === 'number' || typeof proxy.port === 'string'
+      ? String(proxy.port) : '';
+    if (!server && !port) return;
+    seeds.add(JSON.stringify([name, server, port]));
+  });
+  // 去重并排序，避免订阅重排或重复下发同一信息节点导致凭据变化。
+  return seeds.size > 0 ? JSON.stringify(Array.from(seeds).sort()) : '';
+}
+
+// FNV-1a 风格的 32 位哈希，按 JS UTF-16 码元处理；不用于加密。
+function fnv1aHex(text) {
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < text.length; i += 1) {
+    hash ^= text.charCodeAt(i);
+    // 移位加法实现乘以 16777619，保留模 2^32 的结果。
+    hash += (hash << 1) + (hash << 4) + (hash << 7) + (hash << 8) + (hash << 24);
+    hash >>>= 0;
+  }
+  return hash.toString(16).padStart(8, '0');
+}
+
+function deriveStableSecret(proxies) {
+  const seed = collectOfficialSiteProxySeed(proxies);
+  // 两段哈希组成 16 位十六进制标识，固定后缀不增加认证强度。
+  return seed ? `${fnv1aHex(seed)}${fnv1aHex(`${seed}|xvsvt`)}` : '';
+}
+
+function applyDerivedControllerCredentials(result, secret) {
+  if (!secret) {
+    result['external-controller'] = '127.0.0.1:9090';
+    // authentication 控制代理端口，不是面板；无凭据时一并限制为本机。
+    result['allow-lan'] = false;
+    result['bind-address'] = '127.0.0.1';
+    delete result.secret;
+    delete result.authentication;
+    return;
+  }
+  result['external-controller'] = '0.0.0.0:9090';
+  result.secret = secret;
+  result.authentication = [`xvsvt:${secret}`];
+}
+
 const JS_MODULE_INFORMATION_NODE_EXCLUSION_REGEX =
   /群|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|地址|频道|电报|无法|说明|使用|提示|访问|支持|教程|关注|更新|作者|加入|超时|收藏|优惠|福利|邀请|好友|失联|选择|剩余|公益|发布|DIZTNA|通路|登录|禁止|定时|渠道|牢记|永久|余额|阁下|本站|刷新|导航|建议|重置|以下|⚠️|@|t\.me\/\+|\bexpire\b|\bhttps?:\/\/|\.com|\btraffic\b/iu;
 
@@ -1957,6 +2011,8 @@ function applyDnsSwitch(result) {
 
 function main(config, profileName) {
   config = config || {};
+  // 在节点字段修正、hosts 改写及筛选之前读取官网信息。
+  const derivedControllerSecret = deriveStableSecret(config.proxies);
 
   const originalProxies = (Array.isArray(config.proxies) ? config.proxies : []).slice();
 
@@ -2098,6 +2154,8 @@ function main(config, profileName) {
 
   
   applyDnsSwitch(result);
+
+  applyDerivedControllerCredentials(result, derivedControllerSecret);
 
   return result;
 }
