@@ -139,6 +139,7 @@ const SWITCHES = {
   '开启Sniffer': true,
   '代理组interval改为5': false,
   '国内DNS改用系统': false,
+  '开启局域网共享': false,
   '局域网公开面板': false,
 };
 
@@ -171,7 +172,7 @@ const TEMPLATE = {
   "mixed-port": 7254,
   "port": 7249,
   "socks-port": 7346,
-  "allow-lan": true,
+  "allow-lan": false,
   "bind-address": "*",
   "lan-allowed-ips": [
     "0.0.0.0/0",
@@ -3310,6 +3311,7 @@ function main(config, profileName) {
 
   const controllerSecret = result.secret || derivedControllerSecret;
   const authenticationPassword = result.authentication && (result.authentication[0].slice(6) || derivedControllerSecret);
+  result['allow-lan'] = SWITCHES['开启局域网共享'];
   result['external-controller'] =
     SWITCHES['局域网公开面板'] ? '0.0.0.0:9090' : '127.0.0.1:9090';
   if (controllerSecret) result.secret = controllerSecret;
