@@ -17,8 +17,8 @@
  *  TUN 处理：
  *    模板不定义 tun，最终配置不带 tun 字段；脚本以模板为主体生成配置，订阅自带的 tun 也不会
  *    被保留。IPv6优先 只切核心侧（ipv6、dns.ipv6、fake-ip-range6）。
- *    此配置不建立任何入站：TUN、TPROXY、eBPF 都要由客户端或其他组件提供，否则生成的
- *    配置没有入站。
+ *    此配置不建立任何入站：TUN、TPROXY 都要由客户端或其他组件提供，否则生成的
+ *    配置没有入站。局域网共享同样由客户端或其他组件决定，本配置不设置。
  *
  *  用途：
  *    把当前订阅（原始配置）与本仓库维护的"标准模板"（mihomo.yaml）合并成最终生效配置。
@@ -27,8 +27,8 @@
  *    1. 除下面第 2、3、4 条特别说明的部分外，最终配置以 TEMPLATE
  *       （对应 mihomo.yaml 模板）为准，即模板中已经写好的字段会替换掉订阅原始配置里
  *       的同名字段（例如 dns 的各项细节、rules、rule-providers、sniffer、
- *       proxy-groups 的分组结构等）。订阅原始配置里模板未定义的顶层字段不会被保留
- *       （比如某些订阅自带的 allow-lan、bind-address），唯一的例外是 proxy-providers：
+ *       proxy-groups 的分组结构等）。订阅原始配置里模板未定义的顶层字段不会被保留，
+ *       唯一的例外是 proxy-providers：
  *       若订阅自带 proxy-providers，会保留并注入最终配置；仅在相关节点级开关开启时
  *       合并 provider.override 字段（见下），其余内容不改。
  *
@@ -104,8 +104,8 @@
  *  TUN 处理：
  *    模板不定义 tun，最终配置不带 tun 字段；脚本以模板为主体生成配置，订阅自带的 tun 也不会
  *    被保留。IPv6优先 只切核心侧（ipv6、dns.ipv6、fake-ip-range6）。
- *    此配置不建立任何入站：TUN、TPROXY、eBPF 都要由客户端或其他组件提供，否则生成的
- *    配置没有入站。
+ *    此配置不建立任何入站：TUN、TPROXY 都要由客户端或其他组件提供，否则生成的
+ *    配置没有入站。局域网共享同样由客户端或其他组件决定，本配置不设置。
  *
  *  用途：
  *    把当前订阅（原始配置）与本仓库维护的"标准模板"（mihomo.yaml）合并成最终生效配置。
@@ -114,8 +114,8 @@
  *    1. 除下面第 2、3、4 条特别说明的部分外，最终配置以 TEMPLATE
  *       （对应 mihomo.yaml 模板）为准，即模板中已经写好的字段会替换掉订阅原始配置里
  *       的同名字段（例如 dns 的各项细节、rules、rule-providers、sniffer、
- *       proxy-groups 的分组结构等）。订阅原始配置里模板未定义的顶层字段不会被保留
- *       （比如某些订阅自带的 allow-lan、bind-address），唯一的例外是 proxy-providers：
+ *       proxy-groups 的分组结构等）。订阅原始配置里模板未定义的顶层字段不会被保留，
+ *       唯一的例外是 proxy-providers：
  *       若订阅自带 proxy-providers，会保留并注入最终配置；仅在相关节点级开关开启时
  *       合并 provider.override 字段（见下），其余内容不改。
  *
@@ -261,12 +261,6 @@ const NAMESERVER_POLICY_QUIC_EXEMPT_KEYS = new Set([
 const TEMPLATE = {
   "mode": "rule",
   "find-process-mode": "strict",
-  "allow-lan": true,
-  "bind-address": "*",
-  "lan-allowed-ips": [
-    "0.0.0.0/0",
-    "::/0"
-  ],
   "etag-support": true,
   "ipv6": true,
   "log-level": "info",
