@@ -3050,8 +3050,6 @@ function main(config, profileName) {
     result.authentication = [`xvsvt:${result.secret}`];
   } else {
     result['external-controller'] = '127.0.0.1:9090';
-    result['allow-lan'] = false;
-    result['bind-address'] = '127.0.0.1';
     delete result.secret;
     delete result.authentication;
   }

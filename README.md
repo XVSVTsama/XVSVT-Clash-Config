@@ -423,7 +423,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 <tr><td><code>代理节点 DNS 使用 TCP</code></td><td>关闭</td><td>为代理节点解析 DNS 中未标协议的地址启用 TCP；显式协议不变</td></tr>
 <tr><td><code>代理节点 DNS 使用国内</code></td><td>关闭</td><td>关闭时不做任何处理；开启时将 <code>proxy-server-nameserver</code> 由默认的 Cloudflare Gateway DoH 替换为 <code>114.114.114.114</code>、<code>tls://223.5.5.5</code>、<code>https://1.12.12.12/dns-query</code>；后续的兜底比对、入口解析后缀与「代理节点 DNS 使用 TCP」处理同样作用于替换后的值</td></tr>
 <tr><td><code>国内DNS改用系统</code></td><td>关闭</td><td>关闭时不做任何处理；开启时把 <code>default-nameserver</code>、<code>direct-nameserver</code>、<code>proxy-server-nameserver</code> 与 <code>nameserver-policy</code> 里的国内公共加密 DNS（<code>tls://223.5.5.5</code>、<code>https://1.12.12.12/dns-query</code>、<code>https://dns.alidns.com/dns-query</code>、<code>https://doh.pub/dns-query</code>、<code>https://doh.360.cn/dns-query</code>）换成 <code>system</code>；明文解析器原样保留，<code>#</code> 策略后缀随条目保留，「代理节点 DNS 使用国内」注入的加密项同样生效</td></tr>
-<tr><td><code>管理API局域网监听</code></td><td>关闭</td><td>关闭时管理 API（<code>external-controller</code>）仅监听 <code>127.0.0.1:9090</code>；模板原生 <code>secret</code> 处默认为空，用户在本地填值后直接作为 <code>secret</code> 与 <code>authentication</code> 的 <code>xvsvt:</code> 密码使用，此时打开本开关改为监听 <code>0.0.0.0:9090</code>；内置密码留空时不写 <code>secret</code>/<code>authentication</code>，管理 API 与代理监听均限制为本机，本开关不生效</td></tr>
+<tr><td><code>管理API局域网监听</code></td><td>关闭</td><td>关闭时管理 API（<code>external-controller</code>）仅监听 <code>127.0.0.1:9090</code>；模板原生 <code>secret</code> 处默认为空，用户在本地填值后直接作为 <code>secret</code> 与 <code>authentication</code> 的 <code>xvsvt:</code> 密码使用，此时打开本开关改为监听 <code>0.0.0.0:9090</code>；内置密码留空时不写 <code>secret</code>/<code>authentication</code>，管理 API 仅监听本机，本开关不生效</td></tr>
 <tr><td><code>关闭WebRTC阻断</code></td><td>关闭</td><td>默认关闭时保持模板规则不变；打开后移除所有同时包含 <code>NETWORK,UDP</code> 与 <code>DST-PORT,3478-3479/5349-5350/19302-19309</code> 的规则</td></tr>
 <tr><td><code>QUIC阻断</code></td><td>关闭</td><td>关闭时不做任何处理；开启时阻断非国内、非游戏的 UDP 443（QUIC），并移除全部海外业务 <code>nameserver-policy</code>（77 条，被移除的域名改走默认 <code>nameserver</code>）：若 <code>关闭WebRTC阻断</code> 未开启，直接在 WebRTC 阻断规则的 <code>DST-PORT</code> 中追加 <code>443</code>；若已开启，则按 WebRTC 阻断规则的同一组 <code>NOT</code> 条件另建一条 <code>AND,((NETWORK,UDP),(DST-PORT,443),…),REJECT</code> 并置顶</td></tr>
 <tr><td><code>UDP节点平铺</code></td><td>关闭</td><td>关闭时不做任何处理；开启时在 <code>MATCH,🌍 PROXY</code> 之后平铺订阅顶层节点中明确写了 <code>udp: true</code> 的节点，各生成一条 <code>MATCH,&lt;节点名&gt;</code>，供 UDP 请求在 🌍 PROXY 当前节点不支持 UDP 时继续向下命中；仍无可用节点时由其后的 <code>NETWORK,UDP,REJECT</code> 拒绝</td></tr>
@@ -443,11 +443,11 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 <tr><td><strong>A2</strong> 模板内无开关的组（🌍 PROXY）</td><td>0</td><td>1</td><td>有，JS 内模板的 🌍 PROXY 组自带</td><td>❌</td><td>否</td></tr>
 <tr><td><strong>B1</strong> 注入整组、开关图标＝组图标（国家/地区、入口解析）</td><td>2</td><td>4</td><td>有，写在各注入组的定义处（国家/地区段、入口解析处）</td><td>有，开关项里内联同一张图</td><td>是，两对</td></tr>
 <tr><td><strong>B2</strong> 注入整组、开关图标≠组图标（TGDC）</td><td>1</td><td>4</td><td>有，写在 TGDC 组的定义处（三个 DC 组各一张国旗，兜底沿用 Telegram 组图标）</td><td>有，开关项里用 Telegram 标</td><td>否</td></tr>
-<tr><td><strong>C</strong> 纯功能开关（只在开关面板）</td><td>16</td><td>16</td><td>❌</td><td>有，集中在功能开关图标表，开关项引用</td><td>是，两对</td></tr>
+<tr><td><strong>C</strong> 纯功能开关（只在开关面板）</td><td>17</td><td>17</td><td>❌</td><td>有，集中在功能开关图标表，开关项引用</td><td>是，两对</td></tr>
 </tbody>
 </table>
 
-> 代码内图标处数 54 ｜ 图标数 50 ｜ 重复对数 4
+> 代码内图标处数 55 ｜ 图标数 50 ｜ 重复对数 5
 
 > **关于客户端**：这套图形化开关由 Bettbox 原生支持——脚本开头的 `Compatible_With_Bettbox` 声明就是给 Bettbox 识别用的。换到其他客户端分两种情况：
 >
@@ -534,7 +534,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 
 - `实验剔除指定类型` 的协议表默认取值全为 false，等效于不生效，需用户手动调整相关取值才起作用；若已实际使用该功能，后续更新脚本前请先自行记录当前取值，获取新版脚本后再改回。
 - 本仓库没有计划安排链式代理和免流，需要链式代理和免流的用户请自行安排。
-- 管理 API 默认绑定所有网络接口，公开模板也使用固定密钥；部署前请限制管理端口访问，并更换为独有强随机密钥。
+- 管理 API 默认仅监听本机，模板 `secret` 默认为空；填入密码并打开局域网监听后，请限制管理端口访问，并使用独有强随机密钥。
 - blackmatrix7/ios_rule_script 的作者已在 [#1747](https://github.com/blackmatrix7/ios_rule_script/issues/1747) 宣布迁移至 [magical404/MagicRule](https://github.com/magical404/MagicRule)（随缘更新），原仓库将于 2026 年底彻底停止自动更新；本仓库当前配置未直接引用该规则源，致谢保留仅作来源记录。
 - `入口解析` 的维护区默认为空，等效于不生效，需用户手动在维护区填入节点才起作用；若已实际使用该功能，后续更新脚本前请先自行记录当前填入的节点，获取新版脚本后再填回。
 
