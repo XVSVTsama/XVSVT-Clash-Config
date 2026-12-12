@@ -157,7 +157,7 @@ const ROUTING_RULES_REMOVAL_EXEMPT_GROUPS = new Set([
 
 const NAMESERVER_POLICY_QUIC_EXEMPT_KEYS = new Set([
   'rule-set:douyin',
-  'rule-set:geolocation-cn,cn-additional,apple-cn,microsoft-cn,games-cn',
+  'rule-set:cn',
   'rule-set:private',
   'rule-set:proxy@direct',
 ]);
@@ -251,11 +251,7 @@ const TEMPLATE = {
       "rule-set:fakeip-filter_domain",
       "rule-set:connectcheck",
       "rule-set:private",
-      "rule-set:geolocation-cn",
-      "rule-set:cn-additional",
-      "rule-set:apple-cn",
-      "rule-set:microsoft-cn",
-      "rule-set:games-cn",
+      "rule-set:cn",
       "rule-set:googlefcm",
       "rule-set:pixiv"
     ],
@@ -295,7 +291,7 @@ const TEMPLATE = {
       // 需要时补一条自己路由器或局域网 DNS 的地址，例如 "rule-set:private": ["<路由器 IP>"]；
       // 或在 hosts 中写死映射；也可改用能提供 hosts / 系统 DNS 等能力的 meow 客户端来协助。
       "rule-set:category-ip-geo-detect": ["https://1.1.1.1/dns-query?proxy=🌐 IP属性检查#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🌐 IP属性检查#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🌐 IP属性检查&h3=false"],
-      "rule-set:geolocation-cn,cn-additional,apple-cn,microsoft-cn,games-cn": [
+      "rule-set:cn": [
         "https://dns.alidns.com/dns-query",
         "https://doh.pub/dns-query",
         "https://doh.360.cn/dns-query"
@@ -340,11 +336,7 @@ const TEMPLATE = {
       "rule-set:fakeip-filter_domain",
       "rule-set:connectcheck",
       "rule-set:private",
-      "rule-set:geolocation-cn",
-      "rule-set:cn-additional",
-      "rule-set:apple-cn",
-      "rule-set:microsoft-cn",
-      "rule-set:games-cn",
+      "rule-set:cn",
       "rule-set:googlefcm",
       "rule-set:pixiv"
     ],
@@ -909,45 +901,13 @@ const TEMPLATE = {
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/douyin.mrs",
       "path": "./ruleset/douyin.mrs",
     },
-    "geolocation-cn": {
+    "cn": {
       "type": "http",
       "interval": 86400,
       "behavior": "domain",
       "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/geolocation-cn.mrs",
-      "path": "./ruleset/geolocation-cn.mrs",
-    },
-    "cn-additional": {
-      "type": "http",
-      "interval": 86400,
-      "behavior": "domain",
-      "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/cn-additional.mrs",
-      "path": "./ruleset/cn-additional.mrs",
-    },
-    "apple-cn": {
-      "type": "http",
-      "interval": 86400,
-      "behavior": "domain",
-      "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/apple-cn.mrs",
-      "path": "./ruleset/apple-cn.mrs",
-    },
-    "microsoft-cn": {
-      "type": "http",
-      "interval": 86400,
-      "behavior": "domain",
-      "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/microsoft-cn.mrs",
-      "path": "./ruleset/microsoft-cn.mrs",
-    },
-    "games-cn": {
-      "type": "http",
-      "interval": 86400,
-      "behavior": "domain",
-      "format": "mrs",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/games-cn.mrs",
-      "path": "./ruleset/games-cn.mrs",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/cn.mrs",
+      "path": "./ruleset/cn.mrs"
     },
     "echs_direct_ip": {
       "type": "http",
@@ -1215,21 +1175,13 @@ const TEMPLATE = {
   "rules": [
     "AND,((NETWORK,UDP)," +
       "(DST-PORT,3478-3479/5349-5350/19302-19309)," +
-      "(NOT,((RULE-SET,geolocation-cn)))," +
-      "(NOT,((RULE-SET,cn-additional)))," +
-      "(NOT,((RULE-SET,apple-cn)))," +
-      "(NOT,((RULE-SET,microsoft-cn)))," +
-      "(NOT,((RULE-SET,games-cn)))," +
+      "(NOT,((RULE-SET,cn)))," +
       "(NOT,((RULE-SET,games)))),REJECT",
     "SUB-RULE,(PROCESS-NAME,com.dragon.read.oversea.gp),fanqie",
-    // 国内 Apple、Microsoft、Games 分类直连统一交给下面五个规则集。
+    // 国内分类直连统一交给 cn 合并集。
     "RULE-SET,echs_direct_ip,DIRECT,no-resolve",
     "RULE-SET,category-ip-geo-detect,🌐 IP属性检查",
-    "RULE-SET,geolocation-cn,DIRECT",
-    "RULE-SET,cn-additional,DIRECT",
-    "RULE-SET,apple-cn,DIRECT",
-    "RULE-SET,microsoft-cn,DIRECT",
-    "RULE-SET,games-cn,DIRECT",
+    "RULE-SET,cn,DIRECT",
     "PROCESS-NAME,svchost.exe,DIRECT",
     "RULE-SET,private,DIRECT",
     "RULE-SET,private_ip,DIRECT,no-resolve",
