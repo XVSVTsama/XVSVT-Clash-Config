@@ -95,11 +95,7 @@ sniffer:
     - 'rule-set:fakeip-filter_domain'
     - 'rule-set:connectcheck'
     - 'rule-set:private'
-    - 'rule-set:geolocation-cn'
-    - 'rule-set:cn-additional'
-    - 'rule-set:apple-cn'
-    - 'rule-set:microsoft-cn'
-    - 'rule-set:games-cn'
+    - 'rule-set:cn'
     - 'rule-set:googlefcm'
     - 'rule-set:pixiv'
 dns:
@@ -138,7 +134,7 @@ dns:
     'rule-set:private':
     - system
     "rule-set:category-ip-geo-detect": ["https://1.1.1.1/dns-query?proxy=🌐 IP属性检查#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🌐 IP属性检查#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🌐 IP属性检查&h3=false"]
-    'rule-set:geolocation-cn,cn-additional,apple-cn,microsoft-cn,games-cn': *direct_dns_servers
+    'rule-set:cn': *direct_dns_servers
     # 业务域名解析尽可能跟随路由组；仅覆盖 DOMAIN、DOMAIN-SUFFIX 与 domain/classical 规则集。
     # nameserver-policy 按文件顺序匹配、先命中者优先；与上方条目重叠的域名以在前条目为准，本段映射仅对未被前面命中的域名生效。
     "rule-set:microsoft": ["https://1.1.1.1/dns-query?proxy=💠 海外微软#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=💠 海外微软#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=💠 海外微软&h3=false"]
@@ -174,11 +170,7 @@ dns:
     - rule-set:fakeip-filter_domain
     - rule-set:connectcheck
     - rule-set:private
-    - rule-set:geolocation-cn
-    - rule-set:cn-additional
-    - rule-set:apple-cn
-    - rule-set:microsoft-cn
-    - rule-set:games-cn
+    - rule-set:cn
     - rule-set:googlefcm
     - rule-set:pixiv
 
@@ -488,11 +480,7 @@ rule-providers:
   finance: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/finance.mrs', path: ./ruleset/finance.mrs }
   discord: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/discord.mrs', path: ./ruleset/discord.mrs }
   douyin: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/douyin.mrs', path: ./ruleset/douyin.mrs }
-  geolocation-cn: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/geolocation-cn.mrs', path: ./ruleset/geolocation-cn.mrs }
-  cn-additional: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/cn-additional.mrs', path: ./ruleset/cn-additional.mrs }
-  apple-cn: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/apple-cn.mrs', path: ./ruleset/apple-cn.mrs }
-  microsoft-cn: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/microsoft-cn.mrs', path: ./ruleset/microsoft-cn.mrs }
-  games-cn: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/games-cn.mrs', path: ./ruleset/games-cn.mrs }
+  cn: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/cn.mrs', path: ./ruleset/cn.mrs }
   echs_direct_ip: { <<: *ipcidr_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geoip/echs_direct_ip.mrs', path: ./ruleset/echs_direct_ip.mrs }
   ehentai: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/ehentai.mrs', path: ./ruleset/ehentai.mrs }
   fakeip-filter_domain: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/fakeip-filter_domain.mrs', path: ./ruleset/fakeip-filter_domain.mrs }
@@ -564,20 +552,12 @@ rules:
   - >-
     AND,((NETWORK,UDP),
     (DST-PORT,3478-3479/5349-5350/19302-19309),
-    (NOT,((RULE-SET,geolocation-cn))),
-    (NOT,((RULE-SET,cn-additional))),
-    (NOT,((RULE-SET,apple-cn))),
-    (NOT,((RULE-SET,microsoft-cn))),
-    (NOT,((RULE-SET,games-cn))),
+    (NOT,((RULE-SET,cn))),
     (NOT,((RULE-SET,games)))),REJECT
   - SUB-RULE,(PROCESS-NAME,com.dragon.read.oversea.gp),fanqie
   - RULE-SET,echs_direct_ip,DIRECT,no-resolve
   - RULE-SET,category-ip-geo-detect,🌐 IP属性检查
-  - RULE-SET,geolocation-cn,DIRECT
-  - RULE-SET,cn-additional,DIRECT
-  - RULE-SET,apple-cn,DIRECT
-  - RULE-SET,microsoft-cn,DIRECT
-  - RULE-SET,games-cn,DIRECT
+  - RULE-SET,cn,DIRECT
   - PROCESS-NAME,svchost.exe,DIRECT
   - RULE-SET,private,DIRECT
   - RULE-SET,private_ip,DIRECT,no-resolve
