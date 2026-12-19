@@ -309,7 +309,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 </thead>
 <tbody>
 <tr><td><strong>FCM</strong></td><td><code>关闭FCM直连</code></td><td>关闭</td><td>开关不移除本组，只改写组内节点：默认关闭时组内=<code>DIRECT</code>；打开后改用 <code>👉 手动选择</code>，若 <code>👉 手动选择</code> 已禁用则回退到全局兜底。脚本内嵌模板把本组标记为隐藏组（<code>hidden</code>）</td></tr>
-<tr><td><em><strong>📲 Telegram(兜底)</strong></em></td><td><em><strong><code>TGDC实验分流</code></strong></em></td><td><em><strong>开启</strong></em></td><td><em><strong>该开关开启时由 <code>📲 Telegram</code> 更名而来，承接 Telegram 进程、域名与 CIDR 规则</strong></em></td></tr>
+<tr><td><em><strong>📲 Telegram-General</strong></em></td><td><em><strong><code>TGDC实验分流</code></strong></em></td><td><em><strong>开启</strong></em></td><td><em><strong>该开关开启时由 <code>📲 Telegram</code> 更名而来，承接 Telegram 进程、域名与 CIDR 规则</strong></em></td></tr>
 <tr><td><strong>📲 DC1-MIA</strong></td><td><code>TGDC实验分流</code></td><td>开启</td><td>开关开启时按 Telegram DC IP 规则优先命中美国/迈阿密节点；地区无候选时列出全部合格节点供手动选择</td></tr>
 <tr><td><strong>📲 DC24-AMS</strong></td><td><code>TGDC实验分流</code></td><td>开启</td><td>同上，对应荷兰/阿姆斯特丹节点</td></tr>
 <tr><td><strong>📲 DC5-SIN</strong></td><td><code>TGDC实验分流</code></td><td>开启</td><td>同上，DC5 同时匹配新加坡与香港节点</td></tr>
@@ -348,6 +348,16 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 </table>
 
 本分支脚本不生成开关面板与 `serviceConfigs`，上表开关均在 `SWITCHES` 表中直接改值生效。
+
+<a id="ai-split"></a>
+
+<br>
+
+<h2 align="center">🤖 AI 细分分流</h2>
+
+<br>
+
+脚本新增 `AI细分分流` 开关（默认关闭）。开启时注入 6 个 AI 细分规则集（`ai_openai`、`ai_claude`、`ai_grok`、`ai_perplexity`、`ai_coding`、`ai_cn_overseas`）及对应策略组（`🤖 AI-OpenAI`、`🤖 AI-Claude`、`🤖 AI-Grok`、`🤖 AI-Perplexity`、`🤖 AI-Coding`、`🤖 AI-CN Global`），规则排在 `google` / `meta` 等平台组之后、`ai_ip` / `ai` 之前，并把总组 `🤖 AI大模型` 改名为 `🤖 AI-General`；DNS `nameserver-policy` 同步插入并更新引用。关闭时保持现状。TGDC 兜底组已统一改名为 `📲 Telegram-General`。
 
 <a id="dns-model"></a>
 
