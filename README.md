@@ -387,7 +387,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 </tbody>
 </table>
 
-表格即当前默认值，可按需改动：默认除 `♻️ 自动选择`、`🔄 负载均衡`、`📲 Telegram`、`🚀 海外测速`、`🌐 IP属性检查` 外，其余策略组开关均开启。关闭业务组会移除该组并删除其路由规则；`🌍 PROXY` 始终保留为兜底。
+表格即当前默认值，可按需改动：默认除 `♻️ 自动选择`、`🔄 负载均衡`、`📲 Telegram`、`🚀 海外测速`、`🌐 IP属性检查` 与功能开关 `AI细分分流` 外，其余策略组开关均开启。关闭业务组会移除该组并删除其路由规则；`🌍 PROXY` 始终保留为兜底。
 
 **未列入 `policyGroupOptions` 的组**
 
@@ -398,8 +398,8 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 <tbody>
 <tr><td><strong>FCM</strong></td><td><code>关闭FCM直连</code></td><td>关闭</td><td>开关不移除本组，只改写组内节点：默认关闭时组内=<code>DIRECT</code>；打开后改用 <code>👉 手动选择</code>，若 <code>👉 手动选择</code> 已禁用则回退到全局兜底。脚本内嵌模板把本组标记为隐藏组（<code>hidden</code>）</td></tr>
 <tr><td><em><strong>📲 Telegram-General</strong></em></td><td><em><strong><code>TGDC实验分流</code></strong></em></td><td><em><strong>开启</strong></em></td><td><em><strong>该开关开启时由 <code>📲 Telegram</code> 更名而来，承接 Telegram 进程、域名与 CIDR 规则</strong></em></td></tr>
-<tr><td><strong>🤖 AI-OpenAI / 🤖 AI-Claude / 🤖 AI-Grok / 🤖 AI-Perplexity / 🤖 AI-Coding / 🤖 AI-CN Global</strong></td><td><code>AI细分分流</code></td><td>开启</td><td>开关开启时由脚本注入的细分策略组，均为 <code>select</code> + <code>include-all</code>，不单独设开关；规则按此顺序插在平台组（<code>microsoft</code> / <code>google</code> / <code>meta</code>）之后、<code>ai_ip</code> / <code>ai</code> 之前，分别引用 <code>ai_openai</code> 等规则集；<code>nameserver-policy</code> 同步插入 <code>rule-set:meta</code> 之后、<code>rule-set:ai</code> 之前。平台组已有的 Gemini / Meta AI / Copilot / OpenAI Azure 归属保持不变</td></tr>
-<tr><td><strong>🤖 AI-General</strong></td><td><code>AI细分分流</code>（更名）+ <code>🤖 AI大模型</code>（开关）</td><td>开启</td><td>开关开启时由 <code>🤖 AI大模型</code> 更名而来，承接 <code>ai_ip</code>、<code>ai</code> 与未细分的 AI 进程规则；关闭 <code>🤖 AI大模型</code> 时同步清理该组的路由与 DNS 映射；关闭 <code>AI细分分流</code> 时保持原名 <code>🤖 AI大模型</code></td></tr>
+<tr><td><strong>🤖 AI-OpenAI / 🤖 AI-Claude / 🤖 AI-Grok / 🤖 AI-Perplexity / 🤖 AI-Coding / 🤖 AI-CN Global</strong></td><td><code>AI细分分流</code></td><td>关闭</td><td>开关开启时由脚本注入的细分策略组，均为 <code>select</code> + <code>include-all</code>，不单独设开关；规则按此顺序插在平台组（<code>microsoft</code> / <code>google</code> / <code>meta</code>）之后、<code>ai_ip</code> / <code>ai</code> 之前，分别引用 <code>ai_openai</code> 等规则集；<code>nameserver-policy</code> 同步插入 <code>rule-set:meta</code> 之后、<code>rule-set:ai</code> 之前。平台组已有的 Gemini / Meta AI / Copilot / OpenAI Azure 归属保持不变</td></tr>
+<tr><td><strong>🤖 AI-General</strong></td><td><code>AI细分分流</code>（更名）+ <code>🤖 AI大模型</code>（开关）</td><td>关闭</td><td>开关开启时由 <code>🤖 AI大模型</code> 更名而来，承接 <code>ai_ip</code>、<code>ai</code> 与未细分的 AI 进程规则；关闭 <code>🤖 AI大模型</code> 时同步清理该组的路由与 DNS 映射；关闭 <code>AI细分分流</code> 时保持原名 <code>🤖 AI大模型</code></td></tr>
 <tr><td><strong>📲 DC1-MIA</strong></td><td><code>TGDC实验分流</code></td><td>开启</td><td>开关开启时按 Telegram DC IP 规则优先命中美国/迈阿密节点；地区无候选时列出全部合格节点供手动选择</td></tr>
 <tr><td><strong>📲 DC24-AMS</strong></td><td><code>TGDC实验分流</code></td><td>开启</td><td>同上，对应荷兰/阿姆斯特丹节点</td></tr>
 <tr><td><strong>📲 DC5-SIN</strong></td><td><code>TGDC实验分流</code></td><td>开启</td><td>同上，DC5 同时匹配新加坡与香港节点</td></tr>

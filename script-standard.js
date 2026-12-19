@@ -218,8 +218,8 @@ const ruleOptionsEnable = {
   '关闭FCM直连': false,
   // 开启 Telegram DC/地区实验分流；关闭时不改变原 Telegram 规则、策略组和规则集。
   'TGDC实验分流': true,
-  // 开启 AI 细分分流；开启时注入 AI 细分规则集与策略组，并把总组改名为 🤖 AI-General；关闭时不改变原 AI 规则、策略组和规则集。
-  'AI细分分流': true,
+  // 开启 AI 细分分流（默认关闭）；开启时注入 AI 细分规则集、策略组与 DNS 映射，并把总组改名为 🤖 AI-General；关闭时不改变原 AI 规则、策略组和规则集。
+  'AI细分分流': false,
   // --- 节点筛选与分组 ---
   // 为合格的订阅顶层节点生成按国家/地区划分的策略组；与入口解析开关独立。
   // 只读取订阅顶层 proxies，不枚举 proxy-providers。
@@ -4478,7 +4478,7 @@ function main(config, profileName) {
   // ---- 2.5 TGDC 实验分流（默认关闭；由 UI 开关控制） ----
   applyTelegramDcExperiment(result, originalProxies);
 
-  // ---- 2.6 AI 细分分流（默认开启；由 AI细分分流 开关控制） ----
+  // ---- 2.6 AI 细分分流（默认关闭；由 AI细分分流 开关控制） ----
   applyAiSplitExperiment(result);
 
   // ---- 3. 节点列表换成订阅里的真实节点 ----

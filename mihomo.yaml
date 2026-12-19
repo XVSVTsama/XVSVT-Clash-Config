@@ -399,7 +399,7 @@ proxy-groups:
     type: select
     proxies: *proxy_default_choices
     include-all: true
-  # AI 细分分流（脚本 AI细分分流 开关开启时自动注入；手动使用 YAML 时可取消注释本段，
+  # AI 细分分流（脚本 AI细分分流 开关默认关闭，开启时自动注入；手动使用 YAML 时可取消注释本段，
   # 并把下方 AI 细分规则放到 ai_ip / ai 之前；不启用时保持现状即可，总组仍为 🤖 AI大模型）。
   # - name: 🤖 AI-OpenAI
   #   icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-DustinWin-ruleset_geodata-ai.png"
