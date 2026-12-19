@@ -226,7 +226,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 <tbody>
 <tr><td><strong>🔎 Google</strong></td><td>Google 与 Gemini 共用出口</td><td>引用规则集合：<code>google</code></td></tr>
 <tr><td><strong>♾️ Meta</strong></td><td>Meta 与 Meta AI 共用出口</td><td>引用规则集合：<code>meta</code><br>使用进程名称匹配：com.facebook.aura</td></tr>
-<tr><td><strong>🤖 AI大模型</strong></td><td>AI 服务单独选出口</td><td>引用规则集合：<code>ai</code>、<code>ai_ip</code><br>使用进程名称正则表达式匹配：claude、anthropic、manus<br>使用进程名称匹配：com.hark.android、ai.wabi.android.app、com.pickle.client</td></tr>
+<tr><td><strong>🤖 AI大模型</strong></td><td>AI 服务总组；<code>AI细分分流</code> 开启时更名为 <code>🤖 AI-General</code></td><td>引用规则集合：<code>ai</code>、<code>ai_ip</code>；开启细分后由 <code>ai_openai</code>、<code>ai_claude</code>、<code>ai_grok</code>、<code>ai_perplexity</code>、<code>ai_coding</code>、<code>ai_cn_overseas</code> 六个细分集优先承接，未命中者回落总集<br>使用进程名称正则表达式匹配：claude、anthropic（细分开启时改指 <code>🤖 AI-Claude</code>）、manus<br>使用进程名称匹配：com.hark.android、ai.wabi.android.app、com.pickle.client</td></tr>
 <tr><td><strong>📲 Telegram</strong></td><td>Telegram 单独选出口</td><td>引用规则集合：<code>telegram_domain</code>、<code>telegramcidr</code><br>使用进程名称正则表达式匹配：telegram、nagram</td></tr>
 <tr><td><strong>✖️ Twitter</strong></td><td>Twitter / X 单独选出口</td><td>引用规则集合：<code>twitter-x-domain</code>、<code>twitter-x-ip</code><br>使用进程名称正则表达式匹配：twitter</td></tr>
 <tr><td><strong>💬 Discord</strong></td><td>Discord 单独选出口</td><td>引用规则集合：<code>discord</code></td></tr>
@@ -308,17 +308,18 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 | 变体文件 | 可选开关 | 订阅 dns 与 hosts |
 |---|---|---|
 | `script-standard.js` | 全部提供 | 提取合并：从订阅原配置提取 `nameserver`、`nameserver-policy`、`proxy-server-nameserver(-policy)` 与 `hosts`，合并进模板 DNS，并据 hosts 改写节点 server |
-| `script-less-Optional.js` | 少 13 个（见下） | 提取合并（同 standard 版） |
+| `script-less-Optional.js` | 少 14 个（见下） | 提取合并（同 standard 版） |
 | `script-less-DNSextract.js` | 全部提供 | 不提取：输出的 dns 与 hosts 完全来自模板，订阅自带的 dns 与 hosts 不参与，节点 server 不被 hosts 改写 |
-| `script-simplest.js` | 少 13 个（见下） | 不提取（同 less-DNSextract 版） |
+| `script-simplest.js` | 少 14 个（见下） | 不提取（同 less-DNSextract 版） |
 
-以下 13 个开关仅 `script-standard.js` 与 `script-less-DNSextract.js` 提供，`script-less-Optional.js` 与 `script-simplest.js` 不提供：
+以下 14 个开关仅 `script-standard.js` 与 `script-less-DNSextract.js` 提供，`script-less-Optional.js` 与 `script-simplest.js` 不提供：
 
 - `🔄 负载均衡`
 - `强制证书验证`
 - `关闭 Reality 增强`
 - `关闭FCM直连`
 - `TGDC实验分流`
+- `AI细分分流`
 - `实验剔除指定类型`
 - `入口解析`
 - `代理节点 DNS 使用 TCP`
@@ -396,7 +397,9 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 </thead>
 <tbody>
 <tr><td><strong>FCM</strong></td><td><code>关闭FCM直连</code></td><td>关闭</td><td>开关不移除本组，只改写组内节点：默认关闭时组内=<code>DIRECT</code>；打开后改用 <code>👉 手动选择</code>，若 <code>👉 手动选择</code> 已禁用则回退到全局兜底。脚本内嵌模板把本组标记为隐藏组（<code>hidden</code>）</td></tr>
-<tr><td><em><strong>📲 Telegram(兜底)</strong></em></td><td><em><strong><code>TGDC实验分流</code></strong></em></td><td><em><strong>开启</strong></em></td><td><em><strong>该开关开启时由 <code>📲 Telegram</code> 更名而来，承接 Telegram 进程、域名与 CIDR 规则</strong></em></td></tr>
+<tr><td><em><strong>📲 Telegram-General</strong></em></td><td><em><strong><code>TGDC实验分流</code></strong></em></td><td><em><strong>开启</strong></em></td><td><em><strong>该开关开启时由 <code>📲 Telegram</code> 更名而来，承接 Telegram 进程、域名与 CIDR 规则</strong></em></td></tr>
+<tr><td><strong>🤖 AI-OpenAI / 🤖 AI-Claude / 🤖 AI-Grok / 🤖 AI-Perplexity / 🤖 AI-Coding / 🤖 AI-CN Global</strong></td><td><code>AI细分分流</code></td><td>开启</td><td>开关开启时由脚本注入的细分策略组，均为 <code>select</code> + <code>include-all</code>，不单独设开关；规则按此顺序插在平台组（<code>microsoft</code> / <code>google</code> / <code>meta</code>）之后、<code>ai_ip</code> / <code>ai</code> 之前，分别引用 <code>ai_openai</code> 等规则集；<code>nameserver-policy</code> 同步插入 <code>rule-set:meta</code> 之后、<code>rule-set:ai</code> 之前。平台组已有的 Gemini / Meta AI / Copilot / OpenAI Azure 归属保持不变</td></tr>
+<tr><td><strong>🤖 AI-General</strong></td><td><code>AI细分分流</code>（更名）+ <code>🤖 AI大模型</code>（开关）</td><td>开启</td><td>开关开启时由 <code>🤖 AI大模型</code> 更名而来，承接 <code>ai_ip</code>、<code>ai</code> 与未细分的 AI 进程规则；关闭 <code>🤖 AI大模型</code> 时同步清理该组的路由与 DNS 映射；关闭 <code>AI细分分流</code> 时保持原名 <code>🤖 AI大模型</code></td></tr>
 <tr><td><strong>📲 DC1-MIA</strong></td><td><code>TGDC实验分流</code></td><td>开启</td><td>开关开启时按 Telegram DC IP 规则优先命中美国/迈阿密节点；地区无候选时列出全部合格节点供手动选择</td></tr>
 <tr><td><strong>📲 DC24-AMS</strong></td><td><code>TGDC实验分流</code></td><td>开启</td><td>同上，对应荷兰/阿姆斯特丹节点</td></tr>
 <tr><td><strong>📲 DC5-SIN</strong></td><td><code>TGDC实验分流</code></td><td>开启</td><td>同上，DC5 同时匹配新加坡与香港节点</td></tr>
@@ -447,6 +450,8 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 </table>
 
 > 代码内图标处数 54 ｜ 图标数 50 ｜ 重复对数 4
+>
+> AI 细分分流复用现有 AI 图标：6 个细分策略组共用脚本中的 <code>AI_SPLIT_GROUP_ICON</code> 常量，`serviceConfigs` 的 `AI细分分流` 开关项使用同一张图；不新增图片资源。
 
 > **关于客户端**：这套图形化开关由 Bettbox 原生支持——脚本开头的 `Compatible_With_Bettbox` 声明就是给 Bettbox 识别用的。换到其他客户端分两种情况：
 >
