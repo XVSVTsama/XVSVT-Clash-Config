@@ -212,9 +212,9 @@ dns:
   nameserver:
     - https://public-dns.example.net/dns-query
 
-  # 普通业务域名的更具体规则
+  # hosts映射后由私有DoH承担的节点域名解析，使用policy以不与普通公共DNS解析冲突
   nameserver-policy:
-    "+.example.net":
+    "+.example.com":
       - https://private-dns.example/dns-query
 
   # 这是附加兼容项，不是 hosts 生效条件
@@ -236,7 +236,7 @@ proxies:
     password: REDACTED_EXAMPLE_ONLY
     sni: tls.example.com
     udp: true</pre>
-<p>这个示例表达的是一种设计语义：节点订阅入口是旧域名，hosts 提供可能的新入口，DNS 提供解析来源，而 fake-IP 过滤只作为附加保护。具体脚本是否接受该 hosts 关系、是否迁移 DNS policy，应由脚本作者的明确设计决定。</p>
+<p>这个示例表达的是一种设计语义：节点订阅入口是旧域名，hosts 提供可能的新入口，DNS 提供解析来源，而 fake-IP 过滤只作为附加保护。</p>
 
 <h2>五、Fake-IP 过滤：附加的防御性冗余</h2>
 <p>fake-IP 过滤不属于 hosts 生效的前提，也不是 DNS 优先级的一部分。它只解决一个附加问题：某些基础设施域名是否应该避免返回 <code>198.18.x.x</code> 一类虚假地址。</p>
