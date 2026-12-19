@@ -248,7 +248,6 @@ const ruleOptionsEnable = {
   '开启Sniffer': true,
   '代理组interval改为5': false,
   '国内DNS改用系统': false,
-  '局域网公开面板': false,
 };
 
 // 关闭这些业务组时删除指向它们的路由规则，而不是把规则改写到全局兜底。
@@ -1624,7 +1623,6 @@ const FEATURE_SWITCH_ICONS = {
   '开启Sniffer': 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-Qure-Style-SVG-Tracking.svg',
   '代理组interval改为5': 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-DustinWin-ruleset_geodata-auto.png',
   '国内DNS改用系统': 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/self-dns-system.svg',
-  '局域网公开面板': 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-Qure-Style-SVG-Home.svg',
 };
 
 // 可视化开关图标：Bettbox 等兼容客户端会读取全局 serviceConfigs（name 对应 ruleOptionsEnable 的 key，
@@ -1726,10 +1724,6 @@ const serviceConfigs = TEMPLATE['proxy-groups']
     {
       name: '国内DNS改用系统',
       icon: FEATURE_SWITCH_ICONS['国内DNS改用系统']
-    },
-    {
-      name: '局域网公开面板',
-      icon: FEATURE_SWITCH_ICONS['局域网公开面板']
     }
   ]);
 
@@ -3807,8 +3801,6 @@ function main(config, profileName) {
 
   const controllerSecret = result.secret || derivedControllerSecret;
   const authenticationPassword = result.authentication[0].slice(6) || derivedControllerSecret;
-  result['external-controller'] =
-    ruleOptionsEnable['局域网公开面板'] ? '0.0.0.0:9090' : '127.0.0.1:9090';
   if (controllerSecret) result.secret = controllerSecret;
   else delete result.secret;
   if (authenticationPassword) result.authentication = [`xvsvt:${authenticationPassword}`];
