@@ -215,6 +215,8 @@ const ruleOptionsEnable = {
   '关闭FCM直连': false,
   // 开启 Telegram DC/地区实验分流；关闭时不改变原 Telegram 规则、策略组和规则集。
   'TGDC实验分流': true,
+  // 开启 AI 细分分流（默认关闭）；开启时注入 AI 细分规则集、策略组与 DNS 映射，并把总组改名为 🤖 AI-General；关闭时不改变原 AI 规则、策略组和规则集。
+  'AI细分分流': false,
   // --- 节点筛选与分组 ---
   // 为合格的订阅顶层节点生成按国家/地区划分的策略组；与入口解析开关独立。
   // 只读取订阅顶层 proxies，不枚举 proxy-providers。
@@ -1660,6 +1662,10 @@ const serviceConfigs = TEMPLATE['proxy-groups']
       icon: FEATURE_SWITCH_ICONS['IPv6优先']
     },
     {
+      name: 'AI细分分流',
+      icon: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-DustinWin-ruleset_geodata-ai.png'
+    },
+    {
       name: 'TGDC实验分流',
       icon: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-Qure-Style-SVG-Telegram.svg'
     },
@@ -1933,10 +1939,10 @@ const TGDC_RULES = [
   'RULE-SET,dc1_mia,📲 DC1-MIA,no-resolve',
   'RULE-SET,dc24_ams,📲 DC24-AMS,no-resolve',
   'RULE-SET,dc5_sin,📲 DC5-SIN,no-resolve',
-  'PROCESS-NAME-REGEX,.*nagram.*,📲 Telegram(兜底)',
-  'PROCESS-NAME-REGEX,.*telegram.*,📲 Telegram(兜底)',
-  'RULE-SET,telegramcidr,📲 Telegram(兜底),no-resolve',
-  'RULE-SET,telegram_domain,📲 Telegram(兜底)',
+  'PROCESS-NAME-REGEX,.*nagram.*,📲 Telegram-General',
+  'PROCESS-NAME-REGEX,.*telegram.*,📲 Telegram-General',
+  'RULE-SET,telegramcidr,📲 Telegram-General,no-resolve',
+  'RULE-SET,telegram_domain,📲 Telegram-General',
 ];
 
 // ============================================================================
@@ -1968,7 +1974,7 @@ function applyTelegramDcExperiment(result, originalProxies) {
     (group) => group && group.name === '📲 Telegram'
   );
   if (telegramFallback) {
-    telegramFallback.name = '📲 Telegram(兜底)';
+    telegramFallback.name = '📲 Telegram-General';
   }
 
   const proxyGroups = result['proxy-groups'] || [];
@@ -1982,7 +1988,7 @@ function applyTelegramDcExperiment(result, originalProxies) {
     (group) => group && group.name === '🔄 负载均衡'
   );
   const fallbackIndex = proxyGroups.findIndex(
-    (group) => group && group.name === '📲 Telegram(兜底)'
+    (group) => group && group.name === '📲 Telegram-General'
   );
   const telegramFallbackEnabled = ruleOptionsEnable['📲 Telegram'] !== false;
   const autoSelectEnabled = ruleOptionsEnable['♻️ 自动选择'] !== false;
@@ -2021,6 +2027,206 @@ function applyTelegramDcExperiment(result, originalProxies) {
   }
   retainedRules.splice(firstTelegramRuleIndex, 0, ...TGDC_RULES);
   result.rules = retainedRules;
+}
+
+// ============================================================================
+// AI 细分分流（仅在 ruleOptionsEnable['AI细分分流'] 为 true 时注入）
+// 细分规则排在平台组（microsoft / google / meta）之后、ai_ip / ai 之前：
+// 平台组仍先接管 Gemini、Meta AI、Copilot 与 OpenAI Azure 资源等现有归属。
+// ============================================================================
+const AI_SPLIT_ORIGINAL_GROUP_NAME = '🤖 AI大模型';
+const AI_SPLIT_FALLBACK_GROUP_NAME = '🤖 AI-General';
+const AI_SPLIT_GROUP_ICON = 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-DustinWin-ruleset_geodata-ai.png';
+
+const AI_SPLIT_RULE_PROVIDERS = {
+  ai_openai: {
+    type: 'http',
+    behavior: 'domain',
+    format: 'mrs',
+    url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/ai_openai.mrs',
+    path: './ruleset/ai_openai.mrs',
+    interval: 86400
+  },
+  ai_claude: {
+    type: 'http',
+    behavior: 'domain',
+    format: 'mrs',
+    url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/ai_claude.mrs',
+    path: './ruleset/ai_claude.mrs',
+    interval: 86400
+  },
+  ai_grok: {
+    type: 'http',
+    behavior: 'domain',
+    format: 'mrs',
+    url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/ai_grok.mrs',
+    path: './ruleset/ai_grok.mrs',
+    interval: 86400
+  },
+  ai_perplexity: {
+    type: 'http',
+    behavior: 'domain',
+    format: 'mrs',
+    url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/ai_perplexity.mrs',
+    path: './ruleset/ai_perplexity.mrs',
+    interval: 86400
+  },
+  ai_coding: {
+    type: 'http',
+    behavior: 'domain',
+    format: 'mrs',
+    url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/ai_coding.mrs',
+    path: './ruleset/ai_coding.mrs',
+    interval: 86400
+  },
+  ai_cn_overseas: {
+    type: 'http',
+    behavior: 'domain',
+    format: 'mrs',
+    url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/ai_cn_overseas.mrs',
+    path: './ruleset/ai_cn_overseas.mrs',
+    interval: 86400
+  }
+};
+
+const AI_SPLIT_GROUP_DEFINITIONS = [
+  { ruleSet: 'ai_openai', name: '🤖 AI-OpenAI' },
+  { ruleSet: 'ai_claude', name: '🤖 AI-Claude' },
+  { ruleSet: 'ai_grok', name: '🤖 AI-Grok' },
+  { ruleSet: 'ai_perplexity', name: '🤖 AI-Perplexity' },
+  { ruleSet: 'ai_coding', name: '🤖 AI-Coding' },
+  { ruleSet: 'ai_cn_overseas', name: '🤖 AI-CN Global' }
+];
+
+function buildAiSplitProxyGroups() {
+  const defaultChoices = ['👉 手动选择', '♻️ 自动选择', '🔄 负载均衡', 'DIRECT'];
+  return AI_SPLIT_GROUP_DEFINITIONS.map((definition) => ({
+    name: definition.name,
+    icon: AI_SPLIT_GROUP_ICON,
+    type: 'select',
+    proxies: defaultChoices.slice(),
+    'include-all': true
+  }));
+}
+
+function replaceDnsGroupTag(value, oldName, newName) {
+  const replaceEntry = (entry) =>
+    typeof entry === 'string' ? entry.split(oldName).join(newName) : entry;
+  return Array.isArray(value) ? value.map(replaceEntry) : replaceEntry(value);
+}
+
+function buildAiSplitDnsServers(groupName) {
+  return [
+    `https://cloudflare-dns.com/dns-query#${groupName}`,
+    `https://dns.google/dns-query#${groupName}`,
+    `https://unfiltered.adguard-dns.com/dns-query#${groupName}`
+  ];
+}
+
+// ============================================================================
+// AI 细分分流：只在开关为 true 时修改 result。
+// ============================================================================
+function applyAiSplitExperiment(result) {
+  if (ruleOptionsEnable['AI细分分流'] !== true) {
+    return;
+  }
+
+  // 1. 细分 provider 插在 ai 之前；保持其他 provider 原顺序。
+  const originalProviders = result['rule-providers'] || {};
+  const providersWithAi = {};
+  let providersInserted = false;
+  Object.keys(originalProviders).forEach((name) => {
+    if (!providersInserted && name === 'ai') {
+      Object.assign(providersWithAi, deepClone(AI_SPLIT_RULE_PROVIDERS));
+      providersInserted = true;
+    }
+    providersWithAi[name] = originalProviders[name];
+  });
+  if (!providersInserted) {
+    Object.assign(providersWithAi, deepClone(AI_SPLIT_RULE_PROVIDERS));
+  }
+  result['rule-providers'] = providersWithAi;
+
+  // 2. 总组改名为 AI-General，并在其前插入细分策略组。
+  const proxyGroups = result['proxy-groups'] || [];
+  let aiGroupIndex = proxyGroups.findIndex((group) => group && group.name === AI_SPLIT_ORIGINAL_GROUP_NAME);
+  if (aiGroupIndex < 0) {
+    aiGroupIndex = proxyGroups.findIndex((group) => group && group.name === AI_SPLIT_FALLBACK_GROUP_NAME);
+  }
+  if (aiGroupIndex >= 0 && proxyGroups[aiGroupIndex].name === AI_SPLIT_ORIGINAL_GROUP_NAME) {
+    proxyGroups[aiGroupIndex].name = AI_SPLIT_FALLBACK_GROUP_NAME;
+  }
+  const aiGroupInsertionIndex = aiGroupIndex >= 0 ? aiGroupIndex : proxyGroups.length;
+  proxyGroups.splice(aiGroupInsertionIndex, 0, ...buildAiSplitProxyGroups());
+  result['proxy-groups'] = proxyGroups;
+
+  // 3. 原 AI 规则目标改为 AI-General；Claude / Anthropic 进程规则改指 AI-Claude；
+  //    细分规则插在 ai_ip / ai 之前。
+  const rules = Array.isArray(result.rules) ? result.rules : [];
+  const fineRules = AI_SPLIT_GROUP_DEFINITIONS.map(
+    (definition) => `RULE-SET,${definition.ruleSet},${definition.name}`
+  );
+  const updatedRules = rules.map((rule) => {
+    if (
+      typeof rule === 'string' &&
+      /^PROCESS-NAME-REGEX,/i.test(rule) &&
+      ruleTargetsProxyGroup(rule, AI_SPLIT_ORIGINAL_GROUP_NAME) &&
+      /claude|anthropic/i.test(rule)
+    ) {
+      return replaceRuleProxyGroup(rule, AI_SPLIT_ORIGINAL_GROUP_NAME, '🤖 AI-Claude');
+    }
+    return replaceRuleProxyGroup(rule, AI_SPLIT_ORIGINAL_GROUP_NAME, AI_SPLIT_FALLBACK_GROUP_NAME);
+  });
+  let aiRuleInsertionIndex = updatedRules.findIndex(
+    (rule) => typeof rule === 'string' && /^RULE-SET,ai_ip,/i.test(rule)
+  );
+  if (aiRuleInsertionIndex < 0) {
+    aiRuleInsertionIndex = updatedRules.findIndex(
+      (rule) => ruleTargetsProxyGroup(rule, AI_SPLIT_FALLBACK_GROUP_NAME)
+    );
+  }
+  if (aiRuleInsertionIndex < 0) {
+    aiRuleInsertionIndex = updatedRules.length;
+  }
+  updatedRules.splice(aiRuleInsertionIndex, 0, ...fineRules);
+  result.rules = updatedRules;
+
+  // 4. DNS nameserver-policy：在原 rule-set:ai 之前插入细分映射，并同步总组引用名。
+  const dns = result.dns;
+  if (
+    dns &&
+    dns['nameserver-policy'] &&
+    typeof dns['nameserver-policy'] === 'object' &&
+    !Array.isArray(dns['nameserver-policy'])
+  ) {
+    const originalPolicy = dns['nameserver-policy'];
+    const baseAiPolicy = originalPolicy['rule-set:ai'];
+    const updatedPolicy = {};
+    let policyInserted = false;
+    Object.keys(originalPolicy).forEach((key) => {
+      if (!policyInserted && key === 'rule-set:ai') {
+        AI_SPLIT_GROUP_DEFINITIONS.forEach((definition) => {
+          updatedPolicy[`rule-set:${definition.ruleSet}`] = baseAiPolicy !== undefined
+            ? replaceDnsGroupTag(baseAiPolicy, AI_SPLIT_ORIGINAL_GROUP_NAME, definition.name)
+            : buildAiSplitDnsServers(definition.name);
+        });
+        policyInserted = true;
+      }
+      updatedPolicy[key] = replaceDnsGroupTag(
+        originalPolicy[key],
+        AI_SPLIT_ORIGINAL_GROUP_NAME,
+        AI_SPLIT_FALLBACK_GROUP_NAME
+      );
+    });
+    if (!policyInserted) {
+      AI_SPLIT_GROUP_DEFINITIONS.forEach((definition) => {
+        updatedPolicy[`rule-set:${definition.ruleSet}`] = baseAiPolicy !== undefined
+          ? replaceDnsGroupTag(baseAiPolicy, AI_SPLIT_ORIGINAL_GROUP_NAME, definition.name)
+          : buildAiSplitDnsServers(definition.name);
+      });
+    }
+    dns['nameserver-policy'] = updatedPolicy;
+  }
 }
 
 // ============================================================================
@@ -3164,8 +3370,11 @@ function removeDisabledDnsNameserverPolicies(dns, disabledGroupNames) {
       REMOVE_ROUTING_RULES_FOR_DISABLED_GROUPS.has(name)
     )
   );
-  if (disabledGroupNames.has('📲 Telegram(兜底)')) {
+  if (disabledGroupNames.has('📲 Telegram-General')) {
     managedDisabledGroups.add('📲 Telegram');
+  }
+  if (disabledGroupNames.has('🤖 AI-General')) {
+    managedDisabledGroups.add('🤖 AI-General');
   }
   if (managedDisabledGroups.size === 0) return;
   Object.keys(policy).forEach((rule) => {
@@ -3383,6 +3592,9 @@ function main(config, profileName) {
   // ---- 2.5 TGDC 实验分流（默认关闭；由 UI 开关控制） ----
   applyTelegramDcExperiment(result, originalProxies);
 
+  // ---- 2.6 AI 细分分流（默认关闭；由 AI细分分流 开关控制） ----
+  applyAiSplitExperiment(result);
+
   // ---- 3. 节点列表换成订阅里的真实节点 ----
   result.proxies = originalProxies.slice();
   if (originalProxyProviders) {
@@ -3396,7 +3608,7 @@ function main(config, profileName) {
     .map((proxy) => proxy && proxy.name)
     .find((name) => typeof name === 'string' && name.length > 0);
   if (firstProxyName) {
-    const defaultSelectedGroups = new Set(['👉 手动选择', '📲 Telegram', '📲 Telegram(兜底)']);
+    const defaultSelectedGroups = new Set(['👉 手动选择', '📲 Telegram', '📲 Telegram-General']);
     (result['proxy-groups'] || []).forEach((group) => {
       if (group && defaultSelectedGroups.has(group.name)) {
         group['default-selected'] = firstProxyName;
@@ -3414,8 +3626,10 @@ function main(config, profileName) {
 
   (result['proxy-groups'] || []).forEach(group => {
     if (group && group.name) {
-      // TGDC 开启后，📲 Telegram(兜底) 仍沿用原 📲 Telegram 开关。
-      const optionName = group.name === '📲 Telegram(兜底)' ? '📲 Telegram' : group.name;
+      // TGDC / AI 细分开启后，📲 Telegram-General / 🤖 AI-General 分别沿用原 Telegram / AI 开关。
+      const optionName = group.name === '📲 Telegram-General'
+        ? '📲 Telegram'
+        : (group.name === '🤖 AI-General' ? '🤖 AI大模型' : group.name);
       // 默认如果规则选项里没写这个名字，就保持启用状态
       if (ruleOptionsEnable[optionName] === false) {
         disabledGroupNames.add(group.name);
@@ -3474,8 +3688,11 @@ function main(config, profileName) {
     const routeRemovalGroupNames = new Set(
       Array.from(disabledGroupNames).filter((name) => REMOVE_ROUTING_RULES_FOR_DISABLED_GROUPS.has(name))
     );
-    if (disabledGroupNames.has('📲 Telegram(兜底)')) {
-      routeRemovalGroupNames.add('📲 Telegram(兜底)');
+    if (disabledGroupNames.has('📲 Telegram-General')) {
+      routeRemovalGroupNames.add('📲 Telegram-General');
+    }
+    if (disabledGroupNames.has('🤖 AI-General')) {
+      routeRemovalGroupNames.add('🤖 AI-General');
     }
     result.rules = result.rules.filter((rule) =>
       !Array.from(routeRemovalGroupNames).some((name) => ruleTargetsProxyGroup(rule, name))
