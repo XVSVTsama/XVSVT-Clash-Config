@@ -2977,6 +2977,38 @@ const AI_SPLIT_RULE_PROVIDERS = {
     url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/ai_cn_overseas.mrs',
     path: './ruleset/ai_cn_overseas.mrs',
     interval: 86400
+  },
+  ai_hark: {
+    type: 'http',
+    behavior: 'domain',
+    format: 'mrs',
+    url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/ai_hark.mrs',
+    path: './ruleset/ai_hark.mrs',
+    interval: 86400
+  },
+  ai_wabi: {
+    type: 'http',
+    behavior: 'domain',
+    format: 'mrs',
+    url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/ai_wabi.mrs',
+    path: './ruleset/ai_wabi.mrs',
+    interval: 86400
+  },
+  ai_pickle: {
+    type: 'http',
+    behavior: 'domain',
+    format: 'mrs',
+    url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/ai_pickle.mrs',
+    path: './ruleset/ai_pickle.mrs',
+    interval: 86400
+  },
+  ai_manus: {
+    type: 'http',
+    behavior: 'domain',
+    format: 'mrs',
+    url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/ai_manus.mrs',
+    path: './ruleset/ai_manus.mrs',
+    interval: 86400
   }
 };
 
@@ -2986,18 +3018,31 @@ const AI_SPLIT_GROUP_DEFINITIONS = [
   { ruleSet: 'ai_grok', name: '🤖 AI-Grok' },
   { ruleSet: 'ai_perplexity', name: '🤖 AI-Perplexity' },
   { ruleSet: 'ai_coding', name: '🤖 AI-Coding' },
-  { ruleSet: 'ai_cn_overseas', name: '🤖 AI-CN Global' }
+  { ruleSet: 'ai_cn_overseas', name: '🤖 AI-CN Global' },
+  { ruleSet: 'ai_hark', name: '🤖 AI-Apps' },
+  { ruleSet: 'ai_wabi', name: '🤖 AI-Apps' },
+  { ruleSet: 'ai_pickle', name: '🤖 AI-Apps' },
+  { ruleSet: 'ai_manus', name: '🤖 AI-Manus' }
 ];
 
 function buildAiSplitProxyGroups() {
   const defaultChoices = ['👉 手动选择', '♻️ 自动选择', '🔄 负载均衡', 'DIRECT'];
-  return AI_SPLIT_GROUP_DEFINITIONS.map((definition) => ({
-    name: definition.name,
-    icon: AI_SPLIT_GROUP_ICON,
-    type: 'select',
-    proxies: defaultChoices.slice(),
-    'include-all': true
-  }));
+  const seenNames = new Set();
+  return AI_SPLIT_GROUP_DEFINITIONS
+    .filter((definition) => {
+      if (seenNames.has(definition.name)) {
+        return false;
+      }
+      seenNames.add(definition.name);
+      return true;
+    })
+    .map((definition) => ({
+      name: definition.name,
+      icon: AI_SPLIT_GROUP_ICON,
+      type: 'select',
+      proxies: defaultChoices.slice(),
+      'include-all': true
+    }));
 }
 
 function replaceDnsGroupTag(value, oldName, newName) {
@@ -3012,6 +3057,22 @@ function buildAiSplitDnsServers(groupName) {
     `https://dns.google/dns-query#${groupName}`,
     `https://unfiltered.adguard-dns.com/dns-query#${groupName}`
   ];
+}
+
+function resolveAiSplitProcessRuleTarget(rule) {
+  if (typeof rule !== 'string' || !/^PROCESS-NAME(?:-REGEX)?,/i.test(rule)) {
+    return null;
+  }
+  if (/claude|anthropic/i.test(rule)) {
+    return '🤖 AI-Claude';
+  }
+  if (/manus|tech\.butterfly\.app/i.test(rule)) {
+    return '🤖 AI-Manus';
+  }
+  if (/com\.hark\.android|ai\.wabi\.android\.app|com\.pickle\.client/i.test(rule)) {
+    return '🤖 AI-Apps';
+  }
+  return null;
 }
 
 // ============================================================================
@@ -3051,20 +3112,19 @@ function applyAiSplitExperiment(result) {
   proxyGroups.splice(aiGroupInsertionIndex, 0, ...buildAiSplitProxyGroups());
   result['proxy-groups'] = proxyGroups;
 
-  // 3. 原 AI 规则目标改为 AI-General；Claude / Anthropic 进程规则改指 AI-Claude；
+  // 3. 原 AI 规则目标改为 AI-General；Claude/Anthropic 进程改指 AI-Claude，
+  //    Manus 进程改指 AI-Manus，Hark/Wabi/Pickle 进程改指 AI-Apps；
   //    细分规则插在 ai_ip / ai 之前。
   const rules = Array.isArray(result.rules) ? result.rules : [];
   const fineRules = AI_SPLIT_GROUP_DEFINITIONS.map(
     (definition) => `RULE-SET,${definition.ruleSet},${definition.name}`
   );
   const updatedRules = rules.map((rule) => {
-    if (
-      typeof rule === 'string' &&
-      /^PROCESS-NAME-REGEX,/i.test(rule) &&
-      ruleTargetsProxyGroup(rule, AI_SPLIT_ORIGINAL_GROUP_NAME) &&
-      /claude|anthropic/i.test(rule)
-    ) {
-      return replaceRuleProxyGroup(rule, AI_SPLIT_ORIGINAL_GROUP_NAME, '🤖 AI-Claude');
+    if (ruleTargetsProxyGroup(rule, AI_SPLIT_ORIGINAL_GROUP_NAME)) {
+      const processTarget = resolveAiSplitProcessRuleTarget(rule);
+      if (processTarget) {
+        return replaceRuleProxyGroup(rule, AI_SPLIT_ORIGINAL_GROUP_NAME, processTarget);
+      }
     }
     return replaceRuleProxyGroup(rule, AI_SPLIT_ORIGINAL_GROUP_NAME, AI_SPLIT_FALLBACK_GROUP_NAME);
   });
