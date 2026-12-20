@@ -1823,22 +1823,6 @@ const AI_SPLIT_RULE_PROVIDERS = {
     path: './ruleset/ai_perplexity.mrs',
     interval: 86400
   },
-  ai_coding: {
-    type: 'http',
-    behavior: 'domain',
-    format: 'mrs',
-    url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/ai_coding.mrs',
-    path: './ruleset/ai_coding.mrs',
-    interval: 86400
-  },
-  ai_cn_overseas: {
-    type: 'http',
-    behavior: 'domain',
-    format: 'mrs',
-    url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/ai_cn_overseas.mrs',
-    path: './ruleset/ai_cn_overseas.mrs',
-    interval: 86400
-  },
   ai_hark: {
     type: 'http',
     behavior: 'domain',
@@ -1870,6 +1854,22 @@ const AI_SPLIT_RULE_PROVIDERS = {
     url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/ai_manus.mrs',
     path: './ruleset/ai_manus.mrs',
     interval: 86400
+  },
+  ai_coding: {
+    type: 'http',
+    behavior: 'domain',
+    format: 'mrs',
+    url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/ai_coding.mrs',
+    path: './ruleset/ai_coding.mrs',
+    interval: 86400
+  },
+  ai_cn_overseas: {
+    type: 'http',
+    behavior: 'domain',
+    format: 'mrs',
+    url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/ai_cn_overseas.mrs',
+    path: './ruleset/ai_cn_overseas.mrs',
+    interval: 86400
   }
 };
 
@@ -1878,32 +1878,23 @@ const AI_SPLIT_GROUP_DEFINITIONS = [
   { ruleSet: 'ai_claude', name: '🤖 AI-Claude' },
   { ruleSet: 'ai_grok', name: '🤖 AI-Grok' },
   { ruleSet: 'ai_perplexity', name: '🤖 AI-Perplexity' },
+  { ruleSet: 'ai_hark', name: '🤖 AI-Hark' },
+  { ruleSet: 'ai_wabi', name: '🤖 AI-Wabi' },
+  { ruleSet: 'ai_pickle', name: '🤖 AI-Pickle' },
+  { ruleSet: 'ai_manus', name: '🤖 AI-Manus' },
   { ruleSet: 'ai_coding', name: '🤖 AI-Coding' },
-  { ruleSet: 'ai_cn_overseas', name: '🤖 AI-CN Global' },
-  { ruleSet: 'ai_hark', name: '🤖 AI-Apps' },
-  { ruleSet: 'ai_wabi', name: '🤖 AI-Apps' },
-  { ruleSet: 'ai_pickle', name: '🤖 AI-Apps' },
-  { ruleSet: 'ai_manus', name: '🤖 AI-Manus' }
+  { ruleSet: 'ai_cn_overseas', name: '🤖 AI-CN Global' }
 ];
 
 function buildAiSplitProxyGroups() {
   const defaultChoices = ['👉 手动选择', '♻️ 自动选择', '🔄 负载均衡', 'DIRECT'];
-  const seenNames = new Set();
-  return AI_SPLIT_GROUP_DEFINITIONS
-    .filter((definition) => {
-      if (seenNames.has(definition.name)) {
-        return false;
-      }
-      seenNames.add(definition.name);
-      return true;
-    })
-    .map((definition) => ({
-      name: definition.name,
-      icon: AI_SPLIT_GROUP_ICON,
-      type: 'select',
-      proxies: defaultChoices.slice(),
-      'include-all': true
-    }));
+  return AI_SPLIT_GROUP_DEFINITIONS.map((definition) => ({
+    name: definition.name,
+    icon: AI_SPLIT_GROUP_ICON,
+    type: 'select',
+    proxies: defaultChoices.slice(),
+    'include-all': true
+  }));
 }
 
 function replaceDnsGroupTag(value, oldName, newName) {
@@ -1930,8 +1921,14 @@ function resolveAiSplitProcessRuleTarget(rule) {
   if (/manus|tech\.butterfly\.app/i.test(rule)) {
     return '🤖 AI-Manus';
   }
-  if (/com\.hark\.android|ai\.wabi\.android\.app|com\.pickle\.client/i.test(rule)) {
-    return '🤖 AI-Apps';
+  if (/com\.hark\.android/i.test(rule)) {
+    return '🤖 AI-Hark';
+  }
+  if (/ai\.wabi\.android\.app/i.test(rule)) {
+    return '🤖 AI-Wabi';
+  }
+  if (/com\.pickle\.client/i.test(rule)) {
+    return '🤖 AI-Pickle';
   }
   return null;
 }
@@ -1973,9 +1970,8 @@ function applyAiSplitExperiment(result) {
   proxyGroups.splice(aiGroupInsertionIndex, 0, ...buildAiSplitProxyGroups());
   result['proxy-groups'] = proxyGroups;
 
-  // 3. 原 AI 规则目标改为 AI-General；Claude/Anthropic 进程改指 AI-Claude，
-  //    Manus 进程改指 AI-Manus，Hark/Wabi/Pickle 进程改指 AI-Apps；
-  //    细分规则插在 ai_ip / ai 之前。
+  // 3. 原 AI 规则目标改为 AI-General；Claude/Anthropic / Manus / Hark / Wabi / Pickle
+  //    进程分别改指各自细分策略组；细分规则插在 ai_ip / ai 之前。
   const rules = Array.isArray(result.rules) ? result.rules : [];
   const fineRules = AI_SPLIT_GROUP_DEFINITIONS.map(
     (definition) => `RULE-SET,${definition.ruleSet},${definition.name}`
