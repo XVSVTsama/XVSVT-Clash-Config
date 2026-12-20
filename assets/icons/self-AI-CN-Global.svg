@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 100 100">
+  <title>AI CN Global</title>
+  <defs>
+    <linearGradient id="ai-cn-global-bg" x1="10" y1="10" x2="90" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F87171"/>
+      <stop offset="1" stop-color="#B91C1C"/>
+    </linearGradient>
+  </defs>
+  <rect x="10" y="10" width="80" height="80" rx="20" fill="url(#ai-cn-global-bg)"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round">
+    <circle cx="50" cy="52" r="24"/>
+    <ellipse cx="50" cy="52" rx="11" ry="24"/>
+    <path d="M26 52h48"/>
+  </g>
+  <path d="M73 18.5l1.7 5.3 5.3 1.7-5.3 1.7-1.7 5.3-1.7-5.3-5.3-1.7 5.3-1.7Z" fill="#FDE68A"/>
+</svg>

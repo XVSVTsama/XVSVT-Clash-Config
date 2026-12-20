@@ -1948,7 +1948,7 @@ function applyTelegramDcExperiment(result, originalProxies) {
 // ============================================================================
 const AI_SPLIT_ORIGINAL_GROUP_NAME = '🤖 AI大模型';
 const AI_SPLIT_FALLBACK_GROUP_NAME = '🤖 AI-General';
-const AI_SPLIT_GROUP_ICON = 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-DustinWin-ruleset_geodata-ai.png';
+const AI_SPLIT_GROUP_ICON_BASE = 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/';
 
 const AI_SPLIT_RULE_PROVIDERS = {
   ai_openai: {
@@ -2034,23 +2034,23 @@ const AI_SPLIT_RULE_PROVIDERS = {
 };
 
 const AI_SPLIT_GROUP_DEFINITIONS = [
-  { ruleSet: 'ai_openai', name: '🤖 AI-OpenAI' },
-  { ruleSet: 'ai_claude', name: '🤖 AI-Claude' },
-  { ruleSet: 'ai_grok', name: '🤖 AI-Grok' },
-  { ruleSet: 'ai_perplexity', name: '🤖 AI-Perplexity' },
-  { ruleSet: 'ai_hark', name: '🤖 AI-Hark' },
-  { ruleSet: 'ai_wabi', name: '🤖 AI-Wabi' },
-  { ruleSet: 'ai_pickle', name: '🤖 AI-Pickle' },
-  { ruleSet: 'ai_manus', name: '🤖 AI-Manus' },
-  { ruleSet: 'ai_coding', name: '🤖 AI-Coding' },
-  { ruleSet: 'ai_cn_overseas', name: '🤖 AI-CN Global' }
+  { ruleSet: 'ai_openai', name: '🤖 AI-OpenAI', iconFile: 'upstream-AIsouler-MyClash-OpenAI.svg' },
+  { ruleSet: 'ai_claude', name: '🤖 AI-Claude', iconFile: 'upstream-Qure-Style-SVG-Claude.svg' },
+  { ruleSet: 'ai_grok', name: '🤖 AI-Grok', iconFile: 'upstream-Qure-Style-SVG-Grok.svg' },
+  { ruleSet: 'ai_perplexity', name: '🤖 AI-Perplexity', iconFile: 'upstream-Qure-Style-SVG-Perplexity.svg' },
+  { ruleSet: 'ai_hark', name: '🤖 AI-Hark', iconFile: 'self-AI-Hark.svg' },
+  { ruleSet: 'ai_wabi', name: '🤖 AI-Wabi', iconFile: 'self-AI-Wabi.svg' },
+  { ruleSet: 'ai_pickle', name: '🤖 AI-Pickle', iconFile: 'self-AI-Pickle.svg' },
+  { ruleSet: 'ai_manus', name: '🤖 AI-Manus', iconFile: 'upstream-Qure-Style-SVG-Manus.svg' },
+  { ruleSet: 'ai_coding', name: '🤖 AI-Coding', iconFile: 'self-AI-Coding.svg' },
+  { ruleSet: 'ai_cn_overseas', name: '🤖 AI-CN Global', iconFile: 'self-AI-CN-Global.svg' }
 ];
 
 function buildAiSplitProxyGroups() {
   const defaultChoices = ['👉 手动选择', '♻️ 自动选择', '🔄 负载均衡', 'DIRECT'];
   return AI_SPLIT_GROUP_DEFINITIONS.map((definition) => ({
     name: definition.name,
-    icon: AI_SPLIT_GROUP_ICON,
+    icon: AI_SPLIT_GROUP_ICON_BASE + definition.iconFile,
     type: 'select',
     proxies: defaultChoices.slice(),
     'include-all': true

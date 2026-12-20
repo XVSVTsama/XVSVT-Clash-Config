@@ -8,11 +8,11 @@
 - `self-` 表示本仓库自绘或自用制作的素材；`upstream-<作者或项目>-` 标示第三方来源，不表示本仓库拥有相关品牌权利。
 - 本目录只保留 YAML / JS 实际引用的图像，包括开关控制的可选功能和运行时生成的分组；不预存未使用的图标。`assets/avatar.png` 是主 README 正在使用的头像，不属于本目录图标。
 - 新增或替换图标时，同步修改 YAML、JS 内嵌模板及其他运行时引用，并更新本页的文件清单、来源、改动与许可说明。删除失去全部配置引用的旧图片，保留适用的署名与许可文本。
-- 配置统一引用本仓库的 `https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/icons/<文件名>`。本地修改须发布后远程地址才会更新；客户端或 CDN 可能仍有缓存。
+- 配置统一引用本仓库默认分支（`MetaCubeX/mihomo/tun`）的 `https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/<文件名>`；图片资源只存放在默认分支，其他分支通过该地址引用。本地修改须发布后远程地址才会更新；客户端或 CDN 可能仍有缓存。
 
 ## 尺寸与视觉归一化
 
-当前配置引用的 51 张图标（8 PNG、43 SVG）统一按以下原则处理：
+当前配置引用的 60 张图标（8 PNG、52 SVG）统一按以下原则处理：
 
 - PNG 使用 **144×144 像素**透明画布；SVG 使用 **`viewBox="0 0 100 100"`**。按完整可见图形边界等比缩放并居中，不拉伸、不裁掉可见内容，也不以其他图案替换原稿。
 - 图形最长可见边以画布的**约 80%**为目标，四周保留留白。占比是视觉目标而非逐像素硬阈值；抗锯齿、低透明度边缘和阴影会使实际非透明边界略有差异，处理时仍保留这些内容。
@@ -42,6 +42,11 @@
 | `self-webrtc-block.svg` | WebRTC 阻断开关；本仓库原创的屏蔽网络盾牌图形 | 原生 SVG；原创表达部分遵循根 GPL-3.0，不包含第三方品牌图形。 |
 | `self-ipv6-prefer.svg` | IPv6 优先开关；本仓库原创的地球与向上箭头图形 | 原生 SVG；原创表达部分遵循根 GPL-3.0，不包含第三方品牌图形。 |
 | `self-dns-system.svg` | 国内DNS改用系统开关；本仓库原创的显示器与齿轮图形 | 原生 SVG；原创表达部分遵循根 GPL-3.0，不包含第三方品牌图形。 |
+| `self-AI-Hark.svg` | AI-Hark 组；参考 [Hark 官方 App 图标](https://play.google.com/store/apps/details?id=com.hark.android) 重绘（深色圆角底 + 白色官方图形，图形路径取自 [hark.com](https://hark.com) 官网 logo） | 原生 SVG；原创重绘部分遵循根 GPL-3.0；Hark 品牌图形、名称与商标权归 Hark 权利人，不因本图标获得授权。 |
+| `self-AI-Wabi.svg` | AI-Wabi 组；参考 [Wabi 官方 App 图标](https://play.google.com/store/apps/details?id=ai.wabi.android.app)（浅色底 + 五颗高光黑色圆球，圆点排布参考 [wabi.ai](https://wabi.ai) 官方标志）重绘 | 原生 SVG；原创重绘部分遵循根 GPL-3.0；Wabi 品牌图形、名称与商标权归 Wabi 权利人，不因本图标获得授权。 |
+| `self-AI-Pickle.svg` | AI-Pickle 组；参考 [Pickle 官方 App 图标](https://play.google.com/store/apps/details?id=com.pickle.client) 重绘（白底 + 绿色角色与双眼） | 原生 SVG；原创重绘部分遵循根 GPL-3.0；Pickle 品牌图形、名称与商标权归 Pickle 权利人，不因本图标获得授权。 |
+| `self-AI-Coding.svg` | AI-Coding 组；本仓库原创的紫色圆角底与代码括号图形（多应用聚合组，无单一官方 App 图标） | 原生 SVG；原创表达部分遵循根 GPL-3.0，不包含第三方品牌图形。 |
+| `self-AI-CN-Global.svg` | AI-CN Global 组；本仓库原创的红色圆角底、白色地球与星形图形（多应用聚合组，无单一官方 App 图标） | 原生 SVG；原创表达部分遵循根 GPL-3.0，不包含第三方品牌图形。 |
 
 ## aaANDkk / Qure_Style_SVG
 
@@ -65,6 +70,10 @@
 | `upstream-Qure-Style-SVG-Spark.svg` | [common/Spark.svg](https://github.com/aaANDkk/Qure_Style_SVG/blob/8c483c202fc160aee1ab93eb7e0d68a0854834fd/icon/svg/common/Spark.svg) | 关闭 Reality 增强开关 |
 | `upstream-Qure-Style-SVG-Quic.svg` | [common/Quic.svg](https://github.com/aaANDkk/Qure_Style_SVG/blob/8c483c202fc160aee1ab93eb7e0d68a0854834fd/icon/svg/common/Quic.svg) | QUIC 阻断开关 |
 | `upstream-Qure-Style-SVG-Tracking.svg` | [common/Tracking.svg](https://github.com/aaANDkk/Qure_Style_SVG/blob/8c483c202fc160aee1ab93eb7e0d68a0854834fd/icon/svg/common/Tracking.svg) | 开启 Sniffer 开关（雷达扫描图形，表示嗅探） |
+| `upstream-Qure-Style-SVG-Claude.svg` | [common/Claude.svg](https://github.com/aaANDkk/Qure_Style_SVG/blob/8c483c202fc160aee1ab93eb7e0d68a0854834fd/icon/svg/common/Claude.svg) | AI-Claude 组 |
+| `upstream-Qure-Style-SVG-Grok.svg` | [common/Grok.svg](https://github.com/aaANDkk/Qure_Style_SVG/blob/8c483c202fc160aee1ab93eb7e0d68a0854834fd/icon/svg/common/Grok.svg) | AI-Grok 组 |
+| `upstream-Qure-Style-SVG-Perplexity.svg` | [common/Perplexity.svg](https://github.com/aaANDkk/Qure_Style_SVG/blob/8c483c202fc160aee1ab93eb7e0d68a0854834fd/icon/svg/common/Perplexity.svg) | AI-Perplexity 组 |
+| `upstream-Qure-Style-SVG-Manus.svg` | [common/Manus.svg](https://github.com/aaANDkk/Qure_Style_SVG/blob/8c483c202fc160aee1ab93eb7e0d68a0854834fd/icon/svg/common/Manus.svg) | AI-Manus 组 |
 
 部分旗帜图形采用 MIT 许可的 [lipis/flag-icons](https://github.com/lipis/flag-icons) 几何，许可证文本如下：
 
@@ -88,6 +97,7 @@
 | `upstream-AIsouler-MyClash-Steam.svg` | [`Steam.svg`](https://github.com/AIsouler/MyClash/blob/main/Icons/svg/Steam.svg) | Steam 平台 |
 | `upstream-AIsouler-MyClash-WorldMap.svg` | [`WorldMap.svg`](https://github.com/AIsouler/MyClash/blob/main/Icons/svg/WorldMap.svg) | IP属性检查组 |
 | `upstream-AIsouler-MyClash-China.svg` | [`China.svg`](https://github.com/AIsouler/MyClash/blob/main/Icons/svg/China.svg) | 代理节点 DNS 使用国内开关 |
+| `upstream-AIsouler-MyClash-OpenAI.svg` | [`OpenAI.svg`](https://github.com/AIsouler/MyClash/blob/main/Icons/svg/OpenAI.svg) | AI-OpenAI 组 |
 
 ## Clash Verge 官方文档
 

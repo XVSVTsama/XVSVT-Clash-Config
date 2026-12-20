@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 100 100">
+  <title>AI Wabi</title>
+  <defs>
+    <linearGradient id="ai-wabi-tile" x1="10" y1="10" x2="90" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#ECECEC"/>
+    </linearGradient>
+    <radialGradient id="ai-wabi-ball" cx="0.34" cy="0.25" r="0.82">
+      <stop offset="0" stop-color="#8A8A8A"/>
+      <stop offset="0.22" stop-color="#454545"/>
+      <stop offset="0.58" stop-color="#1A1A1A"/>
+      <stop offset="0.86" stop-color="#090909"/>
+      <stop offset="1" stop-color="#000000"/>
+    </radialGradient>
+  </defs>
+  <rect x="10" y="10" width="80" height="80" rx="18" fill="url(#ai-wabi-tile)"/>
+  <g fill="url(#ai-wabi-ball)">
+    <circle cx="30" cy="40" r="10"/>
+    <circle cx="50" cy="40" r="10"/>
+    <circle cx="70" cy="40" r="10"/>
+    <circle cx="40" cy="58" r="10"/>
+    <circle cx="60" cy="58" r="10"/>
+  </g>
+</svg>

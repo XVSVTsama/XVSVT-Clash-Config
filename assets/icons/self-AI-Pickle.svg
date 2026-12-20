@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 100 100">
+  <title>AI Pickle</title>
+  <defs>
+    <clipPath id="ai-pickle-tile">
+      <rect x="10" y="10" width="80" height="80" rx="18"/>
+    </clipPath>
+    <radialGradient id="ai-pickle-green" cx="0.36" cy="0.2" r="0.95">
+      <stop offset="0" stop-color="#4BF08B"/>
+      <stop offset="0.5" stop-color="#16DF5E"/>
+      <stop offset="1" stop-color="#03C847"/>
+    </radialGradient>
+  </defs>
+  <rect x="10" y="10" width="80" height="80" rx="18" fill="#FEFEFE"/>
+  <g clip-path="url(#ai-pickle-tile)">
+    <path d="M25 31C27 28 33 25 39 23.8C43 23 48 23.3 52.5 24.8C55 25.6 57.5 26.8 60 27.8C62 27 64.5 25.5 67.5 24C72 22.2 78 21.4 84 21.7C88 22 93 22.4 96 23.5L96 91L19 91C19.4 87 19.4 84 19.9 81C20 78 21 73 22.5 70C24 67 26.2 64.5 26.2 60C26.2 57.5 24.8 56 23.1 55C21.5 52 20.2 48 20.2 45C20.2 40.5 21.8 35 25 31Z" fill="url(#ai-pickle-green)"/>
+    <g fill="#0B0F0C">
+      <ellipse cx="46.2" cy="58" rx="6.5" ry="11.8"/>
+      <ellipse cx="70.9" cy="57.2" rx="6.6" ry="11.7"/>
+    </g>
+    <g fill="#FFFFFF">
+      <circle cx="44.3" cy="53.2" r="2.2"/>
+      <circle cx="69.0" cy="52.4" r="2.2"/>
+    </g>
+  </g>
+</svg>
