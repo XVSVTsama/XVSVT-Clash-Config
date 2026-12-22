@@ -4468,6 +4468,26 @@ function applyDnsSwitch(result) {
   }
 }
 
+// 将最终仍然显式写为空的 proxies 数组转换为 include-all + 全排除过滤。
+// Mihomo 在初始配置校验时会拒绝 proxies: [] 且没有 use/include-all 的策略组；
+// 这里仅修复没有其他成员来源的空组，保留 empty-fallback 等字段供运行时回退。
+function normalizeEmptyProxyGroups(result) {
+  const groups = result && Array.isArray(result['proxy-groups']) ? result['proxy-groups'] : [];
+  groups.forEach((group) => {
+    if (!group || typeof group !== 'object') return;
+    if (!Array.isArray(group.proxies) || group.proxies.length !== 0) return;
+    const hasAlternativeSource =
+      group['include-all'] === true ||
+      group['include-all-proxies'] === true ||
+      group['include-all-providers'] === true ||
+      (Array.isArray(group.use) && group.use.length > 0);
+    if (hasAlternativeSource) return;
+    delete group.proxies;
+    group['include-all'] = true;
+    group['exclude-filter'] = '.*';
+  });
+}
+
 function main(config, profileName) {
   config = config || {};
   const derivedControllerSecret = deriveStableSecret(config);
@@ -4752,6 +4772,9 @@ function main(config, profileName) {
   else delete result.secret;
   if (authenticationPassword) result.authentication = [`xvsvt:${authenticationPassword}`];
   else delete result.authentication;
+
+  // ---- 13. 空策略组兼容：保留 empty-fallback，避免内核初始配置校验拒绝空 proxies ----
+  normalizeEmptyProxyGroups(result);
 
   return result;
 }
