@@ -226,7 +226,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 <tbody>
 <tr><td><strong>🔎 Google</strong></td><td>Google 与 Gemini 共用出口</td><td>引用规则集合：<code>google</code></td></tr>
 <tr><td><strong>♾️ Meta</strong></td><td>Meta 与 Meta AI 共用出口</td><td>引用规则集合：<code>meta</code><br>使用进程名称匹配：com.facebook.aura</td></tr>
-<tr><td><strong>🤖 AI大模型</strong></td><td>AI 服务总组；<code>AI细分分流</code> 开启时更名为 <code>🤖 AI-General</code></td><td>引用规则集合：<code>ai</code>、<code>ai_ip</code>；开启细分后由 <code>ai_openai</code>、<code>ai_claude</code>、<code>ai_grok</code>、<code>ai_perplexity</code>、<code>ai_coding</code>、<code>ai_cn_overseas</code> 六个细分集优先承接，未命中者回落总集<br>使用进程名称正则表达式匹配：claude、anthropic（细分开启时改指 <code>🤖 AI-Claude</code>）、manus<br>使用进程名称匹配：com.hark.android、ai.wabi.android.app、com.pickle.client</td></tr>
+<tr><td><strong>🤖 AI大模型</strong></td><td>AI 服务总组；<code>AI细分分流</code> 开启时更名为 <code>🤖 AI-General</code></td><td>引用规则集合：<code>ai</code>、<code>ai_ip</code>；开启细分后由 <code>ai_openai</code>、<code>ai_claude</code>、<code>ai_grok</code>、<code>ai_perplexity</code>、<code>ai_hark</code>、<code>ai_wabi</code>、<code>ai_pickle</code>、<code>ai_manus</code>、<code>ai_coding</code>、<code>ai_cn_overseas</code> 十个细分集优先承接，未命中者回落总集<br>使用进程名称正则表达式匹配：claude、anthropic（细分开启时改指 <code>🤖 AI-Claude</code>）、manus（细分开启时改指 <code>🤖 AI-Manus</code>）<br>使用进程名称匹配：com.hark.android、ai.wabi.android.app、com.pickle.client（细分开启时分别改指 <code>🤖 AI-Hark</code>、<code>🤖 AI-Wabi</code>、<code>🤖 AI-Pickle</code>）</td></tr>
 <tr><td><strong>📲 Telegram</strong></td><td>Telegram 单独选出口</td><td>引用规则集合：<code>telegram_domain</code>、<code>telegramcidr</code><br>使用进程名称正则表达式匹配：telegram、nagram</td></tr>
 <tr><td><strong>✖️ Twitter</strong></td><td>Twitter / X 单独选出口</td><td>引用规则集合：<code>twitter-x-domain</code>、<code>twitter-x-ip</code><br>使用进程名称正则表达式匹配：twitter</td></tr>
 <tr><td><strong>💬 Discord</strong></td><td>Discord 单独选出口</td><td>引用规则集合：<code>discord</code></td></tr>
@@ -398,7 +398,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 <tbody>
 <tr><td><strong>FCM</strong></td><td><code>关闭FCM直连</code></td><td>关闭</td><td>开关不移除本组，只改写组内节点：默认关闭时组内=<code>DIRECT</code>；打开后改用 <code>👉 手动选择</code>，若 <code>👉 手动选择</code> 已禁用则回退到全局兜底。脚本内嵌模板把本组标记为隐藏组（<code>hidden</code>）</td></tr>
 <tr><td><em><strong>📲 Telegram-General</strong></em></td><td><em><strong><code>TGDC实验分流</code></strong></em></td><td><em><strong>开启</strong></em></td><td><em><strong>该开关开启时由 <code>📲 Telegram</code> 更名而来，承接 Telegram 进程、域名与 CIDR 规则</strong></em></td></tr>
-<tr><td><strong>🤖 AI-OpenAI / 🤖 AI-Claude / 🤖 AI-Grok / 🤖 AI-Perplexity / 🤖 AI-Coding / 🤖 AI-CN Global</strong></td><td><code>AI细分分流</code></td><td>关闭</td><td>开关开启时由脚本注入的细分策略组，均为 <code>select</code> + <code>include-all</code>，不单独设开关；规则按此顺序插在平台组（<code>microsoft</code> / <code>google</code> / <code>meta</code>）之后、<code>ai_ip</code> / <code>ai</code> 之前，分别引用 <code>ai_openai</code> 等规则集；<code>nameserver-policy</code> 同步插入 <code>rule-set:meta</code> 之后、<code>rule-set:ai</code> 之前。平台组已有的 Gemini / Meta AI / Copilot / OpenAI Azure 归属保持不变</td></tr>
+<tr><td><strong>🤖 AI-OpenAI / 🤖 AI-Claude / 🤖 AI-Grok / 🤖 AI-Perplexity / 🤖 AI-Hark / 🤖 AI-Wabi / 🤖 AI-Pickle / 🤖 AI-Manus / 🤖 AI-Coding / 🤖 AI-CN Global</strong></td><td><code>AI细分分流</code></td><td>关闭</td><td>开关开启时由脚本注入的 10 个细分策略组，均为 <code>select</code> + <code>include-all</code>，各用独立图标，不单独设开关；规则按此顺序插在平台组（<code>microsoft</code> / <code>google</code> / <code>meta</code>）之后、<code>ai_ip</code> / <code>ai</code> 之前，分别引用 <code>ai_openai</code> 等规则集；<code>nameserver-policy</code> 同步插入 <code>rule-set:meta</code> 之后、<code>rule-set:ai</code> 之前。平台组已有的 Gemini / Meta AI / Copilot / OpenAI Azure 归属保持不变</td></tr>
 <tr><td><strong>🤖 AI-General</strong></td><td><code>AI细分分流</code>（更名）+ <code>🤖 AI大模型</code>（开关）</td><td>关闭</td><td>开关开启时由 <code>🤖 AI大模型</code> 更名而来，承接 <code>ai_ip</code>、<code>ai</code> 与未细分的 AI 进程规则；关闭 <code>🤖 AI大模型</code> 时同步清理该组的路由与 DNS 映射；关闭 <code>AI细分分流</code> 时保持原名 <code>🤖 AI大模型</code></td></tr>
 <tr><td><strong>📲 DC1-MIA</strong></td><td><code>TGDC实验分流</code></td><td>开启</td><td>开关开启时按 Telegram DC IP 规则优先命中美国/迈阿密节点；地区无候选时列出全部合格节点供手动选择</td></tr>
 <tr><td><strong>📲 DC24-AMS</strong></td><td><code>TGDC实验分流</code></td><td>开启</td><td>同上，对应荷兰/阿姆斯特丹节点</td></tr>
@@ -427,7 +427,7 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 <tr><td><code>代理节点 DNS 使用国内</code></td><td>关闭</td><td>关闭时不做任何处理；开启时将 <code>proxy-server-nameserver</code> 由默认的 Cloudflare Gateway DoH 替换为 <code>114.114.114.114</code>、<code>tls://223.5.5.5</code>、<code>https://1.12.12.12/dns-query</code>；后续的兜底比对、入口解析后缀与「代理节点 DNS 使用 TCP」处理同样作用于替换后的值</td></tr>
 <tr><td><code>国内DNS改用系统</code></td><td>关闭</td><td>关闭时不做任何处理；开启时把 <code>default-nameserver</code>、<code>direct-nameserver</code>、<code>proxy-server-nameserver</code> 与 <code>nameserver-policy</code> 里的国内公共加密 DNS（<code>tls://223.5.5.5</code>、<code>https://1.12.12.12/dns-query</code>、<code>https://dns.alidns.com/dns-query</code>、<code>https://doh.pub/dns-query</code>、<code>https://doh.360.cn/dns-query</code>）换成 <code>system</code>；明文解析器原样保留，<code>#</code> 策略后缀随条目保留，「代理节点 DNS 使用国内」注入的加密项同样生效</td></tr>
 <tr><td><code>关闭WebRTC阻断</code></td><td>关闭</td><td>默认关闭时保持模板规则不变；打开后移除所有同时包含 <code>NETWORK,UDP</code> 与 <code>DST-PORT,3478-3479/5349-5350/19302-19309</code> 的规则</td></tr>
-<tr><td><code>QUIC阻断</code></td><td>关闭</td><td>关闭时不做任何处理；开启时阻断非国内、非游戏的 UDP 443（QUIC），并移除全部海外业务 <code>nameserver-policy</code>（77 条，被移除的域名改走默认 <code>nameserver</code>）：若 <code>关闭WebRTC阻断</code> 未开启，直接在 WebRTC 阻断规则的 <code>DST-PORT</code> 中追加 <code>443</code>；若已开启，则按 WebRTC 阻断规则的同一组 <code>NOT</code> 条件另建一条 <code>AND,((NETWORK,UDP),(DST-PORT,443),…),REJECT</code> 并置顶</td></tr>
+<tr><td><code>QUIC阻断</code></td><td>关闭</td><td>关闭时不做任何处理；开启时阻断非国内、非游戏的 UDP 443（QUIC），并移除全部海外业务 <code>nameserver-policy</code>（24 条，被移除的域名改走默认 <code>nameserver</code>）：若 <code>关闭WebRTC阻断</code> 未开启，直接在 WebRTC 阻断规则的 <code>DST-PORT</code> 中追加 <code>443</code>；若已开启，则按 WebRTC 阻断规则的同一组 <code>NOT</code> 条件另建一条 <code>AND,((NETWORK,UDP),(DST-PORT,443),…),REJECT</code> 并置顶</td></tr>
 <tr><td><code>UDP节点平铺</code></td><td>关闭</td><td>关闭时不做任何处理；开启时在 <code>MATCH,🌍 PROXY</code> 之后平铺订阅顶层节点中明确写了 <code>udp: true</code> 的节点，各生成一条 <code>MATCH,&lt;节点名&gt;</code>，供 UDP 请求在 🌍 PROXY 当前节点不支持 UDP 时继续向下命中；仍无可用节点时由其后的 <code>NETWORK,UDP,REJECT</code> 拒绝</td></tr>
 <tr><td><code>开启Sniffer</code></td><td>开启</td><td>关闭时直接从输出配置中删除整个 <code>sniffer</code> 字段（不是改为 <code>enable: false</code>），嗅探行为交由内核或客户端默认值决定；开启时保留模板中的 <code>sniffer</code> 配置</td></tr>
 <tr><td><code>代理组interval改为5</code></td><td>关闭</td><td>关闭时不做任何处理，代理组 <code>interval</code> 保持 300；开启时将模板代理组（自动选择与 3 个负载均衡组）及国家/地区生成子组（自动选择、自动回退、负载均衡）的 <code>interval</code> 改为 5；不改其他 <code>interval</code></td></tr>
@@ -445,13 +445,14 @@ https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-r
 <tr><td><strong>A2</strong> 模板内无开关的组（🌍 PROXY）</td><td>0</td><td>1</td><td>有，JS 内模板的 🌍 PROXY 组自带</td><td>❌</td><td>否</td></tr>
 <tr><td><strong>B1</strong> 注入整组、开关图标＝组图标（国家/地区、入口解析）</td><td>2</td><td>4</td><td>有，写在各注入组的定义处（国家/地区段、入口解析处）</td><td>有，开关项里内联同一张图</td><td>是，两对</td></tr>
 <tr><td><strong>B2</strong> 注入整组、开关图标≠组图标（TGDC）</td><td>1</td><td>4</td><td>有，写在 TGDC 组的定义处（三个 DC 组各一张国旗，兜底沿用 Telegram 组图标）</td><td>有，开关项里用 Telegram 标</td><td>否</td></tr>
+<tr><td><strong>B3</strong> 注入整组、开关图标≠组图标（AI 细分）</td><td>1</td><td>11</td><td>有，10 个细分组各用独立图标</td><td>有，<code>AI细分分流</code>开关项沿用 AI 大模型图标</td><td>是，一对</td></tr>
 <tr><td><strong>C</strong> 纯功能开关（只在开关面板）</td><td>16</td><td>16</td><td>❌</td><td>有，集中在功能开关图标表，开关项引用</td><td>是，两对</td></tr>
 </tbody>
 </table>
 
-> 代码内图标处数 54 ｜ 图标数 50 ｜ 重复对数 4
+> 代码内图标处数 65 ｜ 图标数 60 ｜ 重复对数 5
 >
-> AI 细分分流复用现有 AI 图标：6 个细分策略组共用脚本中的 <code>AI_SPLIT_GROUP_ICON</code> 常量，`serviceConfigs` 的 `AI细分分流` 开关项使用同一张图；不新增图片资源。
+> AI 细分分流：10 个细分策略组各自使用 <code>AI_SPLIT_GROUP_DEFINITIONS</code> 中指定的独立图标（5 个本仓库自绘、5 个来自上游图标集），`serviceConfigs` 的 `AI细分分流` 开关项沿用 <code>upstream-DustinWin-ruleset_geodata-ai.png</code>（与 <code>🤖 AI大模型</code> 组相同）。
 
 > **关于客户端**：这套图形化开关由 Bettbox 原生支持——脚本开头的 `Compatible_With_Bettbox` 声明就是给 Bettbox 识别用的。换到其他客户端分两种情况：
 >
