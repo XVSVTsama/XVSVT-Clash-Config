@@ -274,6 +274,17 @@ dns:
     "rule-set:telegram_domain": ["https://cloudflare-dns.com/dns-query#📲 Telegram", "https://dns.google/dns-query#📲 Telegram", "https://unfiltered.adguard-dns.com/dns-query#📲 Telegram"]
     "rule-set:google": ["https://cloudflare-dns.com/dns-query#🔎 Google", "https://dns.google/dns-query#🔎 Google", "https://unfiltered.adguard-dns.com/dns-query#🔎 Google"]
     "rule-set:meta": ["https://cloudflare-dns.com/dns-query#♾️ Meta", "https://dns.google/dns-query#♾️ Meta", "https://unfiltered.adguard-dns.com/dns-query#♾️ Meta"]
+    # AI 细分分流 DNS 映射（脚本 AI细分分流 开关开启时注入；手动使用 YAML 时取消注释本段）：
+    # "rule-set:ai_openai": ["https://cloudflare-dns.com/dns-query#🤖 AI-OpenAI", "https://dns.google/dns-query#🤖 AI-OpenAI", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI-OpenAI"]
+    # "rule-set:ai_claude": ["https://cloudflare-dns.com/dns-query#🤖 AI-Claude", "https://dns.google/dns-query#🤖 AI-Claude", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI-Claude"]
+    # "rule-set:ai_grok": ["https://cloudflare-dns.com/dns-query#🤖 AI-Grok", "https://dns.google/dns-query#🤖 AI-Grok", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI-Grok"]
+    # "rule-set:ai_perplexity": ["https://cloudflare-dns.com/dns-query#🤖 AI-Perplexity", "https://dns.google/dns-query#🤖 AI-Perplexity", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI-Perplexity"]
+    # "rule-set:ai_hark": ["https://cloudflare-dns.com/dns-query#🤖 AI-Hark", "https://dns.google/dns-query#🤖 AI-Hark", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI-Hark"]
+    # "rule-set:ai_wabi": ["https://cloudflare-dns.com/dns-query#🤖 AI-Wabi", "https://dns.google/dns-query#🤖 AI-Wabi", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI-Wabi"]
+    # "rule-set:ai_pickle": ["https://cloudflare-dns.com/dns-query#🤖 AI-Pickle", "https://dns.google/dns-query#🤖 AI-Pickle", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI-Pickle"]
+    # "rule-set:ai_manus": ["https://cloudflare-dns.com/dns-query#🤖 AI-Manus", "https://dns.google/dns-query#🤖 AI-Manus", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI-Manus"]
+    # "rule-set:ai_coding": ["https://cloudflare-dns.com/dns-query#🤖 AI-Coding", "https://dns.google/dns-query#🤖 AI-Coding", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI-Coding"]
+    # "rule-set:ai_cn_overseas": ["https://cloudflare-dns.com/dns-query#🤖 AI-CN Global", "https://dns.google/dns-query#🤖 AI-CN Global", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI-CN Global"]
     "rule-set:ai": ["https://cloudflare-dns.com/dns-query#🤖 AI大模型", "https://dns.google/dns-query#🤖 AI大模型", "https://unfiltered.adguard-dns.com/dns-query#🤖 AI大模型"]
     "rule-set:spotify": ["https://cloudflare-dns.com/dns-query#🎧 Spotify", "https://dns.google/dns-query#🎧 Spotify", "https://unfiltered.adguard-dns.com/dns-query#🎧 Spotify"]
     "rule-set:category-speedtest": ["https://cloudflare-dns.com/dns-query#🚀 海外测速", "https://dns.google/dns-query#🚀 海外测速", "https://unfiltered.adguard-dns.com/dns-query#🚀 海外测速"]
@@ -400,35 +411,56 @@ proxy-groups:
     type: select
     proxies: *proxy_default_choices
     include-all: true
-  # AI 细分分流（脚本 AI细分分流 开关默认关闭，开启时自动注入；手动使用 YAML 时可取消注释本段，
-  # 并把下方 AI 细分规则放到 ai_ip / ai 之前；不启用时保持现状即可，总组仍为 🤖 AI大模型）。
+  # AI 细分分流（脚本 AI细分分流 开关默认关闭，开启时自动注入 10 个细分策略组、规则集、规则与 DNS 映射，
+  # 并把总组 🤖 AI大模型 改名为 🤖 AI-General；手动使用 YAML 时取消本段及下方对应规则集、规则和
+  # nameserver-policy 注释，并把细分规则放到 ai_ip / ai 之前；不启用时保持现状，总组仍为 🤖 AI大模型）。
   # - name: 🤖 AI-OpenAI
-  #   icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-DustinWin-ruleset_geodata-ai.png"
+  #   icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-AIsouler-MyClash-OpenAI.svg"
   #   type: select
   #   proxies: *proxy_default_choices
   #   include-all: true
   # - name: 🤖 AI-Claude
-  #   icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-DustinWin-ruleset_geodata-ai.png"
+  #   icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-Qure-Style-SVG-Claude.svg"
   #   type: select
   #   proxies: *proxy_default_choices
   #   include-all: true
   # - name: 🤖 AI-Grok
-  #   icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-DustinWin-ruleset_geodata-ai.png"
+  #   icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-Qure-Style-SVG-Grok.svg"
   #   type: select
   #   proxies: *proxy_default_choices
   #   include-all: true
   # - name: 🤖 AI-Perplexity
-  #   icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-DustinWin-ruleset_geodata-ai.png"
+  #   icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-Qure-Style-SVG-Perplexity.svg"
+  #   type: select
+  #   proxies: *proxy_default_choices
+  #   include-all: true
+  # - name: 🤖 AI-Hark
+  #   icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/self-AI-Hark.svg"
+  #   type: select
+  #   proxies: *proxy_default_choices
+  #   include-all: true
+  # - name: 🤖 AI-Wabi
+  #   icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/self-AI-Wabi.svg"
+  #   type: select
+  #   proxies: *proxy_default_choices
+  #   include-all: true
+  # - name: 🤖 AI-Pickle
+  #   icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/self-AI-Pickle.svg"
+  #   type: select
+  #   proxies: *proxy_default_choices
+  #   include-all: true
+  # - name: 🤖 AI-Manus
+  #   icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-Qure-Style-SVG-Manus.svg"
   #   type: select
   #   proxies: *proxy_default_choices
   #   include-all: true
   # - name: 🤖 AI-Coding
-  #   icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-DustinWin-ruleset_geodata-ai.png"
+  #   icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/self-AI-Coding.svg"
   #   type: select
   #   proxies: *proxy_default_choices
   #   include-all: true
   # - name: 🤖 AI-CN Global
-  #   icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-DustinWin-ruleset_geodata-ai.png"
+  #   icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/self-AI-CN-Global.svg"
   #   type: select
   #   proxies: *proxy_default_choices
   #   include-all: true
@@ -579,11 +611,15 @@ rule-providers:
   abema: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/abema.mrs', path: ./ruleset/abema.mrs, path-in-bundle: 'geo/geosite/abema.mrs' }
   ai: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/ai.mrs', path: ./ruleset/ai.mrs, path-in-bundle: 'geo/geosite/category-ai-!cn.mrs' }
   ai_ip: { <<: *ipcidr_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geoip/ai_ip.mrs', path: ./ruleset/ai_ip.mrs }
-  # AI 细分分流规则集（脚本 AI细分分流 开关开启时注入；手动使用 YAML 时取消注释）：
+  # AI 细分分流规则集（脚本 AI细分分流 开关开启时注入；手动使用 YAML 时取消注释本段）：
   # ai_openai: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/ai_openai.mrs', path: ./ruleset/ai_openai.mrs }
   # ai_claude: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/ai_claude.mrs', path: ./ruleset/ai_claude.mrs }
   # ai_grok: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/ai_grok.mrs', path: ./ruleset/ai_grok.mrs }
   # ai_perplexity: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/ai_perplexity.mrs', path: ./ruleset/ai_perplexity.mrs }
+  # ai_hark: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/ai_hark.mrs', path: ./ruleset/ai_hark.mrs }
+  # ai_wabi: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/ai_wabi.mrs', path: ./ruleset/ai_wabi.mrs }
+  # ai_pickle: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/ai_pickle.mrs', path: ./ruleset/ai_pickle.mrs }
+  # ai_manus: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/ai_manus.mrs', path: ./ruleset/ai_manus.mrs }
   # ai_coding: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/ai_coding.mrs', path: ./ruleset/ai_coding.mrs }
   # ai_cn_overseas: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/ai_cn_overseas.mrs', path: ./ruleset/ai_cn_overseas.mrs }
   apple: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/apple.mrs', path: ./ruleset/apple.mrs, path-in-bundle: 'geo/geosite/apple.mrs' }
@@ -710,6 +746,10 @@ rules:
   # - RULE-SET,ai_claude,🤖 AI-Claude
   # - RULE-SET,ai_grok,🤖 AI-Grok
   # - RULE-SET,ai_perplexity,🤖 AI-Perplexity
+  # - RULE-SET,ai_hark,🤖 AI-Hark
+  # - RULE-SET,ai_wabi,🤖 AI-Wabi
+  # - RULE-SET,ai_pickle,🤖 AI-Pickle
+  # - RULE-SET,ai_manus,🤖 AI-Manus
   # - RULE-SET,ai_coding,🤖 AI-Coding
   # - RULE-SET,ai_cn_overseas,🤖 AI-CN Global
   - RULE-SET,ai_ip,🤖 AI大模型,no-resolve
