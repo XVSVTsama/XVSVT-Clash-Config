@@ -1,5 +1,3 @@
-#   JS 脚本：
-#   https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-rs%2Fmeow%2Flistener%28TUN%29/script-standard.js
 #   YAML 模板：
 #   https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/meow-rs%2Fmeow%2Flistener%28TUN%29/mihomo.yaml
 #   仓库：
@@ -143,7 +141,7 @@ dns:
     "rule-set:telegram_domain": ["https://1.1.1.1/dns-query?proxy=📲 Telegram#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=📲 Telegram#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=📲 Telegram&h3=false"]
     "rule-set:google": ["https://1.1.1.1/dns-query?proxy=🔎 Google#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🔎 Google#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🔎 Google&h3=false"]
     "rule-set:meta": ["https://1.1.1.1/dns-query?proxy=♾️ Meta#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=♾️ Meta#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=♾️ Meta&h3=false"]
-    # AI 细分分流 DNS 映射（脚本 AI细分分流 开关开启时注入；手动使用 YAML 时取消注释本段）：
+    # AI 细分 DNS 映射（可选配置；启用时取消注释本段）：
     # "rule-set:ai_openai": ["https://1.1.1.1/dns-query?proxy=🤖 AI-OpenAI#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🤖 AI-OpenAI#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🤖 AI-OpenAI&h3=false"]
     # "rule-set:ai_claude": ["https://1.1.1.1/dns-query?proxy=🤖 AI-Claude#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🤖 AI-Claude#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🤖 AI-Claude&h3=false"]
     # "rule-set:ai_grok": ["https://1.1.1.1/dns-query?proxy=🤖 AI-Grok#cloudflare-dns.com", "https://8.8.8.8/dns-query?proxy=🤖 AI-Grok#dns.google", "https://unfiltered.adguard-dns.com/dns-query?proxy=🤖 AI-Grok&h3=false"]
@@ -295,9 +293,7 @@ proxy-groups:
     # Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
     include-all: true
     include-all-proxies: true
-  # AI 细分分流（脚本 AI细分分流 开关默认关闭，开启时自动注入 10 个细分策略组、规则集、规则与 DNS 映射，
-  # 并把总组 🤖 AI大模型 改名为 🤖 AI-General；手动使用 YAML 时取消本段及下方对应规则集、规则和
-  # nameserver-policy 注释，并把细分规则放到 ai_ip / ai 之前；不启用时保持现状，总组仍为 🤖 AI大模型）。
+  # AI 细分策略组（可选配置；启用时取消注释本段，并同步取消下方规则集、规则与 nameserver-policy 注释）。
   # - name: 🤖 AI-OpenAI
   #   icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-AIsouler-MyClash-OpenAI.svg"
   #   type: select
@@ -523,8 +519,7 @@ proxy-groups:
     # Meow 的 include-all 只展开 proxy-providers，顶层节点由 include-all-proxies 展开
     include-all: true
     include-all-proxies: true
-  # FCM：Google FCM 域名分流目标，由 关闭FCM直连 开关控制本组的 proxies。
-  # 默认关闭时使用 DIRECT，开启后使用 👉 手动选择；开关图标取自本组的 icon 字段。
+  # FCM：Google FCM 域名分流目标。
   - name: FCM
     icon: "https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/refs/heads/MetaCubeX%2Fmihomo%2Ftun/assets/icons/upstream-Qure-Style-SVG-FCM.svg"
     type: select
@@ -537,7 +532,7 @@ rule-providers:
   abema: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/abema.mrs', path: ./ruleset/abema.mrs }
   ai: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/ai.mrs', path: ./ruleset/ai.mrs }
   ai_ip: { <<: *ipcidr_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geoip/ai_ip.mrs', path: ./ruleset/ai_ip.mrs }
-  # AI 细分分流规则集（脚本 AI细分分流 开关开启时注入；手动使用 YAML 时取消注释本段）：
+  # AI 细分规则集（可选配置；启用时取消注释本段）：
   # ai_openai: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/ai_openai.mrs', path: ./ruleset/ai_openai.mrs }
   # ai_claude: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/ai_claude.mrs', path: ./ruleset/ai_claude.mrs }
   # ai_grok: { <<: *domain_mrs, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/ai_grok.mrs', path: ./ruleset/ai_grok.mrs }
@@ -667,7 +662,7 @@ rules:
   # ♾️ Meta 域名与 Meta AI 规则统一由本组接管。
   - RULE-SET,meta,♾️ Meta
   - PROCESS-NAME,com.facebook.aura,♾️ Meta
-  # AI 细分分流规则（脚本 AI细分分流 开关开启时注入；手动使用 YAML 时取消注释本段）：
+  # AI 细分规则（可选配置；启用时取消注释本段，并置于 ai_ip / ai 之前）：
   # - RULE-SET,ai_openai,🤖 AI-OpenAI
   # - RULE-SET,ai_claude,🤖 AI-Claude
   # - RULE-SET,ai_grok,🤖 AI-Grok
