@@ -729,8 +729,16 @@ rules:
   # - RULE-SET,dc1_mia,📲 DC1-MIA,no-resolve
   # - RULE-SET,dc24_ams,📲 DC24-AMS,no-resolve
   # - RULE-SET,dc5_sin,📲 DC5-SIN,no-resolve
-  - PROCESS-NAME-REGEX,.*nagram.*,📲 Telegram
-  - "PROCESS-NAME-REGEX,.*telegram.*,📲 Telegram"
+  - PROCESS-NAME,xyz.nextalone.nagram,📲 Telegram
+  - PROCESS-NAME,nu.gpu.nagram,📲 Telegram
+  - PROCESS-NAME,org.telegram.messenger,📲 Telegram
+  - PROCESS-NAME,org.telegram.messenger.web,📲 Telegram
+  - PROCESS-NAME,org.telegram.messenger.beta,📲 Telegram
+  - PROCESS-NAME,org.telegram.plus,📲 Telegram
+  - PROCESS-NAME,org.thunderdog.challegram,📲 Telegram
+  - PROCESS-NAME,com.radolyn.ayugram,📲 Telegram
+  - PROCESS-NAME,com.exteragram.messenger,📲 Telegram
+  - PROCESS-NAME,com.exteraless.app,📲 Telegram
   - RULE-SET,telegramcidr,📲 Telegram,no-resolve
   - RULE-SET,telegram_domain,📲 Telegram
   # 🔎 Google 域名与 Gemini 规则集由本组接管。
@@ -754,9 +762,8 @@ rules:
   - PROCESS-NAME,com.hark.android,🤖 AI大模型
   - PROCESS-NAME,ai.wabi.android.app,🤖 AI大模型
   - PROCESS-NAME,com.pickle.client,🤖 AI大模型
-  - PROCESS-NAME-REGEX,(?i).*(manus|tech\.butterfly\.app).*,🤖 AI大模型
-  - PROCESS-NAME-REGEX,(?i).*claude.*,🤖 AI大模型
-  - PROCESS-NAME-REGEX,(?i).*anthropic.*,🤖 AI大模型
+  - PROCESS-NAME,tech.butterfly.app,🤖 AI大模型
+  - PROCESS-NAME,com.anthropic.claude,🤖 AI大模型
   - RULE-SET,spotify,🎧 Spotify
   - AND,((RULE-SET,category-speedtest),(NOT,((RULE-SET,category-speedtest@cn)))),🚀 海外测速
   - RULE-SET,discord,💬 Discord
@@ -794,7 +801,7 @@ rules:
   - PROCESS-NAME,io.safepal.wallet,💳 金融支付
   - PROCESS-NAME,exodusmovement.exodus,💳 金融支付
   - PROCESS-NAME,org.toshi,💳 金融支付
-  - PROCESS-NAME-REGEX,.*twitter.*,✖️ Twitter
+  - PROCESS-NAME,com.twitter.android,✖️ Twitter
   - RULE-SET,twitter-x-ip,✖️ Twitter,no-resolve
   - RULE-SET,twitter-x-domain,✖️ Twitter
   - RULE-SET,steam_ip,🎮 Steam平台（非下载/CDN）,no-resolve
