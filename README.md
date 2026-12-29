@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Config/main/assets/avatar.png" alt="XVSVTsama" width="120" />
+  <img src="https://raw.githubusercontent.com/XVSVTsama/XVSVTsama/main/assets/wing-0f516aa6.svg" alt="XVSVTsama" width="240" />
 </p>
 
 <h1 align="center">meow-rs/meow/listener(TUN)</h1>
